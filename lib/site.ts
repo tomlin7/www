@@ -11,6 +11,7 @@ export const navigation = [
   { label: "gallery", href: "/gallery" },
   { label: "oss", href: "/oss" },
   { label: "blog", href: "/blog" },
+  { label: "journal", href: "/journal" },
   { label: "misc", href: "/misc" },
   { label: "resume", href: "/resume" },
 ];

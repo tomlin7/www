@@ -5,11 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { KoiPond, type PondStats } from "@/lib/koi-pond";
 import { navigation } from "@/lib/site";
+import { PaperFold } from "@/components/paper-fold";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const isTerminal = pathname === "/terminal";
   const home = pathname === "/";
-  const visual = pathname === "/gallery" || pathname.startsWith("/projects");
+  const visual =
+    pathname === "/gallery" || pathname.startsWith("/projects") || isTerminal;
   const canvas = useRef<HTMLCanvasElement>(null);
   const pond = useRef<KoiPond | null>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -131,8 +134,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      className={`site-shell${home ? " is-home" : " is-content"}${visual ? " is-visual" : ""}${light ? " light" : ""}`}
+      className={`site-shell${home ? " is-home" : " is-content"}${visual ? " is-visual" : ""}${isTerminal ? " is-terminal" : ""}${light ? " light" : ""}`}
     >
+      <PaperFold />
       {!visual && (
         <div className="pond-backdrop" aria-hidden="true">
           <canvas ref={canvas} className="pond-canvas" />
@@ -141,48 +145,52 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <a className="skip-link" href="#main-content">
         skip to content
       </a>
-      <nav className="desktop-nav" aria-label="Main" data-koi-avoid>
-        {navigation.map(({ label, href }) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={active(href) ? "page" : undefined}
+      {!isTerminal && (
+        <nav className="desktop-nav" aria-label="Main" data-koi-avoid>
+          {navigation.map(({ label, href }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active(href) ? "page" : undefined}
+            >
+              {label}
+            </Link>
+          ))}
+          {theme}
+        </nav>
+      )}
+      {!isTerminal && (
+        <div className="mobile-header" data-koi-ignore>
+          <button
+            ref={menuButton}
+            className="menu-toggle"
+            onClick={() => setMenuPath(menuOpen ? null : pathname)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           >
-            {label}
-          </Link>
-        ))}
-        {theme}
-      </nav>
-      <div className="mobile-header" data-koi-ignore>
-        <button
-          ref={menuButton}
-          className="menu-toggle"
-          onClick={() => setMenuPath(menuOpen ? null : pathname)}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-        >
-          <span>
-            Dheeraj
-            {!home && (
-              <span className="mobile-section">
-                {" "}
-                / {pathname.split("/")[1]}
-              </span>
-            )}
-          </span>
-          <span
-            className={`menu-dots${menuOpen ? " open" : ""}`}
-            aria-hidden="true"
-          >
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-        </button>
-      </div>
-      {menuOpen && (
+            <span>
+              Dheeraj
+              {!home && (
+                <span className="mobile-section">
+                  {" "}
+                  / {pathname.split("/")[1]}
+                </span>
+              )}
+            </span>
+            <span
+              className={`menu-dots${menuOpen ? " open" : ""}`}
+              aria-hidden="true"
+            >
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+          </button>
+        </div>
+      )}
+      {!isTerminal && menuOpen && (
         <nav
           ref={menu}
           id="mobile-menu"

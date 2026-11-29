@@ -1529,3 +1529,179 @@ summary:hover {
 .resume-disclosure:target > summary {
   opacity: 1;
 }
+
+
+/* ==========================================================================
+   Paper Fold (Top-Right Corner Peel)
+   ========================================================================== */
+.paper-fold-corner {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 64px;
+  height: 64px;
+  z-index: 100;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  overflow: visible;
+}
+
+.paper-fold-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top right;
+}
+
+.paper-fold-wrap.is-hovered {
+  transform: translate(-3px, 3px);
+}
+
+.paper-fold-svg {
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+
+.paper-fold-hint {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-family: var(--font-geist-mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+  transition: color 0.2s ease;
+  line-height: 1;
+}
+
+.paper-fold-wrap:hover .paper-fold-hint {
+  color: #4ade80;
+}
+
+/* Light mode paper fold tweaks */
+.site-shell.light .paper-fold-wrap {
+  filter: brightness(1.2) contrast(0.9);
+}
+
+/* ==========================================================================
+   Terminal (unkernel) Container & Layout
+   ========================================================================== */
+.site-shell.is-terminal {
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 100vw !important;
+  height: 100vh !important;
+  overflow: hidden !important;
+}
+
+.site-shell.is-terminal .site-body {
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+  height: 100vh !important;
+}
+
+.terminal-container {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  background: #09090b;
+  color: #e4e4e7;
+  overflow: hidden;
+}
+
+.terminal-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+  padding: 0 16px;
+  padding-right: 76px; /* leave clearance for top-right paper fold */
+  background: #111114;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-geist-mono, monospace);
+  font-size: 12px;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.terminal-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.terminal-back-btn {
+  color: #a1a1aa;
+  text-decoration: none;
+  transition: color 0.15s ease;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.terminal-back-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.terminal-title {
+  color: #e4e4e7;
+  font-weight: 500;
+}
+
+.terminal-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: rgba(74, 222, 128, 0.12);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.25);
+}
+
+.terminal-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.terminal-tip {
+  color: #71717a;
+  font-size: 11px;
+}
+
+@media (max-width: 768px) {
+  .terminal-tip {
+    display: none;
+  }
+}
+
+.terminal-source-link {
+  color: #a1a1aa;
+  text-decoration: none;
+  font-size: 11px;
+}
+
+.terminal-source-link:hover {
+  color: #ffffff;
+}
+
+.terminal-viewport {
+  flex: 1;
+  width: 100%;
+  height: calc(100vh - 38px);
+  position: relative;
+  background: #000000;
+}
+
+.terminal-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
