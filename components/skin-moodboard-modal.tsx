@@ -79,9 +79,9 @@ export function SkinMoodboardModal({
           </button>
         </div>
 
-        {/* 4 Poster Artwork Gallery */}
+        {/* Artwork Gallery */}
         <div className="moodboard-posters-grid">
-          {skin.posters.map((posterUrl, idx) => (
+          {(skin.posters || []).map((posterUrl, idx) => (
             <div key={posterUrl} className="moodboard-poster-card">
               <div className="moodboard-poster-img-wrap">
                 <img

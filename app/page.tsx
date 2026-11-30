@@ -1,5 +1,5 @@
-import { SkinGraphicShowcase } from "@/components/skin-graphic-showcase";
+import { BentoShowcase } from "@/components/bento-showcase";
 
 export default function HomePage() {
-  return <SkinGraphicShowcase />;
+  return <BentoShowcase />;
 }
