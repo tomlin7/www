@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { ArrowUpRight } from "@mojilibrary/react";
 import { VisualMedia } from "@/components/visual-media";
 import type { Project } from "@/lib/projects";
 
@@ -106,8 +107,9 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
               <span className="project-image-number" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="project-view-label" aria-hidden="true">
-                view project ↗
+              <span className="project-view-label inline-flex items-center gap-1" aria-hidden="true">
+                <span>view project</span>
+                <ArrowUpRight width={13} height={13} />
               </span>
             </div>
             <div className="project-tile-caption">

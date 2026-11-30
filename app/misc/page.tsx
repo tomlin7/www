@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "@mojilibrary/react";
 import data from "@/content/portfolio.json";
 import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
@@ -62,7 +63,10 @@ function Track({
         <strong>{track.title}</strong>
         <span className="track-artist">{track.artist}</span>
       </span>
-      <span className="track-duration">{track.duration} ↗</span>
+      <span className="track-duration inline-flex items-center gap-1">
+        <span>{track.duration}</span>
+        <ArrowUpRight width={12} height={12} aria-hidden="true" />
+      </span>
     </a>
   );
 }

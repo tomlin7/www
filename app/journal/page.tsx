@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight } from "@mojilibrary/react";
 import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
 import { pageMetadata } from "@/lib/site";
@@ -37,7 +38,7 @@ export default function JournalPage() {
             <div>
               <Link className="writing-title" href={`/journal/${entry.slug}`}>
                 <h2>{entry.title}</h2>
-                <span aria-hidden="true">↗</span>
+                <ArrowUpRight width={15} height={15} aria-hidden="true" />
               </Link>
               <p className="tech-stack">
                 {entry.tags.length > 0 ? entry.tags.join(" / ") : "log"}{" "}

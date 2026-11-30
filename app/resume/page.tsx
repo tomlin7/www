@@ -1,3 +1,4 @@
+import { ArrowDown, ArrowUpRight } from "@mojilibrary/react";
 import data from "@/lib/portfolio";
 import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
@@ -14,11 +15,20 @@ export default function ResumePage() {
     <main id="main-content" className="reading-page">
       <PageHeading title="Resume" description="Dheeraj C. · Bengaluru, India">
         <div className="heading-links">
-          <a className="text-link" href="/Resume.pdf" download>
-            download pdf ↓
+          <a
+            className="text-link inline-flex items-center gap-1"
+            href="/Resume.pdf"
+            download
+          >
+            <span>download pdf</span>
+            <ArrowDown width={13} height={13} aria-hidden="true" />
           </a>
-          <a className="small-link" href="mailto:hello@tomlin7.com">
-            hello@tomlin7.com ↗
+          <a
+            className="small-link inline-flex items-center gap-1"
+            href="mailto:hello@tomlin7.com"
+          >
+            <span>hello@tomlin7.com</span>
+            <ArrowUpRight width={13} height={13} aria-hidden="true" />
           </a>
         </div>
       </PageHeading>
@@ -40,8 +50,9 @@ export default function ResumePage() {
         </details>
       ))}
       <p className="margin-note">
-        <a className="text-link" href="/resume.txt">
-          plain text ↗
+        <a className="text-link inline-flex items-center gap-1" href="/resume.txt">
+          <span>plain text</span>
+          <ArrowUpRight width={13} height={13} aria-hidden="true" />
         </a>
       </p>
       <PageFooter />

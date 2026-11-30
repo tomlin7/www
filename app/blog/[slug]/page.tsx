@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { marked } from "marked";
+import { ArrowLeft, ArrowUpRight } from "@mojilibrary/react";
 import data from "@/content/portfolio.json";
 import { PageFooter } from "@/components/page-footer";
 import { pageMetadata, siteUrl } from "@/lib/site";
@@ -60,9 +61,10 @@ export default async function PostPage({ params }: Props) {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <header className="article-heading" data-koi-avoid>
-        <Link href="/blog" className="small-link">
-          ← all notes
+      <header className="article-heading">
+        <Link href="/blog" className="small-link inline-flex items-center gap-1.5">
+          <ArrowLeft width={14} height={14} aria-hidden="true" />
+          <span>all notes</span>
         </Link>
         <p className="eyebrow">
           <time dateTime={post.date}>{post.date}</time> / {post.readTime}
@@ -70,10 +72,19 @@ export default async function PostPage({ params }: Props) {
         <h1>{post.title}</h1>
         <div className="article-tools">
           <span>{post.category.toLowerCase()}</span>
-          <a href={`/blog/${slug}.md`}>read as markdown ↗</a>
+          <a href={`/blog/${slug}.md`} className="inline-flex items-center gap-1">
+            <span>read as markdown</span>
+            <ArrowUpRight width={13} height={13} aria-hidden="true" />
+          </a>
           {post.medium && (
-            <a href={post.medium} target="_blank" rel="noopener noreferrer">
-              also on medium ↗
+            <a
+              href={post.medium}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1"
+            >
+              <span>also on medium</span>
+              <ArrowUpRight width={13} height={13} aria-hidden="true" />
             </a>
           )}
         </div>

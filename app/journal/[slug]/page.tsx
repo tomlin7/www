@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { marked } from "marked";
+import { ArrowLeft, ArrowUpRight } from "@mojilibrary/react";
 import { PageFooter } from "@/components/page-footer";
 import { pageMetadata, siteUrl } from "@/lib/site";
 import { getJournalEntry, getJournalSlugs } from "@/lib/journal";
@@ -44,9 +45,10 @@ export default async function JournalEntryPage({ params }: Props) {
 
   return (
     <main id="main-content" className="reading-page article-page">
-      <header className="article-heading" data-koi-avoid>
-        <Link href="/journal" className="small-link">
-          ← all entries
+      <header className="article-heading">
+        <Link href="/journal" className="small-link inline-flex items-center gap-1.5">
+          <ArrowLeft width={14} height={14} aria-hidden="true" />
+          <span>all entries</span>
         </Link>
         <p className="eyebrow">
           <time dateTime={entry.date}>{entry.date}</time> / {entry.readTime}
@@ -54,7 +56,10 @@ export default async function JournalEntryPage({ params }: Props) {
         <h1>{entry.title}</h1>
         <div className="article-tools">
           <span>{entry.tags.length > 0 ? entry.tags.join(", ") : "journal"}</span>
-          <a href={`/journal/${slug}/raw`}>read as markdown ↗</a>
+          <a href={`/journal/${slug}/raw`} className="inline-flex items-center gap-1">
+            <span>read as markdown</span>
+            <ArrowUpRight width={13} height={13} aria-hidden="true" />
+          </a>
         </div>
       </header>
       <article

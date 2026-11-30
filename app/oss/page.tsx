@@ -2,6 +2,7 @@ import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
 import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
+import { ArrowUpRight } from "@mojilibrary/react";
 import { projects } from "@/lib/projects";
 
 export const metadata = pageMetadata(
@@ -38,20 +39,20 @@ export default function OssPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                biscuit <span className="external-arrow">↗</span>
+                biscuit <ArrowUpRight width={14} height={14} className="inline-block external-arrow" aria-hidden="true" />
               </a>
             </h3>
             <span className="row-category">python / tree-sitter</span>
           </div>
           <p className="row-description">Native code editor with AI agents.</p>
           <a
-            className="install-command"
+            className="install-command inline-flex items-center gap-1"
             href="https://pypi.org/project/biscuit-editor/"
             target="_blank"
             rel="noopener noreferrer"
           >
             <span aria-hidden="true">$ </span>pip install biscuit-editor{" "}
-            <span aria-hidden="true">↗</span>
+            <ArrowUpRight width={12} height={12} aria-hidden="true" />
           </a>
         </article>
         <article className="open-project">
@@ -62,24 +63,24 @@ export default function OssPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                cupcake <span className="external-arrow">↗</span>
+                cupcake <ArrowUpRight width={14} height={14} className="inline-block external-arrow" aria-hidden="true" />
               </a>
             </h3>
             <span className="row-category">python / tkinter</span>
           </div>
           <p className="row-description">Embeddable code editor for Tkinter.</p>
           <a
-            className="install-command"
+            className="install-command inline-flex items-center gap-1"
             href="https://pypi.org/project/cupcake-editor/"
             target="_blank"
             rel="noopener noreferrer"
           >
             <span aria-hidden="true">$ </span>pip install cupcake-editor{" "}
-            <span aria-hidden="true">↗</span>
+            <ArrowUpRight width={12} height={12} aria-hidden="true" />
           </a>
         </article>
       </section>
-      <section className="content-section" data-koi-avoid>
+      <section className="content-section">
         <h2 className="section-label">systems & tools</h2>
         <div className="contribution-list">
           {projects
@@ -103,19 +104,18 @@ export default function OssPage() {
                 <span>
                   <strong>{project.title}</strong>
                 </span>
-                <span className="external-arrow" aria-hidden="true">
-                  ↗
-                </span>
+                <ArrowUpRight width={14} height={14} className="external-arrow" aria-hidden="true" />
               </Link>
             ))}
         </div>
         <p className="margin-note">
-          <Link className="text-link" href="/projects">
-            all projects ↗
+          <Link className="text-link inline-flex items-center gap-1" href="/projects">
+            <span>all projects</span>
+            <ArrowUpRight width={13} height={13} aria-hidden="true" />
           </Link>
         </p>
       </section>
-      <section className="content-section" data-koi-avoid>
+      <section className="content-section">
         <h2 className="section-label">contributions</h2>
         <div className="contribution-list">
           {contributions.map((item) => (
@@ -129,9 +129,7 @@ export default function OssPage() {
               <span>
                 <strong>{item.name}</strong>
               </span>
-              <span className="external-arrow" aria-hidden="true">
-                ↗
-              </span>
+              <ArrowUpRight width={14} height={14} className="external-arrow" aria-hidden="true" />
             </a>
           ))}
         </div>

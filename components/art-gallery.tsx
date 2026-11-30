@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight } from "@mojilibrary/react";
 import { VisualMedia } from "@/components/visual-media";
 
 export type Artwork = {
@@ -153,7 +154,7 @@ export function ArtGallery({ works }: { works: Artwork[] }) {
                   )
                 }
               >
-                ←
+                <ArrowLeft width={16} height={16} aria-hidden="true" />
               </button>
               <span aria-live="polite">
                 {active + 1} / {works.length}
@@ -162,7 +163,7 @@ export function ArtGallery({ works }: { works: Artwork[] }) {
                 aria-label="Next work"
                 onClick={() => setActive((index) => (index + 1) % works.length)}
               >
-                →
+                <ArrowRight width={16} height={16} aria-hidden="true" />
               </button>
             </div>
           </div>
