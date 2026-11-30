@@ -7,14 +7,20 @@
   --font-mono: var(--font-geist-mono);
 }
 :root {
-  --background: #1a1917;
-  --foreground: #ecebea;
+  color-scheme: dark;
+  --background: #171916;
+  --foreground: #f1f0e8;
+  --surface: #20231e;
+  --surface-elevated: #292d26;
+  --accent: #d6f36a;
+  --accent-fg: #171916;
+  --border: color-mix(in srgb, var(--foreground) 18%, transparent);
   --text-secondary: color-mix(
     in srgb,
-    var(--foreground) 82%,
+    var(--foreground) 78%,
     var(--background)
   );
-  --text-muted: color-mix(in srgb, var(--foreground) 72%, var(--background));
+  --text-muted: color-mix(in srgb, var(--foreground) 58%, var(--background));
 }
 * {
   box-sizing: border-box;
@@ -194,20 +200,108 @@ summary:focus-visible {
   font-size: 18px;
   line-height: 1.65;
 }
-.introduction h1,
-.introduction p {
-  margin: 0 0 12px;
-  font: inherit;
+.home-content {
+  justify-content: center;
+  margin-inline: clamp(28px, 12vw, 230px);
+  padding-block: 110px 72px;
 }
-.introduction p a {
-  border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+.home-hero {
+  width: 100%;
+  max-width: 1190px;
+  margin-inline: auto;
 }
-.introduction p a:hover {
-  opacity: 1;
+.hero-kicker,
+.hero-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.hero-kicker {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.hero-indicator {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+.hero-kicker > span:nth-child(2) {
+  margin-right: auto;
+}
+.home-hero h1 {
+  margin: clamp(30px, 6vh, 64px) 0 clamp(30px, 5vh, 56px);
+  font-family: var(--font-sans), Arial, sans-serif;
+  font-size: clamp(64px, 10.2vw, 152px);
+  font-weight: 520;
+  letter-spacing: -0.095em;
+  line-height: 0.82;
+}
+.home-hero h1 span {
+  color: var(--accent);
+}
+.hero-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr);
+  gap: clamp(32px, 8vw, 130px);
+  align-items: end;
+  max-width: 950px;
+  margin-left: 7%;
+}
+.hero-description {
+  max-width: 570px;
+  margin: 0;
+  font-size: clamp(19px, 2.2vw, 28px);
+  line-height: 1.42;
+  letter-spacing: -0.035em;
+}
+.hero-details {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+.hero-details p {
+  margin: 0 0 8px;
+}
+.hero-details a {
   color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  text-underline-offset: 4px;
+}
+.hero-footer {
+  margin-top: clamp(34px, 7vh, 72px);
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--foreground);
+  transition: color 0.2s ease;
+}
+.hero-cta span {
+  color: var(--accent);
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+.hero-cta:hover {
+  color: var(--accent);
+}
+.hero-cta:hover span {
+  transform: translate(3px, -3px);
 }
 .social-links {
-  margin-top: 1.5vh;
+  margin-top: 0;
   color: var(--text-secondary);
 }
 .social-links a {
@@ -886,8 +980,42 @@ summary:hover {
     font-size: 17px;
     line-height: 1.6;
   }
+  .home-content {
+    justify-content: center;
+    padding-top: 108px;
+    padding-bottom: 36px;
+  }
+  .hero-kicker,
+  .hero-footer {
+    font-size: 9px;
+  }
+  .hero-kicker {
+    flex-wrap: wrap;
+  }
+  .hero-kicker .hero-location,
+  .hero-index {
+    display: none;
+  }
+  .home-hero h1 {
+    margin-block: 34px;
+    font-size: clamp(62px, 13vw, 112px);
+  }
+  .hero-bottom {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-left: 0;
+  }
+  .hero-description {
+    max-width: 560px;
+  }
+  .hero-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 34px;
+  }
   .social-links {
-    margin-top: 20px;
+    margin-top: 0;
   }
   .reading-page {
     padding-top: max(140px, 18vw);
