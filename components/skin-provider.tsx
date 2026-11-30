@@ -10,17 +10,21 @@ import {
 } from "react";
 import { DEFAULT_SKIN, SKINS, type SkinDefinition } from "@/lib/skins";
 import { radioSound } from "@/lib/radio-sound";
+import { SkinMoodboardModal } from "@/components/skin-moodboard-modal";
 
 interface SkinContextValue {
   skin: SkinDefinition;
   dialIndex: number;
   isSpinning: boolean;
   muted: boolean;
+  isMoodboardOpen: boolean;
   setSkinByIndex: (index: number, silent?: boolean) => void;
   nextSkin: () => void;
   prevSkin: () => void;
   spinRandom: () => void;
   toggleMute: () => void;
+  openMoodboard: () => void;
+  closeMoodboard: () => void;
 }
 
 const SkinContext = createContext<SkinContextValue | null>(null);
@@ -37,6 +41,7 @@ export function SkinProvider({ children }: { children: React.ReactNode }) {
   );
   const [isSpinning, setIsSpinning] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [isMoodboardOpen, setIsMoodboardOpen] = useState(false);
   const spinTimerRef = useRef<number | null>(null);
 
   // Hydrate from URL param or localStorage
@@ -48,8 +53,10 @@ export function SkinProvider({ children }: { children: React.ReactNode }) {
     if (targetId) {
       const idx = SKINS.findIndex((s) => s.id === targetId);
       if (idx >= 0) {
-        setSkinIndex(idx);
-        setDialIndex(idx);
+        requestAnimationFrame(() => {
+          setSkinIndex(idx);
+          setDialIndex(idx);
+        });
       }
     }
   }, []);
@@ -99,31 +106,26 @@ export function SkinProvider({ children }: { children: React.ReactNode }) {
     setIsSpinning(true);
     radioSound.playStaticSweep(0.32);
 
-    // Pick a target at least 7 stations away for a satisfying flywheel spin
-    const offset = 7 + Math.floor(Math.random() * (SKINS.length - 10));
-    const totalSteps = 11;
-    let step = 0;
-    const startIdx = dialIndex;
-    const targetIdx = (startIdx + offset) % SKINS.length;
+    const totalSteps = 16 + Math.floor(Math.random() * 12);
+    let currentStep = 0;
+    const direction = Math.random() > 0.5 ? 1 : -1;
+    let tempIndex = dialIndex;
 
     const tick = () => {
-      step++;
-      const progress = step / totalSteps;
-      // Ease-out quadratic progression across stations
-      const eased = 1 - Math.pow(1 - progress, 2);
-      const currentDial =
-        Math.round(startIdx + offset * eased) % SKINS.length;
+      tempIndex =
+        ((tempIndex + direction) % SKINS.length + SKINS.length) % SKINS.length;
+      setDialIndex(tempIndex);
+      radioSound.playTick(0.85 + (currentStep / totalSteps) * 0.4);
 
-      setDialIndex(currentDial);
-      radioSound.playTick(1 + (1 - progress) * 1.5);
-
-      if (step < totalSteps) {
-        const delay = 36 + Math.pow(progress, 2.2) * 155;
+      currentStep += 1;
+      if (currentStep < totalSteps) {
+        const progress = currentStep / totalSteps;
+        const delay = 25 + Math.pow(progress, 2.5) * 220;
         spinTimerRef.current = window.setTimeout(tick, delay);
       } else {
-        setDialIndex(targetIdx);
-        setSkinIndex(targetIdx);
+        setSkinIndex(tempIndex);
         setIsSpinning(false);
+        spinTimerRef.current = null;
         radioSound.playLock();
       }
     };
@@ -139,6 +141,19 @@ export function SkinProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const openMoodboard = useCallback(() => setIsMoodboardOpen(true), []);
+  const closeMoodboard = useCallback(() => setIsMoodboardOpen(false), []);
+
+  const handleSelectSkinId = useCallback(
+    (skinId: string) => {
+      const idx = SKINS.findIndex((s) => s.id === skinId);
+      if (idx >= 0) {
+        setSkinByIndex(idx);
+      }
+    },
+    [setSkinByIndex],
+  );
+
   useEffect(() => {
     return () => clearSpin();
   }, [clearSpin]);
@@ -150,14 +165,23 @@ export function SkinProvider({ children }: { children: React.ReactNode }) {
         dialIndex,
         isSpinning,
         muted,
+        isMoodboardOpen,
         setSkinByIndex,
         nextSkin,
         prevSkin,
         spinRandom,
         toggleMute,
+        openMoodboard,
+        closeMoodboard,
       }}
     >
       {children}
+      <SkinMoodboardModal
+        skin={SKINS[dialIndex] ?? skin}
+        isOpen={isMoodboardOpen}
+        onClose={closeMoodboard}
+        onSelectSkin={handleSelectSkinId}
+      />
     </SkinContext.Provider>
   );
 }

@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
+  Eye,
   MoreHorizontal,
   RotateRight,
   VolumeMute,
@@ -23,6 +24,7 @@ export function SkinSpinner() {
     prevSkin,
     spinRandom,
     toggleMute,
+    openMoodboard,
   } = useSkin();
 
   const [hovered, setHovered] = useState(false);
@@ -78,19 +80,30 @@ export function SkinSpinner() {
                 {activeDialSkin.tagline}
               </span>
             </div>
-            <button
-              type="button"
-              className="radio-icon-btn"
-              onClick={toggleMute}
-              aria-label={muted ? "Unmute radio sound" : "Mute radio sound"}
-              title={muted ? "Unmute sound" : "Mute sound"}
-            >
-              {muted ? (
-                <VolumeMute width={15} height={15} />
-              ) : (
-                <VolumeUp width={15} height={15} />
-              )}
-            </button>
+            <div className="radio-header-actions">
+              <button
+                type="button"
+                className="radio-spec-btn"
+                onClick={openMoodboard}
+                title="View All 4 Posters & Design Spec"
+              >
+                <Eye width={13} height={13} />
+                <span>MOODBOARD</span>
+              </button>
+              <button
+                type="button"
+                className="radio-icon-btn"
+                onClick={toggleMute}
+                aria-label={muted ? "Unmute radio sound" : "Mute radio sound"}
+                title={muted ? "Unmute sound" : "Mute sound"}
+              >
+                {muted ? (
+                  <VolumeMute width={15} height={15} />
+                ) : (
+                  <VolumeUp width={15} height={15} />
+                )}
+              </button>
+            </div>
           </div>
 
           <div className="radio-dial-row">
