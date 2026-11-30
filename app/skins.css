@@ -1242,23 +1242,40 @@ html[data-skin="rebus"] .site-shell:not(.is-terminal) {
 }
 
 html[data-skin="rebus"] .desktop-nav {
-  background: rgba(244, 241, 234, 0.9);
-  border: 1px solid rgba(18, 18, 18, 0.14);
-  box-shadow: 0 10px 28px rgba(18, 18, 18, 0.08);
+  top: 16px;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 0;
+  background: rgba(244, 241, 234, 0.92);
+  border: none;
+  border-bottom: 1.5px solid rgba(18, 18, 18, 0.16);
+  box-shadow: none;
 }
 
 html[data-skin="rebus"] .desktop-nav a {
-  color: rgba(18, 18, 18, 0.68);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(18, 18, 18, 0.62);
 }
 
 html[data-skin="rebus"] .desktop-nav a:hover {
   color: #121212;
-  background: rgba(18, 18, 18, 0.07);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 html[data-skin="rebus"] .desktop-nav a[aria-current="page"] {
-  background: #121212;
-  color: #f4f1ea;
+  background: #fde047;
+  color: #121212;
+  font-family: var(--font-instrument), Georgia, serif;
+  font-style: italic;
+  font-size: 16px;
+  padding: 2px 11px;
+  transform: rotate(-1.5deg);
 }
 
 /* Rebus Home Poster */
@@ -1547,24 +1564,237 @@ html[data-skin="rebus"] .desktop-nav a[aria-current="page"] {
 }
 
 /* --------------------------------------------------------------------------
-   Rebus Overrides for ALL Subpages (/projects, /oss, /resume, /blog, etc.)
+   Rebus Cutout Sticker SVG Sizes & Subpage Editorial Styles
    -------------------------------------------------------------------------- */
+.rebus-sticker-link {
+  text-decoration: none;
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.rebus-ticket-svg {
+  width: 112px;
+  height: 46px;
+  transform: rotate(4deg);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
+}
+
+.rebus-ticket-svg svg,
+.rebus-chili-svg svg,
+.rebus-chip-svg svg,
+.rebus-vinyl-svg svg,
+.rebus-coffee-svg svg,
+.rebus-box-svg svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rebus-chili-svg {
+  width: 80px;
+  height: 42px;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.18));
+}
+
+.rebus-chip-svg {
+  width: 58px;
+  height: 48px;
+  transform: rotate(4deg);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.16));
+}
+
+.rebus-vinyl-svg {
+  width: 48px;
+  height: 48px;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.16));
+}
+
+.rebus-coffee-svg {
+  width: 48px;
+  height: 48px;
+  transform: rotate(5deg);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12));
+}
+
+.rebus-box-svg {
+  width: 48px;
+  height: 48px;
+  transform: rotate(-4deg);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.14));
+}
+
+.rebus-subpage {
+  justify-content: flex-start;
+  gap: 28px;
+}
+
+.rebus-sub-headline {
+  margin: 0;
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  color: #121212;
+}
+
+.rebus-lead-copy {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  color: #121212;
+}
+
+.rebus-lead-copy code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8em;
+  background: rgba(18, 18, 18, 0.07);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.rebus-section-head {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(18, 18, 18, 0.52);
+  margin-top: 8px;
+}
+
+.rebus-index-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1.5px solid rgba(18, 18, 18, 0.16);
+}
+
+.rebus-index-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 6px;
+  border-bottom: 1.5px solid rgba(18, 18, 18, 0.12);
+  text-decoration: none;
+  color: #121212;
+  transition: background-color 0.18s ease, padding-left 0.18s ease;
+}
+
+.rebus-index-row:hover {
+  background: rgba(18, 18, 18, 0.03);
+  padding-left: 12px;
+}
+
+.rebus-row-num {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(18, 18, 18, 0.45);
+  flex-shrink: 0;
+}
+
+.rebus-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.rebus-row-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.rebus-row-title {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #121212;
+}
+
+.rebus-row-tag {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  color: rgba(18, 18, 18, 0.56);
+}
+
+.rebus-row-sub {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: rgba(18, 18, 18, 0.68);
+}
+
+.rebus-row-arrow {
+  color: rgba(18, 18, 18, 0.45);
+  flex-shrink: 0;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.rebus-index-row:hover .rebus-row-arrow {
+  transform: translate(2px, -2px);
+  color: #e11d48;
+}
+
+.rebus-inline-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rebus-resume-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-top: 1.5px solid rgba(18, 18, 18, 0.16);
+  padding-top: 22px;
+}
+
+.rebus-resume-block {
+  padding-bottom: 20px;
+  border-bottom: 1.5px solid rgba(18, 18, 18, 0.1);
+}
+
+.rebus-resume-heading {
+  margin: 0 0 10px;
+  font-family: var(--font-instrument), Georgia, serif;
+  font-style: italic;
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: #121212;
+}
+
+.rebus-resume-body {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(18, 18, 18, 0.82);
+}
+
+.rebus-resume-body p {
+  margin: 0 0 10px;
+}
+
+/* Clean Paper Overrides for Article, Project-Study & Gallery Pages in Rebus */
 html[data-skin="rebus"] .reading-page .page-heading,
 html[data-skin="rebus"] .reading-page .article-heading,
 html[data-skin="rebus"] .reading-page .project-study-heading,
 html[data-skin="rebus"] .gallery-page .gallery-heading {
-  background: #ffffff;
+  background: transparent;
   color: #121212;
-  border: 2px solid #121212;
-  border-radius: 16px;
-  box-shadow: 5px 5px 0 #121212;
+  border: none;
+  border-bottom: 1.5px solid rgba(18, 18, 18, 0.16);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 0 24px;
 }
 
 html[data-skin="rebus"] .reading-page .page-heading h1,
 html[data-skin="rebus"] .reading-page .article-heading h1,
 html[data-skin="rebus"] .reading-page .project-study-heading h1 {
   font-family: var(--font-instrument), Georgia, serif;
-  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
   font-weight: 400;
   color: #121212;
 }
@@ -1574,62 +1804,27 @@ html[data-skin="rebus"] .reading-page .article-heading .eyebrow,
 html[data-skin="rebus"] .reading-page .project-study-heading p,
 html[data-skin="rebus"] .gallery-page .gallery-intro,
 html[data-skin="rebus"] .gallery-page .gallery-description {
-  color: rgba(18, 18, 18, 0.72);
-}
-
-html[data-skin="rebus"] .reading-page .section-label {
-  color: rgba(18, 18, 18, 0.58);
-}
-
-html[data-skin="rebus"] .reading-page .writing-row,
-html[data-skin="rebus"] .reading-page .open-project,
-html[data-skin="rebus"] .reading-page .contribution-row,
-html[data-skin="rebus"] .reading-page .resume-disclosure,
-html[data-skin="rebus"] .reading-page .skills-list details,
-html[data-skin="rebus"] .reading-page .track-row,
-html[data-skin="rebus"] .projects-view .project-tile {
-  background: #ffffff;
-  color: #121212;
-  border: 2px solid #121212;
-  border-radius: 16px;
-  box-shadow: 4px 4px 0 #121212;
-}
-
-html[data-skin="rebus"] .reading-page .writing-row:first-child,
-html[data-skin="rebus"] .projects-view .project-tile:first-child {
-  background: #fde047;
-  color: #121212;
-}
-
-html[data-skin="rebus"] .reading-page .writing-row:nth-child(4n + 2),
-html[data-skin="rebus"] .reading-page .open-project:nth-of-type(2),
-html[data-skin="rebus"] .projects-view .project-tile:nth-child(4n + 2) {
-  background: #dbeafe;
-  color: #121212;
-}
-
-html[data-skin="rebus"] .reading-page .writing-row:nth-child(4n + 3),
-html[data-skin="rebus"] .projects-view .project-tile:nth-child(4n + 3) {
-  background: #fce7f3;
-  color: #121212;
-}
-
-html[data-skin="rebus"] .reading-page .resume-disclosure summary h2,
-html[data-skin="rebus"] .reading-page .resume-text {
-  color: #121212;
+  color: rgba(18, 18, 18, 0.68);
 }
 
 html[data-skin="rebus"] .reading-page .article-body,
 html[data-skin="rebus"] .reading-page .prose,
 html[data-skin="rebus"] .reading-page .project-study-body {
-  background: #ffffff;
+  background: transparent;
   color: #121212;
-  border: 2px solid #121212;
-  border-radius: 16px;
+  border: none;
+  border-radius: 0;
+  padding: 18px 0;
 }
 
-html[data-skin="rebus"] .reading-page .install-command {
-  background: #f4f1ea;
-  border: 1.5px solid #121212;
-  color: #121212;
+html[data-skin="rebus"] .reading-page .project-study-image {
+  border-radius: 14px;
+  background: rgba(18, 18, 18, 0.05);
 }
+
+html[data-skin="rebus"] .gallery-page .gallery-grid figure,
+html[data-skin="rebus"] .gallery-page .gallery-item {
+  border-radius: 14px;
+  background: rgba(18, 18, 18, 0.04);
+}
+

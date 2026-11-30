@@ -4,13 +4,21 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "@mojilibrary/react";
 import { VisualMedia } from "@/components/visual-media";
+import { useSkin } from "@/components/skin-provider";
+import {
+  StickerCascade,
+  StickerChili,
+  StickerPackageBox,
+} from "@/components/rebus-stickers";
 import type { Project } from "@/lib/projects";
 
 export function ProjectReel({ projects }: { projects: Project[] }) {
+  const { skin } = useSkin();
   const viewport = useRef<HTMLElement>(null);
   const reel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (skin.id === "rebus") return;
     const element = viewport.current;
     if (!element) return;
     const wheel = (event: WheelEvent) => {
@@ -38,7 +46,51 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
     };
     element.addEventListener("wheel", wheel, { passive: false });
     return () => element.removeEventListener("wheel", wheel);
-  }, []);
+  }, [skin.id]);
+
+  if (skin.id === "rebus") {
+    return (
+      <div className="rebus-page-wrapper">
+        <main id="main-content" className="rebus-poster rebus-subpage">
+          <header className="rebus-top-meta">
+            <span>PROJECTS · {projects.length} SHIPPED</span>
+            <span>RUST · GO · PYTHON · SYSTEMS</span>
+          </header>
+
+          <h1 className="rebus-sub-headline">
+            Things I&apos;ve <StickerPackageBox />{" "}
+            <span className="rebus-serif-word">built</span> &amp;{" "}
+            <StickerCascade /> shipped <StickerChili />
+          </h1>
+
+          <div className="rebus-index-list">
+            {projects.map((project, index) => (
+              <Link
+                key={project.slug}
+                id={project.slug}
+                href={`/projects/${project.slug}`}
+                className="rebus-index-row"
+              >
+                <span className="rebus-row-num">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="rebus-row-main">
+                  <div className="rebus-row-title-line">
+                    <span className="rebus-row-title">{project.title}</span>
+                    <span className="rebus-row-tag">
+                      {project.technologies.slice(0, 3).join(" · ")}
+                    </span>
+                  </div>
+                  <p className="rebus-row-sub">{project.subtitle}</p>
+                </div>
+                <ArrowUpRight width={18} height={18} className="rebus-row-arrow" />
+              </Link>
+            ))}
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <main
