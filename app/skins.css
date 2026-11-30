@@ -1,27 +1,18 @@
 /* ==========================================================================
-   BENTO UI (Skin #01)
-   Inspiration: Clean, modular, rounded compartment design (Yandex / Apple / Honk)
+   BENTO BOX (Skin #01)
+   Tight modular grid with high-contrast surfaces and bespoke design elements.
    ========================================================================== */
 
-:root {
-  --bento-bg: #09090b;
-  --bento-card-bg: #141418;
-  --bento-card-border: rgba(255, 255, 255, 0.08);
-  --bento-card-radius: 28px;
-  --bento-text: #f4f4f5;
-  --bento-text-muted: #a1a1aa;
-  --bento-accent-purple: #6366f1;
-}
-
 body {
-  background-color: var(--bento-bg);
-  color: var(--bento-text);
+  background-color: #000000;
+  color: #f4f4f5;
 }
 
 .site-shell.is-home {
   height: auto !important;
   min-height: 100svh !important;
   overflow: visible !important;
+  background: #000000;
 }
 
 .is-home .site-body {
@@ -30,551 +21,542 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Bento Container & Grid Layout
+   Container & Grid Geometry
    -------------------------------------------------------------------------- */
 .bento-page-wrapper {
   width: 100%;
-  min-height: 100vh;
-  padding: 80px 20px 120px;
+  min-height: 100svh;
+  padding: 88px 20px 96px;
   box-sizing: border-box;
-}
-
-@media (max-width: 768px) {
-  .bento-page-wrapper {
-    padding: 60px 14px 100px;
-  }
+  background: #000000;
 }
 
 .bento-container {
   width: 100%;
-  max-width: 1240px;
+  max-width: 920px;
   margin: 0 auto;
 }
 
 .bento-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 12px;
 }
 
 @media (min-width: 768px) {
   .bento-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    grid-auto-rows: 200px;
   }
 }
 
 @media (min-width: 1024px) {
   .bento-grid {
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: minmax(180px, auto);
-    gap: 20px;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 210px 200px 200px 190px;
+    gap: 12px;
   }
 
-  .bento-hero-card {
-    grid-column: span 2;
-    grid-row: span 1;
+  .bento-tile-hero {
+    grid-column: 1 / 8;
+    grid-row: 1;
   }
 
-  .bento-sticky-card {
-    grid-column: span 1;
+  .bento-tile-sprint {
+    grid-column: 8 / 13;
+    grid-row: 1;
   }
 
-  .bento-telemetry-card {
-    grid-column: span 1;
+  .bento-tile-hiroshi {
+    grid-column: 1 / 5;
+    grid-row: 2 / 4;
   }
 
-  .bento-cylinder-card {
-    grid-column: span 1;
-    grid-row: span 2;
+  .bento-tile-biscuit {
+    grid-column: 5 / 9;
+    grid-row: 2;
   }
 
-  .bento-editor-card {
-    grid-column: span 1;
+  .bento-tile-quorum {
+    grid-column: 5 / 9;
+    grid-row: 3;
   }
 
-  .bento-handheld-card {
-    grid-column: span 1;
+  .bento-tile-oss {
+    grid-column: 9 / 13;
+    grid-row: 2 / 4;
   }
 
-  .bento-academic-card {
-    grid-column: span 1;
-    grid-row: span 2;
+  .bento-tile-terminal {
+    grid-column: 1 / 7;
+    grid-row: 4;
   }
 
-  .bento-terminal-card {
-    grid-column: span 2;
-  }
-
-  .bento-accent-purple-card {
-    grid-column: span 2;
+  .bento-tile-violet {
+    grid-column: 7 / 13;
+    grid-row: 4;
   }
 }
 
 /* --------------------------------------------------------------------------
-   Bento Card Base Styles
+   Card Base & Typography
    -------------------------------------------------------------------------- */
 .bento-card {
-  background: var(--bento-card-bg);
-  border: 1px solid var(--bento-card-border);
-  border-radius: var(--bento-card-radius);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 16px 36px -12px rgba(0, 0, 0, 0.7);
-  overflow: hidden;
   position: relative;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   display: flex;
   flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  text-decoration: none;
+  min-height: 190px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.24s ease;
 }
 
 .bento-card:hover {
-  border-color: rgba(255, 255, 255, 0.16);
   transform: translateY(-2px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 24px 44px -14px rgba(0, 0, 0, 0.85);
 }
 
 .bento-card-inner {
-  padding: 28px 24px;
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   flex: 1;
-  position: relative;
-  z-index: 1;
+  padding: 22px 24px 20px;
 }
 
-@media (max-width: 640px) {
-  .bento-card-inner {
-    padding: 22px 18px;
-  }
+.bento-title {
+  margin: 0;
+  font-size: 1.38rem;
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
 }
 
-/* Card Kicker Label */
-.bento-kicker-tag {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--bento-text-muted);
-  margin-bottom: 10px;
-  display: block;
+.bento-title.is-dark {
+  color: #141519;
 }
 
-.bento-kicker-tag.is-light {
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.bento-card-heading {
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1.25;
+.bento-title.is-light {
   color: #ffffff;
-  margin: 0 0 10px;
-  letter-spacing: -0.02em;
 }
 
-.bento-card-desc {
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--bento-text-muted);
-  margin: 0 0 18px;
-}
-
-/* Bottom Metadata Row with Round Arrow Button */
-.bento-bottom-row {
-  margin-top: auto;
-  padding-top: 18px;
+.bento-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-}
-
-.bento-bottom-label {
   font-size: 12px;
-  font-weight: 500;
-  color: var(--bento-text-muted);
-  letter-spacing: 0.02em;
+  font-weight: 400;
+  letter-spacing: 0.01em;
 }
 
-.bento-arrow-btn {
+.bento-footer.is-dark {
+  color: rgba(20, 21, 25, 0.62);
+}
+
+.bento-footer.is-light {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.bento-footer-with-icon {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  flex-shrink: 0;
+  gap: 6px;
 }
 
-.bento-arrow-btn:hover {
-  background: #ffffff;
-  color: #000000;
-  transform: scale(1.08);
+.bento-arrow {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.bento-arrow-btn.is-white {
-  background: #ffffff;
-  color: #000000;
-}
-
-.bento-arrow-btn.is-white:hover {
-  background: rgba(255, 255, 255, 0.85);
-  transform: scale(1.08);
+.bento-card:hover .bento-arrow {
+  transform: translateX(3px);
 }
 
 /* --------------------------------------------------------------------------
-   1. Hero Identity Card
+   TILE 1: Crisp Light Card + Acoustic Dot Wave
    -------------------------------------------------------------------------- */
-.bento-status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: #d4d4d8;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 4px 12px;
-  border-radius: 9999px;
-  margin-bottom: 16px;
-  width: fit-content;
+.bento-tile-hero {
+  background: #f3f4f6;
 }
 
-.bento-pulse-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background: #22c55e;
-  box-shadow: 0 0 8px #22c55e;
-  animation: bento-pulse 2s infinite ease-in-out;
-}
-
-@keyframes bento-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.85); }
-}
-
-.bento-hero-name {
-  font-size: clamp(2.2rem, 4vw, 3.2rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  color: #ffffff;
-  margin: 0 0 6px;
-}
-
-.bento-hero-role {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--bento-accent-purple);
-  margin: 0 0 14px;
-}
-
-.bento-hero-bio {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: #d4d4d8;
-  max-width: 520px;
-  margin: 0 0 20px;
-}
-
-.bento-social-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.bento-social-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  font-weight: 500;
-  color: #d4d4d8;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 4px 10px;
-  border-radius: 8px;
-  transition: all 0.15s ease;
-}
-
-.bento-social-chip:hover {
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.25);
-}
-
-/* --------------------------------------------------------------------------
-   2. Sticky Note Card (Warm Crimson Memo)
-   -------------------------------------------------------------------------- */
-.bento-sticky-note {
-  background: #e11d48;
-  border-radius: 12px;
-  padding: 16px 18px;
-  box-shadow: 0 10px 24px -6px rgba(225, 29, 72, 0.4);
-  position: relative;
-  transform: rotate(-1.5deg);
-  margin: 10px 0 18px;
-}
-
-.sticky-pin-tape {
-  width: 44px;
-  height: 12px;
-  background: rgba(255, 255, 255, 0.4);
+.bento-wave-bg {
   position: absolute;
-  top: -6px;
-  left: 50%;
-  transform: translateX(-50%);
-  border-radius: 2px;
-}
-
-.sticky-note-text {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: #ffffff;
-  margin: 0 0 8px;
-}
-
-.sticky-author {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: rgba(255, 255, 255, 0.8);
-  text-transform: uppercase;
-}
-
-/* --------------------------------------------------------------------------
-   3. Telemetry Equalizer Card
-   -------------------------------------------------------------------------- */
-.bento-equalizer-graphic {
-  width: 100%;
-  height: 56px;
-  margin: 8px 0 14px;
+  inset: 0;
   display: flex;
-  align-items: center;
-}
-
-.bento-eq-svg {
-  width: 100%;
-  height: 100%;
-}
-
-.bento-sub-metric {
-  font-size: 12px;
-  color: var(--bento-text-muted);
-  line-height: 1.4;
-  margin: 0 0 12px;
-}
-
-/* --------------------------------------------------------------------------
-   4. Hardware Cylinder Device Card (Tall)
-   -------------------------------------------------------------------------- */
-.bento-image-frame {
-  width: 100%;
-  border-radius: 18px;
-  overflow: hidden;
-  background: #09090b;
-  margin-bottom: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.bento-cylinder-img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease;
-}
-
-.bento-card:hover .bento-cylinder-img {
-  transform: scale(1.03);
-}
-
-/* --------------------------------------------------------------------------
-   5. Biscuit Code Editor Card
-   -------------------------------------------------------------------------- */
-.bento-code-window {
-  background: #09090b;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 10px 14px;
-  margin: 6px 0 14px;
-}
-
-.code-window-top {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-bottom: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  padding-bottom: 6px;
-}
-
-.code-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-}
-
-.code-dot.red { background: #ef4444; }
-.code-dot.yellow { background: #facc15; }
-.code-dot.green { background: #22c55e; }
-
-.code-file-tab {
-  font-family: var(--font-mono, monospace);
-  font-size: 10px;
-  color: #71717a;
-  margin-left: 8px;
-}
-
-.code-window-pre {
-  margin: 0;
-  font-family: var(--font-mono, monospace);
-  font-size: 11px;
-  line-height: 1.5;
-  color: #e4e4e7;
-}
-
-.token-fn { color: #818cf8; font-weight: 700; }
-.token-name { color: #38bdf8; }
-
-/* --------------------------------------------------------------------------
-   6. Handheld Dev Device Card
-   -------------------------------------------------------------------------- */
-.bento-handheld-frame {
-  margin: 4px 0 12px;
-}
-
-.bento-handheld-img {
-  width: 100%;
-  height: 160px;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease;
-}
-
-.bento-card:hover .bento-handheld-img {
-  transform: scale(1.03);
-}
-
-/* --------------------------------------------------------------------------
-   7. Academic & Research Ledger (Tall)
-   -------------------------------------------------------------------------- */
-.bento-academic-detail {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin: 8px 0 20px;
-}
-
-.academic-item {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  padding-bottom: 14px;
-}
-
-.academic-badge {
-  display: inline-block;
-  font-size: 10px;
-  font-weight: 700;
-  color: #818cf8;
-  background: rgba(99, 102, 241, 0.12);
-  border: 1px solid rgba(99, 102, 241, 0.25);
-  padding: 2px 8px;
-  border-radius: 4px;
-  margin-bottom: 6px;
-}
-
-.academic-item h4 {
-  font-size: 14px;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 4px;
-}
-
-.academic-meta {
-  font-size: 11px;
-  color: var(--bento-text-muted);
-  margin: 0;
-}
-
-.academic-desc {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #a1a1aa;
-  margin: 0;
-}
-
-/* --------------------------------------------------------------------------
-   8. Unkernel Terminal Card with Perspective Rays
-   -------------------------------------------------------------------------- */
-.bento-terminal-card {
-  position: relative;
-  overflow: hidden;
-}
-
-.bento-rays-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 100%;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 28px 24px 14px 120px;
+  gap: 8px;
   pointer-events: none;
-  opacity: 0.75;
-}
-
-.bento-rays-svg {
-  width: 100%;
-  height: 100%;
-}
-
-.bento-terminal-content {
-  position: relative;
   z-index: 1;
 }
 
+.bento-wave-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+}
+
+.bento-wave-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(20, 21, 25, 0.14);
+}
+
 /* --------------------------------------------------------------------------
-   9. Solid Vibrant Purple Accent Card
+   TILE 2: Warm Olive/Amber Gradient + Red Sticky Note
    -------------------------------------------------------------------------- */
-.bento-accent-purple-card {
-  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 16px 36px -12px rgba(124, 58, 237, 0.5);
-  color: #ffffff;
+.bento-tile-sprint {
+  background: radial-gradient(
+      circle at 78% 58%,
+      rgba(229, 214, 148, 0.92) 0%,
+      rgba(164, 158, 96, 0.92) 48%,
+      rgba(105, 108, 62, 0.96) 100%
+    );
 }
 
-.bento-accent-purple-card:hover {
-  border-color: rgba(255, 255, 255, 0.3);
-  box-shadow: 0 24px 44px -14px rgba(124, 58, 237, 0.65);
+.bento-sticky-graphic {
+  position: absolute;
+  right: 26px;
+  bottom: 34px;
+  z-index: 1;
+  pointer-events: none;
 }
 
-.bento-purple-heading {
-  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
-  font-weight: 800;
-  line-height: 1.2;
-  color: #ffffff;
-  margin: 0 0 10px;
-  letter-spacing: -0.02em;
+.bento-sticky-paper {
+  width: 92px;
+  height: 92px;
+  background: linear-gradient(155deg, #fb3648 0%, #dc1b2d 100%);
+  border-radius: 4px 4px 14px 4px;
+  transform: rotate(7deg);
+  box-shadow:
+    0 14px 24px -6px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform 0.25s ease;
 }
 
-.bento-purple-desc {
-  font-size: 13px;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.85);
-  margin: 0 0 18px;
-  max-width: 480px;
+.bento-tile-sprint:hover .bento-sticky-paper {
+  transform: rotate(4deg) scale(1.03);
 }
 
-.bento-purple-email {
-  font-size: 13px;
-  font-weight: 600;
-  color: #ffffff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.bento-sticky-glyph {
+  color: rgba(45, 8, 12, 0.72);
+}
+
+.bento-sticky-line {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(45, 8, 12, 0.38);
+}
+
+.bento-sticky-line.w-12 {
+  width: 36px;
+}
+
+.bento-sticky-line.w-8 {
+  width: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   TILE 3: Deep Obsidian + Emerald Core Module (Hiroshi OS)
+   -------------------------------------------------------------------------- */
+.bento-tile-hiroshi {
+  background: #0a0b0d;
+}
+
+.bento-core-graphic {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 42px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bento-core-glow {
+  position: absolute;
+  width: 220px;
+  height: 160px;
+  bottom: 72px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 185, 129, 0.42) 0%,
+    rgba(16, 185, 129, 0.08) 55%,
+    transparent 75%
+  );
+  filter: blur(18px);
+}
+
+.bento-core-chassis {
+  position: relative;
+  width: 176px;
+  height: 210px;
+  border-radius: 28px 28px 18px 18px;
+  background: linear-gradient(
+    180deg,
+    #1c1f24 0%,
+    #111317 45%,
+    #0a0b0d 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    0 24px 40px -12px rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 22px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-tile-hiroshi:hover .bento-core-chassis {
+  transform: translateY(-4px);
+}
+
+.bento-core-ring {
+  width: 112px;
+  height: 58px;
+  border-radius: 9999px;
+  padding: 4px;
+  background: conic-gradient(
+    from 180deg,
+    #10b981,
+    #34d399,
+    #059669,
+    #6ee7b7,
+    #10b981
+  );
+  box-shadow:
+    0 0 24px rgba(16, 185, 129, 0.55),
+    0 0 8px rgba(52, 211, 153, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bento-core-well {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: #0d1014;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bento-core-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #34d399;
+  box-shadow: 0 0 10px #34d399;
+}
+
+.bento-core-ticks {
+  margin-top: 32px;
+  display: flex;
+  gap: 10px;
+}
+
+.bento-core-ticks span {
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   TILE 4: Warm Sand/Cream + Minimal Editor Pill (Biscuit)
+   -------------------------------------------------------------------------- */
+.bento-tile-biscuit {
+  background: linear-gradient(150deg, #ede7dd 0%, #ddd4c6 100%);
+}
+
+.bento-editor-graphic {
+  position: absolute;
+  right: 22px;
+  bottom: 46px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bento-editor-pill {
+  background: #1a1b20;
+  color: #e4e4e7;
+  padding: 10px 14px;
+  border-radius: 12px;
+  box-shadow: 0 12px 24px -8px rgba(24, 22, 20, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 112px;
+  transition: transform 0.24s ease;
+}
+
+.bento-tile-biscuit:hover .bento-editor-pill {
+  transform: translateY(-2px);
+}
+
+.bento-editor-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.bento-editor-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.bento-editor-dots span:first-child {
+  background: #ef4444;
+}
+
+.bento-editor-dots span:nth-child(2) {
+  background: #eab308;
+}
+
+.bento-editor-dots span:nth-child(3) {
+  background: #22c55e;
+}
+
+.bento-editor-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+/* --------------------------------------------------------------------------
+   TILE 5: Matte Dark Slate + Quorum Ring (quorumkv & lsmstore)
+   -------------------------------------------------------------------------- */
+.bento-tile-quorum {
+  background: #1d2026;
+}
+
+.bento-quorum-graphic {
+  position: absolute;
+  right: 14px;
+  bottom: 32px;
+  width: 120px;
+  height: 80px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   TILE 6: Crisp Light Ice + GitHub Contribution Matrix (OSS)
+   -------------------------------------------------------------------------- */
+.bento-tile-oss {
+  background: #f7f8fa;
+}
+
+.bento-oss-graphic {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 54px;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bento-contrib-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+}
+
+.bento-contrib-cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+}
+
+.bento-contrib-cell.lvl-0 {
+  background: #e2e8f0;
+}
+
+.bento-contrib-cell.lvl-1 {
+  background: #bbf7d0;
+}
+
+.bento-contrib-cell.lvl-2 {
+  background: #4ade80;
+}
+
+.bento-contrib-cell.lvl-3 {
+  background: #16a34a;
+}
+
+.bento-contrib-cell.lvl-4 {
+  background: #166534;
+}
+
+.bento-org-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bento-org-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  color: #334155;
+  background: #e2e8f0;
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   TILE 7: Deep Space + Perspective Dot-Matrix Rays (Unkernel)
+   -------------------------------------------------------------------------- */
+.bento-tile-terminal {
+  background: radial-gradient(
+    circle at 50% 100%,
+    #1e1b38 0%,
+    #11111a 65%,
+    #0b0b12 100%
+  );
+}
+
+.bento-rays-graphic {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bento-rays-graphic svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   TILE 8: Solid Electric Violet Signature Card
+   -------------------------------------------------------------------------- */
+.bento-tile-violet {
+  background: #5e43ff;
+}
+
+.bento-tile-violet:hover {
+  filter: brightness(1.06);
 }

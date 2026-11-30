@@ -1,8 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Terminal } from "@mojilibrary/react";
-import { SKELETON_CONTENT } from "@/lib/content-skeleton";
+import { ArrowRight, Code, Cpu, GitBranch, Terminal } from "@mojilibrary/react";
+
+const WAVE_DOTS = Array.from({ length: 18 }, (_, col) => {
+  const height = Math.round(
+    18 + Math.sin(col * 0.45) * 14 + Math.cos(col * 0.9) * 8,
+  );
+  return { col, dots: Math.max(3, Math.round(height / 4)) };
+});
+
+const CONTRIB_LEVELS = [
+  0, 1, 2, 1, 3, 2, 0, 1, 4, 2, 1, 0,
+  1, 2, 3, 4, 2, 1, 2, 3, 1, 2, 4, 3,
+  0, 1, 1, 2, 3, 4, 2, 1, 2, 0, 3, 2,
+  2, 3, 4, 2, 1, 2, 3, 4, 3, 2, 1, 4,
+  1, 0, 2, 3, 2, 1, 0, 2, 4, 3, 2, 1,
+];
+
+const RAY_ANGLES = [-52, -38, -24, -12, 0, 12, 24, 38, 52];
 
 export function BentoShowcase() {
   return (
@@ -10,369 +26,273 @@ export function BentoShowcase() {
       <main className="bento-container" id="main-content">
         <div className="bento-grid">
           {/* =================================================================
-              1. HERO IDENTITY CARD (Top-Left, 2 Columns Wide)
+              TILE 1 (Row 1, Left, 7 cols): Crisp Light Card + Acoustic Wave
              ================================================================= */}
-          <div className="bento-card bento-hero-card">
-            <div className="bento-card-inner">
-              <div className="bento-status-badge">
-                <span className="bento-pulse-dot" />
-                <span>Valura.Ai CTO&apos;s Office · SDE Intern</span>
-              </div>
+          <Link href="/resume" className="bento-card bento-tile-hero">
+            <div className="bento-wave-bg" aria-hidden="true">
+              {WAVE_DOTS.map(({ col, dots }) => (
+                <div key={col} className="bento-wave-col">
+                  {Array.from({ length: dots }).map((_, idx) => (
+                    <span key={idx} className="bento-wave-dot" />
+                  ))}
+                </div>
+              ))}
+            </div>
 
-              <h1 className="bento-hero-name">
-                Hey, I&apos;m {SKELETON_CONTENT.author.name}.
+            <div className="bento-card-inner">
+              <h1 className="bento-title is-dark">
+                Dheeraj · tomlin7
+                <br />
+                Systems &amp; Kernels
               </h1>
 
-              <p className="bento-hero-role">
-                Systems &amp; Software Engineer.
-              </p>
+              <div className="bento-footer is-dark">
+                <span>BIT Mesra · CSE &apos;27</span>
+                <ArrowRight width={16} height={16} className="bento-arrow" />
+              </div>
+            </div>
+          </Link>
 
-              <p className="bento-hero-bio">
-                {SKELETON_CONTENT.author.shortBio}
-              </p>
+          {/* =================================================================
+              TILE 2 (Row 1, Right, 5 cols): Warm Ambient + Red Sticky Note
+             ================================================================= */}
+          <Link
+            href="/resume#professional-experience"
+            className="bento-card bento-tile-sprint"
+          >
+            <div className="bento-sticky-graphic" aria-hidden="true">
+              <div className="bento-sticky-paper">
+                <div className="bento-sticky-glyph">
+                  <Cpu width={26} height={26} />
+                </div>
+                <span className="bento-sticky-line w-12" />
+                <span className="bento-sticky-line w-8" />
+              </div>
+            </div>
 
-              <div className="bento-social-chips">
-                {SKELETON_CONTENT.socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target={s.href.startsWith("http") ? "_blank" : undefined}
-                    rel="noopener noreferrer"
-                    className="bento-social-chip"
-                  >
-                    <span>{s.label}</span>
-                    <ArrowUpRight width={12} height={12} />
-                  </a>
+            <div className="bento-card-inner">
+              <h2 className="bento-title is-dark">
+                SDE Intern at
+                <br />
+                Valura.Ai CTO Office
+              </h2>
+
+              <div className="bento-footer is-dark">
+                <span>AI Gateway &amp; Ledgers</span>
+                <ArrowRight width={16} height={16} className="bento-arrow" />
+              </div>
+            </div>
+          </Link>
+
+          {/* =================================================================
+              TILE 3 (Rows 2-3, Col 1, Tall): Deep Obsidian + Emerald Core
+             ================================================================= */}
+          <Link
+            href="/projects/hiroshi-os"
+            className="bento-card bento-tile-hiroshi"
+          >
+            <div className="bento-core-graphic" aria-hidden="true">
+              <div className="bento-core-glow" />
+              <div className="bento-core-chassis">
+                <div className="bento-core-ring">
+                  <div className="bento-core-well">
+                    <span className="bento-core-dot" />
+                  </div>
+                </div>
+                <div className="bento-core-ticks">
+                  <span />
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              </div>
+            </div>
+
+            <div className="bento-card-inner">
+              <h2 className="bento-title is-light">
+                Hiroshi OS
+                <br />
+                Durable AI Engine
+              </h2>
+
+              <div className="bento-footer is-light">
+                <span>Rust · SQLite · GPUIX</span>
+                <ArrowRight width={16} height={16} className="bento-arrow" />
+              </div>
+            </div>
+          </Link>
+
+          {/* =================================================================
+              TILE 4 (Row 2, Col 2): Warm Cream + Minimal Editor AST Tab
+             ================================================================= */}
+          <Link
+            href="/projects/biscuit"
+            className="bento-card bento-tile-biscuit"
+          >
+            <div className="bento-editor-graphic" aria-hidden="true">
+              <div className="bento-editor-pill">
+                <div className="bento-editor-dots">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <div className="bento-editor-row">
+                  <Code width={13} height={13} />
+                  <span>ast.rs</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="bento-card-inner">
+              <h2 className="bento-title is-dark">
+                Biscuit
+                <br />
+                Hackable Editor
+              </h2>
+
+              <div className="bento-footer is-dark">
+                <span>Python · Tree-sitter</span>
+                <ArrowRight width={16} height={16} className="bento-arrow" />
+              </div>
+            </div>
+          </Link>
+
+          {/* =================================================================
+              TILE 5 (Row 3, Col 2): Matte Dark Slate + Quorum Ring
+             ================================================================= */}
+          <Link href="/projects" className="bento-card bento-tile-quorum">
+            <div className="bento-quorum-graphic" aria-hidden="true">
+              <svg viewBox="0 0 120 80" fill="none">
+                <circle
+                  cx="60"
+                  cy="40"
+                  r="24"
+                  stroke="rgba(255,255,255,0.08)"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 4"
+                />
+                <circle cx="60" cy="16" r="4" fill="rgba(255,255,255,0.18)" />
+                <circle cx="39" cy="52" r="4" fill="rgba(255,255,255,0.14)" />
+                <circle cx="81" cy="52" r="4" fill="rgba(255,255,255,0.14)" />
+              </svg>
+            </div>
+
+            <div className="bento-card-inner">
+              <h2 className="bento-title is-light">
+                quorumkv &amp;
+                <br />
+                lsmstore
+              </h2>
+
+              <div className="bento-footer is-light">
+                <span>Raft · WAL · Porcupine</span>
+                <ArrowRight width={16} height={16} className="bento-arrow" />
+              </div>
+            </div>
+          </Link>
+
+          {/* =================================================================
+              TILE 6 (Rows 2-3, Col 3, Tall): Crisp Ice + GitHub Matrix
+             ================================================================= */}
+          <Link href="/oss" className="bento-card bento-tile-oss">
+            <div className="bento-oss-graphic" aria-hidden="true">
+              <div className="bento-contrib-grid">
+                {CONTRIB_LEVELS.map((lvl, idx) => (
+                  <span
+                    key={idx}
+                    className={`bento-contrib-cell lvl-${lvl}`}
+                  />
                 ))}
               </div>
-
-              <div className="bento-bottom-row">
-                <span className="bento-bottom-label">Bengaluru / Ranchi</span>
-                <Link
-                  href="/resume"
-                  className="bento-arrow-btn"
-                  aria-label="View full resume"
-                >
-                  <ArrowRight width={14} height={14} />
-                </Link>
+              <div className="bento-org-row">
+                <span className="bento-org-pill">
+                  <GitBranch width={11} height={11} />
+                  @hiroshi-os
+                </span>
+                <span className="bento-org-pill">@alacritty</span>
               </div>
             </div>
-          </div>
+
+            <div className="bento-card-inner">
+              <h2 className="bento-title is-dark">
+                Open Source
+                <br />
+                4,766+ Commits
+              </h2>
+
+              <div className="bento-footer is-dark">
+                <span>OSS &amp; Research</span>
+                <ArrowRight width={16} height={16} className="bento-arrow" />
+              </div>
+            </div>
+          </Link>
 
           {/* =================================================================
-              2. STICKY NOTE / ACTIVE SPRINT CARD (Top-Right-1, 1 Column)
+              TILE 7 (Row 4, Left, 6 cols): Deep Space + Perspective Dot Rays
              ================================================================= */}
-          <div className="bento-card bento-sticky-card">
+          <Link href="/terminal" className="bento-card bento-tile-terminal">
+            <div className="bento-rays-graphic" aria-hidden="true">
+              <svg
+                viewBox="0 0 440 190"
+                preserveAspectRatio="none"
+                fill="none"
+              >
+                {RAY_ANGLES.map((angle) => {
+                  const rad = (angle * Math.PI) / 180;
+                  const x2 = 220 + Math.tan(rad) * 210;
+                  return (
+                    <line
+                      key={angle}
+                      x1="220"
+                      y1="210"
+                      x2={x2}
+                      y2="0"
+                      stroke="rgba(255,255,255,0.22)"
+                      strokeWidth="1.2"
+                      strokeDasharray="2 7"
+                    />
+                  );
+                })}
+              </svg>
+            </div>
+
             <div className="bento-card-inner">
-              <span className="bento-kicker-tag">Active Sprint</span>
+              <h2 className="bento-title is-light">
+                Unkernel
+                <br />
+                Web Terminal
+              </h2>
 
-              <div className="bento-sticky-note">
-                <div className="sticky-pin-tape" />
-                <p className="sticky-note-text">
-                  Building internal AI gateway infrastructure &amp; test
-                  scaffolding for payment ledger workflows.
-                </p>
-                <span className="sticky-author">@Valura.Ai CTO Office</span>
-              </div>
-
-              <div className="bento-bottom-row">
-                <span className="bento-bottom-label">CTO&apos;s Office</span>
-                <Link
-                  href="/resume#professional-experience"
-                  className="bento-arrow-btn"
-                  aria-label="View work experience"
-                >
-                  <ArrowRight width={14} height={14} />
-                </Link>
+              <div className="bento-footer is-light">
+                <span className="bento-footer-with-icon">
+                  <Terminal width={13} height={13} />
+                  pithings/unkernel
+                </span>
+                <ArrowRight width={16} height={16} className="bento-arrow" />
               </div>
             </div>
-          </div>
+          </Link>
 
           {/* =================================================================
-              3. TELEMETRY / FREQUENCY EQUALIZER CARD (Top-Right-2, 1 Column)
+              TILE 8 (Row 4, Right, 6 cols): Electric Violet Signature Block
              ================================================================= */}
-          <div className="bento-card bento-telemetry-card">
+          <a
+            href="mailto:hello@tomlin7.com"
+            className="bento-card bento-tile-violet"
+          >
             <div className="bento-card-inner">
-              <span className="bento-kicker-tag">Telemetry</span>
-              <h3 className="bento-card-heading">
-                Verified Consensus &amp; Memory Stores
-              </h3>
+              <h2 className="bento-title is-light">
+                Let&apos;s build
+                <br />
+                durable systems
+              </h2>
 
-              {/* Minimal SVG Equalizer / Frequency Spectrum Graph */}
-              <div className="bento-equalizer-graphic" aria-hidden="true">
-                <svg
-                  viewBox="0 0 200 60"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="bento-eq-svg"
-                >
-                  <line x1="10" y1="50" x2="10" y2="25" stroke="#6366f1" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="22" y1="50" x2="22" y2="15" stroke="#6366f1" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="34" y1="50" x2="34" y2="35" stroke="#6366f1" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="46" y1="50" x2="46" y2="8" stroke="#818cf8" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="58" y1="50" x2="58" y2="20" stroke="#818cf8" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="70" y1="50" x2="70" y2="40" stroke="#a5b4fc" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="82" y1="50" x2="82" y2="12" stroke="#6366f1" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="94" y1="50" x2="94" y2="28" stroke="#818cf8" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="106" y1="50" x2="106" y2="18" stroke="#818cf8" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="118" y1="50" x2="118" y2="38" stroke="#a5b4fc" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="130" y1="50" x2="130" y2="14" stroke="#6366f1" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="142" y1="50" x2="142" y2="30" stroke="#818cf8" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="154" y1="50" x2="154" y2="22" stroke="#818cf8" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="166" y1="50" x2="166" y2="42" stroke="#a5b4fc" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="178" y1="50" x2="178" y2="10" stroke="#6366f1" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="190" y1="50" x2="190" y2="32" stroke="#818cf8" strokeWidth="3" strokeLinecap="round" />
-                </svg>
-              </div>
-
-              <p className="bento-sub-metric">
-                500/500 Porcupine linear histories passed
-              </p>
-
-              <div className="bento-bottom-row">
-                <span className="bento-bottom-label">Raft &amp; WAL Engines</span>
-                <Link
-                  href="/projects"
-                  className="bento-arrow-btn"
-                  aria-label="View systems projects"
-                >
-                  <ArrowRight width={14} height={14} />
-                </Link>
+              <div className="bento-footer is-light">
+                <span>hello@tomlin7.com</span>
+                <ArrowRight width={16} height={16} className="bento-arrow" />
               </div>
             </div>
-          </div>
-
-          {/* =================================================================
-              4. HARDWARE CYLINDER DEVICE CARD (Tall, 1 Col, 2 Rows)
-             ================================================================= */}
-          <div className="bento-card bento-cylinder-card">
-            <div className="bento-card-inner">
-              <span className="bento-kicker-tag">Kernel Engine</span>
-              <h3 className="bento-card-heading">Hiroshi OS</h3>
-              <p className="bento-card-desc">
-                Durable AI execution engine in Rust, SQLite &amp; GPUIX with
-                replay feeds and crash recovery.
-              </p>
-
-              <div className="bento-image-frame">
-                <img
-                  src="/bento/device-cylinder.jpg"
-                  alt="Hiroshi OS dark matte hardware device with glowing emerald LED ring"
-                  className="bento-cylinder-img"
-                  loading="lazy"
-                />
-              </div>
-
-              <div className="bento-bottom-row">
-                <span className="bento-bottom-label">Rust / GPUIX / SQLite</span>
-                <Link
-                  href="/projects/hiroshi-os"
-                  className="bento-arrow-btn"
-                  aria-label="Explore Hiroshi OS"
-                >
-                  <ArrowRight width={14} height={14} />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* =================================================================
-              5. BISCUIT CODE EDITOR CARD (Center, 1 Column)
-             ================================================================= */}
-          <div className="bento-card bento-editor-card">
-            <div className="bento-card-inner">
-              <span className="bento-kicker-tag">Developer Ergonomics</span>
-              <h3 className="bento-card-heading">Biscuit Editor</h3>
-
-              {/* Code window mockup */}
-              <div className="bento-code-window" aria-hidden="true">
-                <div className="code-window-top">
-                  <span className="code-dot red" />
-                  <span className="code-dot yellow" />
-                  <span className="code-dot green" />
-                  <span className="code-file-tab">editor.rs</span>
-                </div>
-                <pre className="code-window-pre">
-                  <code>
-                    <span className="token-fn">pub fn</span>{" "}
-                    <span className="token-name">parse_ast</span>(src: &amp;str) -&gt; Tree &#123;{"\n"}
-                    {"  "}ts::parse(src, &amp;LANG_RUST){"\n"}
-                    &#125;
-                  </code>
-                </pre>
-              </div>
-
-              <p className="bento-card-desc">
-                Hackable code editor with Tree-sitter AST navigation and plugin
-                tooling.
-              </p>
-
-              <div className="bento-bottom-row">
-                <span className="bento-bottom-label">Tree-sitter / Python</span>
-                <Link
-                  href="/projects/biscuit"
-                  className="bento-arrow-btn"
-                  aria-label="Explore Biscuit Editor"
-                >
-                  <ArrowRight width={14} height={14} />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* =================================================================
-              6. RETRO HANDHELD DEV GADGET CARD (Center-Right, 1 Column)
-             ================================================================= */}
-          <div className="bento-card bento-handheld-card">
-            <div className="bento-card-inner">
-              <span className="bento-kicker-tag">Distributed Systems</span>
-              <h3 className="bento-card-heading">hookrelay &amp; quorumkv</h3>
-
-              <div className="bento-image-frame bento-handheld-frame">
-                <img
-                  src="/bento/device-handheld.jpg"
-                  alt="Translucent blue handheld developer console in dark studio"
-                  className="bento-handheld-img"
-                  loading="lazy"
-                />
-              </div>
-
-              <p className="bento-card-desc">
-                Signed webhook delivery with retries, dead-letter queue, and Raft
-                key-value consensus.
-              </p>
-
-              <div className="bento-bottom-row">
-                <span className="bento-bottom-label">Go / PostgreSQL / Raft</span>
-                <Link
-                  href="/projects"
-                  className="bento-arrow-btn"
-                  aria-label="View distributed systems projects"
-                >
-                  <ArrowRight width={14} height={14} />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* =================================================================
-              7. ACADEMIC & RESEARCH LEDGER (Middle-Right, 1 Col, 2 Rows)
-             ================================================================= */}
-          <div className="bento-card bento-academic-card">
-            <div className="bento-card-inner">
-              <span className="bento-kicker-tag">Pedigree</span>
-              <h3 className="bento-card-heading">BIT Mesra &amp; NIT Calicut</h3>
-
-              <div className="bento-academic-detail">
-                <div className="academic-item">
-                  <span className="academic-badge">B.Tech in CSE</span>
-                  <h4>Birla Institute of Technology, Mesra</h4>
-                  <p className="academic-meta">2023 – 2027 · CGPA 8.44 / 10</p>
-                </div>
-
-                <div className="academic-item">
-                  <span className="academic-badge">Research Intern</span>
-                  <h4>NIT Calicut · Computer Engineering</h4>
-                  <p className="academic-desc">
-                    Spatial/temporal CNN-Transformer hybrids in PyTorch for raw
-                    EEG classification with 5-fold cross validation.
-                  </p>
-                </div>
-              </div>
-
-              <div className="bento-bottom-row">
-                <span className="bento-bottom-label">Academic Record</span>
-                <Link
-                  href="/resume#education"
-                  className="bento-arrow-btn"
-                  aria-label="View education credentials"
-                >
-                  <ArrowRight width={14} height={14} />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* =================================================================
-              8. UNKERNEL TERMINAL / GENERATIVE RAYS (Bottom-Left, 2 Columns)
-             ================================================================= */}
-          <div className="bento-card bento-terminal-card">
-            <div className="bento-card-inner">
-              {/* Radiating Perspective Lines Graphic */}
-              <div className="bento-rays-bg" aria-hidden="true">
-                <svg
-                  viewBox="0 0 400 160"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="bento-rays-svg"
-                >
-                  <line x1="200" y1="160" x2="20" y2="0" stroke="rgba(99, 102, 241, 0.25)" strokeWidth="1.2" />
-                  <line x1="200" y1="160" x2="60" y2="0" stroke="rgba(99, 102, 241, 0.3)" strokeWidth="1.2" />
-                  <line x1="200" y1="160" x2="110" y2="0" stroke="rgba(99, 102, 241, 0.35)" strokeWidth="1.2" />
-                  <line x1="200" y1="160" x2="160" y2="0" stroke="rgba(99, 102, 241, 0.45)" strokeWidth="1.2" />
-                  <line x1="200" y1="160" x2="200" y2="0" stroke="rgba(129, 140, 248, 0.6)" strokeWidth="1.5" />
-                  <line x1="200" y1="160" x2="240" y2="0" stroke="rgba(99, 102, 241, 0.45)" strokeWidth="1.2" />
-                  <line x1="200" y1="160" x2="290" y2="0" stroke="rgba(99, 102, 241, 0.35)" strokeWidth="1.2" />
-                  <line x1="200" y1="160" x2="340" y2="0" stroke="rgba(99, 102, 241, 0.3)" strokeWidth="1.2" />
-                  <line x1="200" y1="160" x2="380" y2="0" stroke="rgba(99, 102, 241, 0.25)" strokeWidth="1.2" />
-                </svg>
-              </div>
-
-              <div className="bento-terminal-content">
-                <span className="bento-kicker-tag">Live Shell Environment</span>
-                <h3 className="bento-card-heading">Unkernel Web Terminal</h3>
-                <p className="bento-card-desc">
-                  Explore my interactive in-browser micro-terminal instance with
-                  native system commands, filesystem inspection, and tool feeds.
-                </p>
-
-                <div className="bento-bottom-row">
-                  <span className="bento-bottom-label">
-                    pithings/unkernel instance
-                  </span>
-                  <Link
-                    href="/terminal"
-                    className="bento-arrow-btn"
-                    aria-label="Launch unkernel terminal"
-                  >
-                    <Terminal width={14} height={14} />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* =================================================================
-              9. SOLID ELECTRIC PURPLE ACCENT CARD (Bottom-Right, 2 Columns)
-             ================================================================= */}
-          <div className="bento-card bento-accent-purple-card">
-            <div className="bento-card-inner">
-              <span className="bento-kicker-tag is-light">Collaboration</span>
-              <h3 className="bento-purple-heading">
-                Let&apos;s build durable, fast, fault-tolerant systems.
-              </h3>
-              <p className="bento-purple-desc">
-                Open to discussions on systems programming, operating system
-                kernels, distributed consensus, and developer tooling.
-              </p>
-
-              <div className="bento-bottom-row">
-                <a
-                  href="mailto:hello@tomlin7.com"
-                  className="bento-purple-email"
-                >
-                  hello@tomlin7.com
-                </a>
-                <a
-                  href="mailto:hello@tomlin7.com"
-                  className="bento-arrow-btn is-white"
-                  aria-label="Send email"
-                >
-                  <ArrowRight width={14} height={14} />
-                </a>
-              </div>
-            </div>
-          </div>
+          </a>
         </div>
       </main>
     </div>
