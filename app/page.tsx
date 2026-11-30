@@ -1,5 +1,5 @@
-import { BentoShowcase } from "@/components/bento-showcase";
+import { HomeSkinView } from "@/components/home-skin-view";
 
 export default function HomePage() {
-  return <BentoShowcase />;
+  return <HomeSkinView />;
 }

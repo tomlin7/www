@@ -1,35 +1,25 @@
 "use client";
 
-import { useState } from "react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Eye,
-  MoreHorizontal,
-  RotateRight,
-  VolumeMute,
-  VolumeUp,
-} from "@mojilibrary/react";
+import { useRef, useState } from "react";
+import { MoreHorizontal } from "@mojilibrary/react";
 import { useSkin } from "@/components/skin-provider";
 import { SKINS } from "@/lib/skins";
 
+const STEP_PX = 48;
+
 export function SkinSpinner() {
-  const {
-    skin,
-    dialIndex,
-    isSpinning,
-    muted,
-    setSkinByIndex,
-    nextSkin,
-    prevSkin,
-    spinRandom,
-    toggleMute,
-    openMoodboard,
-  } = useSkin();
+  const { skin, dialIndex, setSkinByIndex, nextSkin, prevSkin } = useSkin();
 
   const [hovered, setHovered] = useState(false);
-  const expanded = hovered || isSpinning;
-  const activeDialSkin = SKINS[dialIndex] ?? skin;
+  const [dragging, setDragging] = useState(false);
+  const [dragOffset, setDragOffset] = useState(0);
+
+  const dragStartX = useRef<number | null>(null);
+  const lastStepDelta = useRef(0);
+  const baseIndex = useRef(dialIndex);
+
+  const expanded = hovered || dragging;
+  const activeSkin = SKINS[dialIndex] ?? skin;
 
   const handleWheel = (e: React.WheelEvent) => {
     if (!expanded) return;
@@ -41,149 +31,119 @@ export function SkinSpinner() {
     }
   };
 
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragStartX.current = e.clientX;
+    baseIndex.current = dialIndex;
+    lastStepDelta.current = 0;
+    setDragging(true);
+    setDragOffset(0);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragging || dragStartX.current === null) return;
+    const dx = e.clientX - dragStartX.current;
+    const stepDelta = Math.round(-dx / STEP_PX);
+    setDragOffset(dx - -stepDelta * STEP_PX);
+
+    if (stepDelta !== lastStepDelta.current) {
+      lastStepDelta.current = stepDelta;
+      setSkinByIndex(baseIndex.current + stepDelta);
+    }
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragging) return;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    dragStartX.current = null;
+    setDragging(false);
+    setDragOffset(0);
+  };
+
   return (
     <aside
-      className={`radio-spinner-root${expanded ? " is-expanded" : ""}${isSpinning ? " is-spinning" : ""}`}
+      className={`wheel-root${expanded ? " is-expanded" : ""}${dragging ? " is-dragging" : ""}`}
       onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onMouseLeave={() => {
+        if (!dragging) setHovered(false);
+      }}
       onFocus={() => setHovered(true)}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) {
+        if (!e.currentTarget.contains(e.relatedTarget) && !dragging) {
           setHovered(false);
         }
       }}
       onWheel={handleWheel}
-      aria-label="Design skin radio tuner"
+      aria-label="Theme wheel"
       data-koi-avoid
     >
       {!expanded ? (
-        <button
-          type="button"
-          className="radio-pill-trigger"
-          onClick={spinRandom}
-          aria-label="Expand design radio tuner"
-        >
-          <MoreHorizontal width={18} height={18} />
-        </button>
+        <div className="wheel-pill" aria-hidden="true">
+          <MoreHorizontal width={16} height={16} />
+        </div>
       ) : (
-        <div className="radio-tuner-deck">
-          <div className="radio-tuner-header">
-            <div className="radio-station-readout">
-              <span
-                className="radio-freq-badge"
-                style={{ color: activeDialSkin.accent }}
-              >
-                FM {String(activeDialSkin.number).padStart(2, "0")}
-              </span>
-              <span className="radio-station-name">{activeDialSkin.name}</span>
-              <span className="radio-station-tag">
-                {activeDialSkin.tagline}
-              </span>
-            </div>
-            <div className="radio-header-actions">
-              <button
-                type="button"
-                className="radio-spec-btn"
-                onClick={openMoodboard}
-                title="View All 4 Posters & Design Spec"
-              >
-                <Eye width={13} height={13} />
-                <span>MOODBOARD</span>
-              </button>
-              <button
-                type="button"
-                className="radio-icon-btn"
-                onClick={toggleMute}
-                aria-label={muted ? "Unmute radio sound" : "Mute radio sound"}
-                title={muted ? "Unmute sound" : "Mute sound"}
-              >
-                {muted ? (
-                  <VolumeMute width={15} height={15} />
-                ) : (
-                  <VolumeUp width={15} height={15} />
-                )}
-              </button>
-            </div>
+        <div className="wheel-deck">
+          <div className="wheel-label">
+            <span
+              className="wheel-num"
+              style={{ color: activeSkin.accent }}
+            >
+              {String(activeSkin.number).padStart(2, "0")}
+            </span>
+            <span className="wheel-name">{activeSkin.name}</span>
           </div>
 
-          <div className="radio-dial-row">
-            <button
-              type="button"
-              className="radio-icon-btn"
-              onClick={prevSkin}
-              aria-label="Previous design skin"
-              title="Previous station"
-            >
-              <ChevronLeft width={16} height={16} />
-            </button>
-
+          <div
+            className="wheel-track-viewport"
+            role="slider"
+            aria-label="Drag or scroll to switch style"
+            aria-valuemin={1}
+            aria-valuemax={SKINS.length}
+            aria-valuenow={activeSkin.number}
+            tabIndex={0}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight") nextSkin();
+              if (e.key === "ArrowLeft") prevSkin();
+            }}
+          >
             <div
-              className="radio-dial-window"
-              role="slider"
-              aria-label="Design style frequency dial"
-              aria-valuemin={1}
-              aria-valuemax={SKINS.length}
-              aria-valuenow={activeDialSkin.number}
-              tabIndex={0}
+              className="wheel-needle"
+              style={{ backgroundColor: activeSkin.accent }}
+            />
+            <div
+              className="wheel-track"
+              style={{
+                transform: `translateX(calc(50% - ${dialIndex * STEP_PX + STEP_PX / 2}px + ${dragOffset * 0.35}px))`,
+              }}
             >
-              <div
-                className="radio-dial-needle"
-                style={{ backgroundColor: activeDialSkin.accent }}
-              />
-              <div
-                className="radio-dial-track"
-                style={{
-                  transform: `translateX(calc(50% - ${dialIndex * 18 + 9}px))`,
-                }}
-              >
-                {SKINS.map((s, idx) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    className={`radio-tick-item${idx === dialIndex ? " is-active" : ""}`}
-                    onClick={() => setSkinByIndex(idx)}
-                    title={`${s.number}. ${s.name}`}
-                    aria-label={`Select ${s.name}`}
-                  >
-                    <span
-                      className="radio-tick-mark"
-                      style={
-                        idx === dialIndex
-                          ? { backgroundColor: s.accent }
-                          : undefined
-                      }
-                    />
-                    {idx % 5 === 0 && (
-                      <span className="radio-tick-num">
-                        {String(s.number).padStart(2, "0")}
-                      </span>
-                    )}
-                  </button>
-                ))}
-              </div>
+              {SKINS.map((s, idx) => (
+                <div
+                  key={s.id}
+                  className={`wheel-stop${idx === dialIndex ? " is-active" : ""}`}
+                  style={{ width: `${STEP_PX}px` }}
+                  onClick={() => {
+                    if (Math.abs(dragOffset) < 4) setSkinByIndex(idx);
+                  }}
+                >
+                  <span className="wheel-subtick" />
+                  <span
+                    className="wheel-maintick"
+                    style={
+                      idx === dialIndex
+                        ? { backgroundColor: s.accent }
+                        : undefined
+                    }
+                  />
+                  <span className="wheel-subtick" />
+                </div>
+              ))}
             </div>
-
-            <button
-              type="button"
-              className="radio-icon-btn"
-              onClick={nextSkin}
-              aria-label="Next design skin"
-              title="Next station"
-            >
-              <ChevronRight width={16} height={16} />
-            </button>
-
-            <button
-              type="button"
-              className={`radio-spin-btn${isSpinning ? " spinning" : ""}`}
-              onClick={spinRandom}
-              aria-label="Spin to random design skin"
-              title="Spin dial"
-              style={{ borderColor: activeDialSkin.accent }}
-            >
-              <RotateRight width={15} height={15} />
-              <span>SPIN</span>
-            </button>
           </div>
         </div>
       )}

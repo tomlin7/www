@@ -17,18 +17,27 @@ export const SKINS: SkinDefinition[] = [
     id: "bento-box",
     number: 1,
     name: "Bento Box",
-    tagline: "Rounded modular compartments, rich visuals & clean order",
+    tagline: "Modular compartments & clean order",
     coreElements:
-      "Rounded modular blocks, subtle shadows, icons with labels, micro-animations, neutral palettes.",
-    mood: "Organized, friendly, clean. Ideal for dashboards, portfolios, or productivity tools.",
+      "Rounded modular blocks, contrasting surfaces, bespoke design elements.",
+    mood: "Organized, clean, crisp.",
     layout: "bento-grid",
     isDark: true,
-    accent: "#6366f1",
-    badge: "BENTO UI · 01",
-    posters: [
-      "/bento/device-cylinder.jpg",
-      "/bento/device-handheld.jpg",
-    ],
+    accent: "#5e43ff",
+    badge: "01 · BENTO BOX",
+  },
+  {
+    id: "rebus",
+    number: 2,
+    name: "Rebus",
+    tagline: "Giant type, pictograms & cutout stickers",
+    coreElements:
+      "Pictograms, visual puns, transparent cutout stickers, giant mixed typography.",
+    mood: "Witty, playful, intellectual.",
+    layout: "rebus-poster",
+    isDark: false,
+    accent: "#e11d48",
+    badge: "02 · REBUS",
   },
 ];
 

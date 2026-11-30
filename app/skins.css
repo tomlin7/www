@@ -1075,3 +1075,561 @@ body {
   overflow: hidden;
   background: #14161c;
 }
+
+
+/* ==========================================================================
+   MINIMAL DRAGGABLE WHEEL (Skin Switcher)
+   ========================================================================== */
+.wheel-root {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.wheel-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 28px;
+  border-radius: 9999px;
+  background: rgba(24, 26, 32, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  cursor: grab;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+html[data-theme-mode="light"] .wheel-pill {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(18, 18, 18, 0.16);
+  color: #121212;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.wheel-deck {
+  width: 220px;
+  padding: 10px 14px 12px;
+  border-radius: 20px;
+  background: rgba(18, 20, 26, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+html[data-theme-mode="light"] .wheel-deck {
+  background: rgba(250, 248, 244, 0.92);
+  border-color: rgba(18, 18, 18, 0.16);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.14);
+}
+
+.wheel-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.wheel-num {
+  font-family: var(--font-mono), monospace;
+  font-weight: 600;
+}
+
+.wheel-name {
+  color: #f4f4f5;
+}
+
+html[data-theme-mode="light"] .wheel-name {
+  color: #121212;
+}
+
+.wheel-track-viewport {
+  position: relative;
+  height: 28px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  outline: none;
+}
+
+.wheel-root.is-dragging .wheel-track-viewport {
+  cursor: grabbing;
+}
+
+html[data-theme-mode="light"] .wheel-track-viewport {
+  background: rgba(18, 18, 18, 0.05);
+}
+
+.wheel-needle {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  bottom: 2px;
+  width: 2px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.wheel-track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wheel-root.is-dragging .wheel-track {
+  transition: none;
+}
+
+.wheel-stop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.wheel-subtick {
+  width: 1px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.wheel-maintick {
+  width: 2px;
+  height: 14px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+html[data-theme-mode="light"] .wheel-subtick {
+  background: rgba(18, 18, 18, 0.18);
+}
+
+html[data-theme-mode="light"] .wheel-maintick {
+  background: rgba(18, 18, 18, 0.36);
+}
+
+/* ==========================================================================
+   SKIN #02: REBUS DESIGN (Home Poster + All Pages)
+   ========================================================================== */
+html[data-skin="rebus"],
+html[data-skin="rebus"] body,
+html[data-skin="rebus"] .site-shell:not(.is-terminal) {
+  background: #f4f1ea;
+  color: #121212;
+  --background: #f4f1ea;
+  --foreground: #121212;
+}
+
+html[data-skin="rebus"] .desktop-nav {
+  background: rgba(244, 241, 234, 0.9);
+  border: 1px solid rgba(18, 18, 18, 0.14);
+  box-shadow: 0 10px 28px rgba(18, 18, 18, 0.08);
+}
+
+html[data-skin="rebus"] .desktop-nav a {
+  color: rgba(18, 18, 18, 0.68);
+}
+
+html[data-skin="rebus"] .desktop-nav a:hover {
+  color: #121212;
+  background: rgba(18, 18, 18, 0.07);
+}
+
+html[data-skin="rebus"] .desktop-nav a[aria-current="page"] {
+  background: #121212;
+  color: #f4f1ea;
+}
+
+/* Rebus Home Poster */
+.rebus-page-wrapper {
+  width: 100%;
+  min-height: 100svh;
+  background: #f4f1ea;
+  color: #121212;
+  padding: 96px 24px 96px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.rebus-poster {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.rebus-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(18, 18, 18, 0.65);
+  border-bottom: 1.5px solid rgba(18, 18, 18, 0.14);
+  padding-bottom: 12px;
+}
+
+.rebus-statement {
+  margin: auto 0;
+}
+
+.rebus-giant-copy {
+  margin: 0;
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(2rem, 5.1vw, 3.85rem);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.045em;
+  color: #121212;
+}
+
+.rebus-word-link {
+  color: #121212;
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 5px;
+  text-decoration-color: rgba(18, 18, 18, 0.25);
+  transition: text-decoration-color 0.2s ease;
+}
+
+.rebus-word-link:hover {
+  text-decoration-color: #e11d48;
+}
+
+.rebus-serif-word {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.12em;
+  letter-spacing: -0.02em;
+  color: #121212;
+  text-decoration: none;
+  padding: 0 3px;
+}
+
+.rebus-serif-word:hover {
+  color: #e11d48;
+}
+
+/* Inline Transparent-BG Cutout Stickers & Pictograms */
+.rebus-sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  user-select: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rebus-sticker:hover {
+  transform: scale(1.08) rotate(0deg) !important;
+}
+
+.rebus-oval-stamp {
+  flex-direction: column;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 2px solid #2563eb;
+  background: rgba(219, 234, 254, 0.72);
+  color: #1d4ed8;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.08));
+}
+
+.rebus-oval-stamp small {
+  font-size: 8px;
+  opacity: 0.8;
+}
+
+.rebus-picto-dark {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #121212;
+  color: #34d399;
+  transform: rotate(4deg);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.16));
+}
+
+.rebus-picto-lock {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: #fde047;
+  color: #121212;
+  border: 2px solid #121212;
+  transform: rotate(-5deg);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12));
+}
+
+.rebus-ticket-sticker {
+  flex-direction: column;
+  padding: 5px 12px;
+  background: #fb7185;
+  color: #121212;
+  border: 2px dashed #121212;
+  border-radius: 6px;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  transform: rotate(4deg);
+  text-decoration: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.12));
+}
+
+.rebus-ticket-sticker small {
+  font-size: 8px;
+  opacity: 0.85;
+}
+
+.rebus-barcode-sticker {
+  width: 68px;
+  height: 36px;
+  padding: 3px 5px;
+  background: #ffffff;
+  border: 1.5px solid #121212;
+  transform: rotate(-2deg);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.1));
+}
+
+.rebus-barcode-sticker svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rebus-cascade-sticker {
+  width: 66px;
+  height: 42px;
+}
+
+.rebus-cascade-sticker svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rebus-picto-code {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #121212;
+  border: 2px solid #121212;
+  transform: rotate(-4deg);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+.rebus-quorum-sticker {
+  width: 48px;
+  height: 40px;
+}
+
+.rebus-quorum-sticker svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rebus-green-badge {
+  gap: 5px;
+  padding: 6px 12px;
+  background: #4ade80;
+  color: #121212;
+  border: 2px solid #121212;
+  border-radius: 8px;
+  font-family: var(--font-mono), monospace;
+  font-size: 14px;
+  font-weight: 700;
+  transform: rotate(-3deg);
+  text-decoration: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12));
+}
+
+.rebus-chili-sticker {
+  width: 64px;
+  height: 36px;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.18));
+}
+
+.rebus-chili-sticker svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rebus-bottom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1.5px solid rgba(18, 18, 18, 0.14);
+  padding-top: 18px;
+}
+
+.rebus-action-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rebus-pill-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  border: 1.5px solid #121212;
+  background: #ffffff;
+  color: #121212;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.rebus-pill-action:hover {
+  transform: translateY(-2px);
+  background: #fde047;
+}
+
+.rebus-pill-action.is-ink {
+  background: #121212;
+  color: #f4f1ea;
+}
+
+.rebus-pill-action.is-ink:hover {
+  background: #e11d48;
+  border-color: #e11d48;
+  color: #ffffff;
+}
+
+.rebus-brand-mark {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  color: #121212;
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   Rebus Overrides for ALL Subpages (/projects, /oss, /resume, /blog, etc.)
+   -------------------------------------------------------------------------- */
+html[data-skin="rebus"] .reading-page .page-heading,
+html[data-skin="rebus"] .reading-page .article-heading,
+html[data-skin="rebus"] .reading-page .project-study-heading,
+html[data-skin="rebus"] .gallery-page .gallery-heading {
+  background: #ffffff;
+  color: #121212;
+  border: 2px solid #121212;
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 #121212;
+}
+
+html[data-skin="rebus"] .reading-page .page-heading h1,
+html[data-skin="rebus"] .reading-page .article-heading h1,
+html[data-skin="rebus"] .reading-page .project-study-heading h1 {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  font-weight: 400;
+  color: #121212;
+}
+
+html[data-skin="rebus"] .reading-page .page-heading p,
+html[data-skin="rebus"] .reading-page .article-heading .eyebrow,
+html[data-skin="rebus"] .reading-page .project-study-heading p,
+html[data-skin="rebus"] .gallery-page .gallery-intro,
+html[data-skin="rebus"] .gallery-page .gallery-description {
+  color: rgba(18, 18, 18, 0.72);
+}
+
+html[data-skin="rebus"] .reading-page .section-label {
+  color: rgba(18, 18, 18, 0.58);
+}
+
+html[data-skin="rebus"] .reading-page .writing-row,
+html[data-skin="rebus"] .reading-page .open-project,
+html[data-skin="rebus"] .reading-page .contribution-row,
+html[data-skin="rebus"] .reading-page .resume-disclosure,
+html[data-skin="rebus"] .reading-page .skills-list details,
+html[data-skin="rebus"] .reading-page .track-row,
+html[data-skin="rebus"] .projects-view .project-tile {
+  background: #ffffff;
+  color: #121212;
+  border: 2px solid #121212;
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 #121212;
+}
+
+html[data-skin="rebus"] .reading-page .writing-row:first-child,
+html[data-skin="rebus"] .projects-view .project-tile:first-child {
+  background: #fde047;
+  color: #121212;
+}
+
+html[data-skin="rebus"] .reading-page .writing-row:nth-child(4n + 2),
+html[data-skin="rebus"] .reading-page .open-project:nth-of-type(2),
+html[data-skin="rebus"] .projects-view .project-tile:nth-child(4n + 2) {
+  background: #dbeafe;
+  color: #121212;
+}
+
+html[data-skin="rebus"] .reading-page .writing-row:nth-child(4n + 3),
+html[data-skin="rebus"] .projects-view .project-tile:nth-child(4n + 3) {
+  background: #fce7f3;
+  color: #121212;
+}
+
+html[data-skin="rebus"] .reading-page .resume-disclosure summary h2,
+html[data-skin="rebus"] .reading-page .resume-text {
+  color: #121212;
+}
+
+html[data-skin="rebus"] .reading-page .article-body,
+html[data-skin="rebus"] .reading-page .prose,
+html[data-skin="rebus"] .reading-page .project-study-body {
+  background: #ffffff;
+  color: #121212;
+  border: 2px solid #121212;
+  border-radius: 16px;
+}
+
+html[data-skin="rebus"] .reading-page .install-command {
+  background: #f4f1ea;
+  border: 1.5px solid #121212;
+  color: #121212;
+}
