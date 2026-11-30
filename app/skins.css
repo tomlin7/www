@@ -3,8 +3,18 @@
    Tight modular grid with high-contrast surfaces and bespoke design elements.
    ========================================================================== */
 
+:root {
+  --background: #000000;
+  --foreground: #f4f4f5;
+}
+
 body {
   background-color: #000000;
+  color: #f4f4f5;
+}
+
+.site-shell:not(.is-terminal) {
+  background: #000000;
   color: #f4f4f5;
 }
 
@@ -559,4 +569,509 @@ body {
 
 .bento-tile-violet:hover {
   filter: brightness(1.06);
+}
+
+
+/* ==========================================================================
+   BENTO BOX — ALL PAGES (Nav, Reading Pages, Projects, Gallery, Articles)
+   ========================================================================== */
+
+/* Floating Pill Navigation */
+.desktop-nav {
+  top: 20px;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  background: rgba(20, 22, 27, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.desktop-nav a {
+  padding: 6px 13px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(244, 244, 245, 0.68);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.desktop-nav a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.desktop-nav a[aria-current="page"] {
+  background: #f3f4f6;
+  color: #141519;
+}
+
+/* --------------------------------------------------------------------------
+   Shared Reading Page Shell (/resume, /oss, /blog, /journal, /misc, slugs)
+   -------------------------------------------------------------------------- */
+.reading-page {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 92px 20px 96px;
+  box-sizing: border-box;
+}
+
+.reading-page .page-heading,
+.reading-page .article-heading,
+.reading-page .project-study-heading {
+  background: #f3f4f6;
+  color: #141519;
+  border-radius: 22px;
+  padding: 28px 30px;
+  margin-bottom: 14px;
+  border: none;
+}
+
+.reading-page .page-heading h1,
+.reading-page .article-heading h1,
+.reading-page .project-study-heading h1 {
+  color: #141519;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.reading-page .page-heading p,
+.reading-page .article-heading .eyebrow,
+.reading-page .project-study-heading p {
+  color: rgba(20, 21, 25, 0.66);
+}
+
+.reading-page .page-heading .small-link,
+.reading-page .article-heading .small-link,
+.reading-page .project-study-heading .small-link,
+.reading-page .page-heading .text-link,
+.reading-page .project-study-heading .text-link,
+.reading-page .article-heading .article-tools a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  background: rgba(20, 21, 25, 0.08);
+  color: #141519;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.reading-page .page-heading .small-link:hover,
+.reading-page .article-heading .small-link:hover,
+.reading-page .project-study-heading .small-link:hover,
+.reading-page .page-heading .text-link:hover,
+.reading-page .project-study-heading .text-link:hover,
+.reading-page .article-heading .article-tools a:hover {
+  background: rgba(20, 21, 25, 0.16);
+  transform: translateY(-1px);
+}
+
+.reading-page .heading-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Section Labels */
+.reading-page .section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.45);
+  margin: 24px 0 10px 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Blog & Journal Bento Grid (.writing-list)
+   -------------------------------------------------------------------------- */
+.reading-page .writing-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .reading-page .writing-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.reading-page .writing-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  background: #1d2026;
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 24px 26px;
+  min-height: 175px;
+  border: none;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
+}
+
+.reading-page .writing-row:hover {
+  transform: translateY(-2px);
+}
+
+.reading-page .writing-row:first-child {
+  background: #5e43ff;
+  color: #ffffff;
+}
+
+.reading-page .writing-row:nth-child(4n + 2) {
+  background: #eae3d8;
+  color: #141519;
+}
+
+.reading-page .writing-row:nth-child(4n + 3) {
+  background: #14161c;
+  color: #ffffff;
+}
+
+.reading-page .writing-row time {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.64;
+}
+
+.reading-page .writing-row .writing-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.reading-page .writing-row .writing-title h2 {
+  font-size: 1.28rem;
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: inherit;
+}
+
+.reading-page .writing-row .tech-stack {
+  font-size: 12px;
+  opacity: 0.65;
+  margin: 8px 0 0;
+}
+
+.reading-page .writing-row .project-description {
+  opacity: 0.78 !important;
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   OSS Page Bento Tiles
+   -------------------------------------------------------------------------- */
+.reading-page .content-section {
+  margin-bottom: 18px;
+}
+
+.reading-page .open-project {
+  background: #1d2026;
+  border-radius: 22px;
+  padding: 24px 26px;
+  margin-bottom: 12px;
+  border: none;
+  transition: transform 0.22s ease;
+}
+
+.reading-page .open-project:hover {
+  transform: translateY(-2px);
+}
+
+.reading-page .open-project:nth-of-type(2) {
+  background: #eae3d8;
+  color: #141519;
+}
+
+.reading-page .open-project:nth-of-type(2) .row-category,
+.reading-page .open-project:nth-of-type(2) .row-description {
+  color: rgba(20, 21, 25, 0.7);
+}
+
+.reading-page .open-project:nth-of-type(2) .install-command {
+  background: rgba(20, 21, 25, 0.1);
+  color: #141519;
+}
+
+.reading-page .install-command {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.reading-page .contribution-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .reading-page .contribution-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.reading-page .contribution-row {
+  background: #14161c;
+  border-radius: 20px;
+  padding: 20px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.reading-page .contribution-row:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   Resume Page Bento Compartments
+   -------------------------------------------------------------------------- */
+.reading-page .resume-disclosure {
+  background: #14161c;
+  border-radius: 22px;
+  padding: 20px 24px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: border-color 0.2s ease;
+}
+
+.reading-page .resume-disclosure[open] {
+  background: #1a1d24;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.reading-page .resume-disclosure summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.reading-page .resume-disclosure summary h2 {
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: #ffffff;
+}
+
+.reading-page .resume-text {
+  margin-top: 14px;
+  color: rgba(244, 244, 245, 0.8);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* --------------------------------------------------------------------------
+   Article & Project Study Content Bento Card
+   -------------------------------------------------------------------------- */
+.reading-page .article-body,
+.reading-page .prose,
+.reading-page .project-study-body {
+  background: #14161c;
+  border-radius: 22px;
+  padding: 30px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.reading-page .project-study-image {
+  border-radius: 22px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  background: #14161c;
+}
+
+/* --------------------------------------------------------------------------
+   Misc Page Bento Tiles
+   -------------------------------------------------------------------------- */
+.reading-page .skills-list,
+.reading-page .track-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .reading-page .skills-list,
+  .reading-page .track-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.reading-page .skills-list details,
+.reading-page .track-row {
+  background: #14161c;
+  border-radius: 20px;
+  padding: 18px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   Projects Page (/projects) — Full Bento Grid
+   -------------------------------------------------------------------------- */
+.projects-view {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 92px 20px 96px;
+  height: auto !important;
+  overflow: visible !important;
+  box-sizing: border-box;
+}
+
+.projects-view .project-reel {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  overflow: visible !important;
+  padding: 0 !important;
+  height: auto !important;
+}
+
+@media (min-width: 720px) {
+  .projects-view .project-reel {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .projects-view .project-tile:first-child {
+    grid-column: span 2;
+  }
+}
+
+.projects-view .project-tile {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  background: #1d2026;
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-decoration: none;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.projects-view .project-tile:hover {
+  transform: translateY(-2px);
+}
+
+.projects-view .project-tile:first-child {
+  background: #5e43ff;
+  color: #ffffff;
+}
+
+.projects-view .project-tile:nth-child(4n + 2) {
+  background: #f3f4f6;
+  color: #141519;
+}
+
+.projects-view .project-tile:nth-child(4n + 3) {
+  background: #eae3d8;
+  color: #141519;
+}
+
+.projects-view .project-tile:nth-child(4n + 4) {
+  background: #14161c;
+  color: #ffffff;
+}
+
+.projects-view .project-tile-image {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.projects-view .project-tile-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.projects-view .project-tile-caption h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.projects-view .project-tile-caption span {
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.projects-view .project-tile-description {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.78;
+  line-height: 1.45;
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Gallery Page (/gallery) — Bento Grid
+   -------------------------------------------------------------------------- */
+.gallery-page {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 92px 20px 96px;
+  box-sizing: border-box;
+}
+
+.gallery-page .gallery-heading {
+  background: #f3f4f6;
+  color: #141519;
+  border-radius: 22px;
+  padding: 28px 30px;
+  margin-bottom: 14px;
+}
+
+.gallery-page .gallery-intro,
+.gallery-page .gallery-description {
+  color: #141519;
+}
+
+.gallery-page .gallery-description {
+  opacity: 0.68;
+}
+
+.gallery-page .gallery-social {
+  display: inline-flex;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  background: rgba(20, 21, 25, 0.08);
+  color: #141519;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.gallery-page .gallery-grid figure,
+.gallery-page .gallery-item {
+  border-radius: 22px;
+  overflow: hidden;
+  background: #14161c;
 }
