@@ -129,6 +129,91 @@ export function OssView() {
     );
   }
 
+  if (skin.id === "scrapbook") {
+    return (
+      <div className="sb-page-wrapper">
+        <main id="main-content" className="sb-board">
+          <header className="sb-top-strip">
+            <span className="sb-manila-tag">OPEN SOURCE · @TOMLIN7</span>
+            <span className="sb-manila-tag is-tilted">4,766+ COMMITS</span>
+          </header>
+
+          <h1 className="sb-sub-title">
+            <span className="sb-tape sb-tape-inline" aria-hidden="true" />
+            Open Source &amp; Clippings
+          </h1>
+
+          <div className="sb-pinboard-grid">
+            <a
+              href="https://github.com/tomlin7/biscuit"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sb-newsprint-clip"
+            >
+              <span className="sb-tape sb-tape-top" aria-hidden="true" />
+              <div className="sb-clip-header">
+                <Code width={14} height={14} />
+                <span>MAINTAINING · PYTHON</span>
+              </div>
+              <h2 className="sb-clip-title">biscuit</h2>
+              <p className="sb-clip-meta">
+                Native code editor with AI agents · pip install biscuit-editor
+              </p>
+            </a>
+
+            <a
+              href="https://github.com/tomlin7/cupcake"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sb-newsprint-clip is-tilt-r"
+            >
+              <span className="sb-pushpin sb-pin-center" aria-hidden="true" />
+              <div className="sb-clip-header">
+                <Code width={14} height={14} />
+                <span>MAINTAINING · TKINTER</span>
+              </div>
+              <h2 className="sb-clip-title">cupcake</h2>
+              <p className="sb-clip-meta">
+                Embeddable code editor · pip install cupcake-editor
+              </p>
+            </a>
+          </div>
+
+          <div className="sb-section-label">SYSTEMS &amp; TOOLS</div>
+          <div className="sb-scrap-links">
+            {systemsProjects.map((project) => (
+              <Link
+                key={project.slug}
+                href={`/projects/${project.slug}`}
+                className="sb-scrap-btn"
+              >
+                <span>{project.title}</span>
+                <ArrowUpRight width={13} height={13} />
+              </Link>
+            ))}
+          </div>
+
+          <div className="sb-section-label">UPSTREAM PRS</div>
+          <div className="sb-scrap-links">
+            {contributions.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sb-scrap-btn is-yellow"
+              >
+                <GitBranch width={13} height={13} />
+                <span>{item.name}</span>
+                <ArrowUpRight width={13} height={13} />
+              </a>
+            ))}
+          </div>
+        </main>
+      </div>
+    );
+  }
+
   return (
     <main id="main-content" className="reading-page">
       <PageHeading title="Open source" />

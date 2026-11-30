@@ -75,6 +75,67 @@ export function MiscView() {
     );
   }
 
+  if (skin.id === "scrapbook") {
+    return (
+      <div className="sb-page-wrapper">
+        <main id="main-content" className="sb-board">
+          <header className="sb-top-strip">
+            <span className="sb-manila-tag">MISC · STACK &amp; MIXTAPE</span>
+            <span className="sb-manila-tag is-tilted">LINER NOTES</span>
+          </header>
+
+          <h1 className="sb-sub-title">
+            <span className="sb-tape sb-tape-inline" aria-hidden="true" />
+            Tools &amp; Mixtape
+          </h1>
+
+          <div className="sb-resume-stack">
+            {data.skills.map((skill, idx) => (
+              <div key={skill.name} className="sb-notebook-sheet sb-resume-sheet">
+                <span
+                  className={idx % 2 === 0 ? "sb-tape sb-tape-tl" : "sb-pushpin sb-pin-center"}
+                  aria-hidden="true"
+                />
+                <div className="sb-notebook-margin" aria-hidden="true" />
+                <div className="sb-notebook-content">
+                  <h2 className="sb-resume-heading">{skill.name}</h2>
+                  <div className="sb-scrap-links">
+                    {skill.items.map((item) => (
+                      <span key={item} className="sb-scrap-btn">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="sb-section-label">MIXTAPE TRACKS</div>
+          <div className="sb-pinboard-grid">
+            {data.tracks.map((track, index) => (
+              <a
+                key={track.title}
+                href={track.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`sb-newsprint-clip${index % 2 === 1 ? " is-tilt-r" : ""}`}
+              >
+                <span className="sb-tape sb-tape-corner" aria-hidden="true" />
+                <div className="sb-clip-header">
+                  <span>TRACK {String(index + 1).padStart(2, "0")}</span>
+                  <span>{track.duration}</span>
+                </div>
+                <h2 className="sb-clip-title">{track.title}</h2>
+                <p className="sb-clip-meta">{track.artist}</p>
+              </a>
+            ))}
+          </div>
+        </main>
+      </div>
+    );
+  }
+
   return (
     <main id="main-content" className="reading-page">
       <PageHeading title="Misc" />

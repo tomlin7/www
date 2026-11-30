@@ -18,7 +18,7 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
   const reel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (skin.id === "rebus") return;
+    if (skin.id === "rebus" || skin.id === "scrapbook") return;
     const element = viewport.current;
     if (!element) return;
     const wheel = (event: WheelEvent) => {
@@ -84,6 +84,53 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
                   <p className="rebus-row-sub">{project.subtitle}</p>
                 </div>
                 <ArrowUpRight width={18} height={18} className="rebus-row-arrow" />
+              </Link>
+            ))}
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  if (skin.id === "scrapbook") {
+    return (
+      <div className="sb-page-wrapper">
+        <main id="main-content" className="sb-board">
+          <header className="sb-top-strip">
+            <span className="sb-manila-tag">PROJECTS · {projects.length} CLIPPINGS</span>
+            <span className="sb-manila-tag is-tilted">PINBOARD ARCHIVE</span>
+          </header>
+
+          <h1 className="sb-sub-title">
+            <span className="sb-tape sb-tape-inline" aria-hidden="true" />
+            Projects &amp; Lab Notes
+          </h1>
+
+          <div className="sb-pinboard-grid">
+            {projects.map((project, index) => (
+              <Link
+                key={project.slug}
+                id={project.slug}
+                href={`/projects/${project.slug}`}
+                className={`sb-polaroid sb-pinboard-card${index % 2 === 0 ? " is-tilt-l" : " is-tilt-r"}`}
+              >
+                <span
+                  className={index % 3 === 0 ? "sb-pushpin sb-pin-center" : "sb-tape sb-tape-top"}
+                  aria-hidden="true"
+                />
+                <div className="sb-polaroid-frame is-media">
+                  <VisualMedia
+                    src={project.image.src}
+                    alt={project.image.alt}
+                    label="snapshot to come"
+                    sizes="(max-width: 767px) 92vw, 40vw"
+                  />
+                </div>
+                <div className="sb-polaroid-caption">
+                  <strong>{project.title}</strong>
+                  <span>{project.technologies.slice(0, 3).join(" · ")}</span>
+                </div>
+                <p className="sb-polaroid-note">{project.subtitle}</p>
               </Link>
             ))}
           </div>

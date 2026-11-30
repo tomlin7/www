@@ -39,6 +39,19 @@ export const SKINS: SkinDefinition[] = [
     accent: "#e11d48",
     badge: "02 · REBUS",
   },
+  {
+    id: "scrapbook",
+    number: 3,
+    name: "Scrapbook",
+    tagline: "Kraft paper, washi tape, Polaroids & hand lettering",
+    coreElements:
+      "Paper textures, washi tape, Polaroid frames, torn edges, ransom-note cutouts, hand lettering.",
+    mood: "Sentimental, warm, nostalgic.",
+    layout: "scrapbook-collage",
+    isDark: false,
+    accent: "#d97706",
+    badge: "03 · SCRAPBOOK",
+  },
 ];
 
 export const DEFAULT_SKIN = SKINS[0];

@@ -99,6 +99,60 @@ export function WritingListView({
     );
   }
 
+  if (skin.id === "scrapbook") {
+    return (
+      <div className="sb-page-wrapper">
+        <main id="main-content" className="sb-board">
+          <header className="sb-top-strip">
+            <span className="sb-manila-tag">
+              {kind === "blog" ? "ENGINEERING NOTES" : "DAILY LOGBOOK"}
+            </span>
+            <span className="sb-manila-tag is-tilted">
+              {items.length} {items.length === 1 ? "CLIPPING" : "CLIPPINGS"}
+            </span>
+          </header>
+
+          <h1 className="sb-sub-title">
+            <span className="sb-tape sb-tape-inline" aria-hidden="true" />
+            {title}
+          </h1>
+
+          <div className="sb-pinboard-grid">
+            {items.map((item, idx) => (
+              <Link
+                key={item.slug}
+                href={item.href}
+                className={`sb-newsprint-clip${idx % 2 === 1 ? " is-tilt-r" : ""}`}
+              >
+                <span
+                  className={idx % 2 === 0 ? "sb-tape sb-tape-top" : "sb-pushpin sb-pin-center"}
+                  aria-hidden="true"
+                />
+                <div className="sb-clip-header">
+                  <span>{item.formattedDate}</span>
+                </div>
+                <h2 className="sb-clip-title">{item.title}</h2>
+                <p className="sb-clip-meta">
+                  {item.meta}
+                  {item.description ? ` — ${item.description}` : ""}
+                </p>
+              </Link>
+            ))}
+          </div>
+
+          {rssHref && (
+            <div className="sb-scrap-links">
+              <a href={rssHref} className="sb-scrap-btn is-yellow">
+                <span>RSS Feed</span>
+                <ArrowUpRight width={14} height={14} />
+              </a>
+            </div>
+          )}
+        </main>
+      </div>
+    );
+  }
+
   return (
     <main id="main-content" className="reading-page">
       <PageHeading title={title} description={description}>
