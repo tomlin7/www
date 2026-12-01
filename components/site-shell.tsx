@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navigation } from "@/lib/site";
 import { PaperFold } from "@/components/paper-fold";
+import { ScrapbookFilters } from "@/components/scrapbook-filters";
 import { SkinBackdrop } from "@/components/skin-backdrop";
 import { SkinSpinner } from "@/components/skin-spinner";
 import { useSkin } from "@/components/skin-provider";
@@ -81,6 +82,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       className={`site-shell${home ? " is-home" : " is-content"}${visual ? " is-visual" : ""}${isTerminal ? " is-terminal" : ""}${!skin.isDark ? " light" : ""}`}
     >
       <PaperFold />
+      {skin.id === "scrapbook" && <ScrapbookFilters />}
       {!isTerminal && <SkinBackdrop />}
       <a className="skip-link" href="#main-content">
         skip to content
