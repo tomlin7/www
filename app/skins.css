@@ -1836,14 +1836,12 @@ html[data-skin="rebus"] .gallery-page .gallery-item {
 html[data-skin="scrapbook"],
 html[data-skin="scrapbook"] body,
 html[data-skin="scrapbook"] .site-shell:not(.is-terminal) {
-  background-color: #e4d4bc;
-  background-image:
-    radial-gradient(rgba(92, 68, 42, 0.08) 1px, transparent 1px),
-    radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px);
-  background-size: 18px 18px, 27px 27px;
-  background-position: 0 0, 9px 9px;
+  background-color: #d8b994;
+  background-image: url("/scrapbook/kraft-paper.jpg");
+  background-size: 540px 540px;
+  background-repeat: repeat;
   color: #1c1917;
-  --background: #e4d4bc;
+  --background: #d8b994;
   --foreground: #1c1917;
 }
 
@@ -1905,6 +1903,7 @@ html[data-skin="scrapbook"] .desktop-nav a[aria-current="page"] {
 }
 
 .sb-manila-tag {
+  position: relative;
   display: inline-block;
   padding: 5px 12px;
   background: #f5ebd6;
@@ -1914,7 +1913,21 @@ html[data-skin="scrapbook"] .desktop-nav a[aria-current="page"] {
   font-weight: 700;
   letter-spacing: 0.06em;
   color: #443527;
-  box-shadow: 0 3px 8px rgba(60, 42, 22, 0.1);
+  box-shadow: 0 4px 10px rgba(40, 28, 16, 0.16);
+}
+
+.sb-tape-mini {
+  top: -8px;
+  left: 10px;
+  width: 34px;
+  height: 14px;
+  transform: rotate(-10deg);
+}
+
+.sb-pin-sm {
+  top: -6px;
+  width: 10px;
+  height: 10px;
 }
 
 .sb-manila-tag.is-tilted {
@@ -1957,14 +1970,13 @@ html[data-skin="scrapbook"] .desktop-nav a[aria-current="page"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: clamp(44px, 7.5vw, 72px);
-  height: clamp(54px, 9vw, 84px);
-  font-family: var(--font-syne), var(--font-sans), sans-serif;
-  font-size: clamp(1.9rem, 4.4vw, 3.2rem);
+  font-size: clamp(2rem, 4.6vw, 3.35rem);
   font-weight: 800;
-  box-shadow: 0 6px 14px rgba(40, 28, 16, 0.22);
+  box-shadow: 0 8px 18px rgba(40, 28, 16, 0.28);
   clip-path: polygon(
-    2% 0%, 98% 2%, 100% 97%, 94% 100%, 5% 98%, 0% 93%
+    0% 3%, 14% 0%, 28% 4%, 44% 0%, 62% 3%, 78% 0%, 96% 2%, 100% 18%,
+    97% 42%, 100% 68%, 98% 96%, 82% 100%, 60% 97%, 38% 100%, 16% 97%, 2% 99%,
+    0% 76%, 3% 52%, 0% 24%
   );
   transition: transform 0.2s ease;
 }
@@ -2091,18 +2103,86 @@ html[data-skin="scrapbook"] .desktop-nav a[aria-current="page"] {
     transparent 29px,
     rgba(96, 165, 250, 0.35) 30px
   );
-  padding: 28px 28px 26px 54px;
-  box-shadow: 0 10px 24px rgba(45, 32, 18, 0.16);
+  padding: 28px 28px 34px 58px;
+  box-shadow: 0 12px 28px rgba(45, 32, 18, 0.2);
   transform: rotate(-0.8deg);
+  clip-path: polygon(
+    0% 0%, 100% 0%, 99% 35%, 100% 72%, 98% 96%,
+    90% 100%, 82% 97%, 72% 100%, 62% 96%, 52% 100%,
+    42% 97%, 32% 100%, 22% 96%, 12% 100%, 3% 97%, 0% 99%
+  );
+}
+
+.sb-binder-holes {
+  position: absolute;
+  top: 22px;
+  bottom: 28px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.sb-binder-holes span {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #cbb08c;
+  box-shadow: inset 0 2px 3px rgba(40, 28, 16, 0.35);
 }
 
 .sb-notebook-margin {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 40px;
+  left: 42px;
   width: 1.5px;
   background: rgba(244, 63, 94, 0.38);
+}
+
+.sb-polaroid-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sb-polaroid-frame {
+  position: relative;
+}
+
+.sb-torn-date-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-family: var(--font-mono), monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  transform: rotate(-4deg);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.32);
+}
+
+.sb-torn-yellow-slip {
+  align-self: flex-start;
+  margin-top: 4px;
+  background: #fde047;
+  color: #1c1917;
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 2px 6px rgba(40, 28, 16, 0.14);
+}
+
+.sb-tic-tac {
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
 }
 
 .sb-hand-kicker {
