@@ -1,183 +1,257 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Code, GitBranch, Terminal } from "@mojilibrary/react";
-
-const TITLE_TILES = [
-  { char: "D", bg: "#14532d", fg: "#fef3c7", rot: "-7deg", font: "var(--font-instrument)", w: "68px", h: "82px", pin: true },
-  { char: "H", bg: "#dc2626", fg: "#ffffff", rot: "4deg", font: "var(--font-syne)", w: "64px", h: "76px", pin: false },
-  { char: "E", bg: "#2563eb", fg: "#ffffff", rot: "-4deg", font: "var(--font-sans)", w: "60px", h: "84px", pin: true },
-  { char: "E", bg: "#faf5eb", fg: "#ea580c", rot: "5deg", font: "var(--font-instrument)", w: "66px", h: "74px", pin: false },
-  { char: "R", bg: "#eab308", fg: "#1c1917", rot: "-5deg", font: "var(--font-geist-mono)", w: "62px", h: "82px", pin: true },
-  { char: "A", bg: "#1c1917", fg: "#faf5eb", rot: "3deg", font: "var(--font-syne)", w: "68px", h: "78px", pin: false },
-  { char: "J", bg: "#f97316", fg: "#ffffff", rot: "-4deg", font: "var(--font-caveat)", w: "60px", h: "80px", pin: true },
-];
 
 export function ScrapbookShowcase() {
   return (
     <div className="sb-page-wrapper">
-      <main id="main-content" className="sb-board">
-        {/* Top Manila Date / Tag Strip */}
-        <header className="sb-top-strip">
-          <span className="sb-manila-tag">
-            <span className="sb-tape sb-tape-mini" aria-hidden="true" />
-            TOMLIN7 · COLLAGE &apos;26
-          </span>
-          <span className="sb-manila-tag is-tilted">
-            <span className="sb-pushpin sb-pin-sm" aria-hidden="true" />
-            BIT MESRA · CSE &apos;27
-          </span>
-        </header>
+      {/* Decorative Figma Scrapbook Desk Textures & Doodles */}
+      <div className="sb-decor-layer" aria-hidden="true">
+        <img
+          src="/scrapbook/figma/doodle-top-left.png"
+          alt=""
+          className="sb-decor sb-decor-tl"
+        />
+        <img
+          src="/scrapbook/figma/star-confetti.webp"
+          alt=""
+          className="sb-decor sb-decor-stars"
+        />
+        <img
+          src="/scrapbook/figma/heart-doodle.svg"
+          alt=""
+          className="sb-decor sb-decor-heart"
+        />
+        <img
+          src="/scrapbook/figma/doodle-flower.png"
+          alt=""
+          className="sb-decor sb-decor-flower"
+        />
+        <img
+          src="/scrapbook/figma/smiley-doodle.svg"
+          alt=""
+          className="sb-decor sb-decor-smiley"
+        />
+        <img
+          src="/scrapbook/figma/doodle-coil-2.png"
+          alt=""
+          className="sb-decor sb-decor-coil"
+        />
+        <img
+          src="/scrapbook/figma/spring-doodle.svg"
+          alt=""
+          className="sb-decor sb-decor-spring"
+        />
+        <img
+          src="/scrapbook/figma/coffee-stain.webp"
+          alt=""
+          className="sb-decor sb-decor-coffee"
+        />
+        <img
+          src="/scrapbook/figma/doodle-star.png"
+          alt=""
+          className="sb-decor sb-decor-star"
+        />
+        <img
+          src="/scrapbook/figma/pencil-shavings.png"
+          alt=""
+          className="sb-decor sb-decor-shavings"
+        />
+        <img
+          src="/scrapbook/figma/pencils.webp"
+          alt=""
+          className="sb-decor sb-decor-pencils"
+        />
+        <img
+          src="/scrapbook/figma/doodle-marker.png"
+          alt=""
+          className="sb-decor sb-decor-marker"
+        />
+      </div>
 
-        {/* Ransom-Note Cutout Title + Zig-Zag Yarn Strings */}
-        <section className="sb-ransom-hero" aria-label="Dheeraj">
-          <svg
-            className="sb-yarn-svg"
-            viewBox="0 0 640 110"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M42 18 L158 78 L254 14 L388 82 L505 20 L592 74"
-              stroke="#1d4ed8"
-              strokeWidth="2.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M90 86 L210 22 L334 80 L452 16 L568 62"
-              stroke="#ea580c"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              opacity="0.88"
-            />
-          </svg>
-          <div className="sb-ransom-row">
-            {TITLE_TILES.map((tile, idx) => (
-              <span
-                key={idx}
-                className="sb-cutout-letter"
-                style={{
-                  backgroundColor: tile.bg,
-                  color: tile.fg,
-                  fontFamily: tile.font,
-                  width: tile.w,
-                  height: tile.h,
-                  transform: `rotate(${tile.rot})`,
-                }}
-              >
-                {tile.pin && <span className="sb-pushpin" aria-hidden="true" />}
-                {tile.char}
-              </span>
-            ))}
-          </div>
-          <div className="sb-subtitle-tape">
-            <span>SYSTEMS · KERNELS · TOOLING</span>
-          </div>
+      <main id="main-content" className="sb-board">
+        {/* Hero Copy (Isobel-style Serif + Yellow Highlighter) */}
+        <section className="sb-hero">
+          <h1 className="sb-hero-title">
+            Hi, I&apos;m <span className="sb-highlight">Dheeraj</span>
+          </h1>
+          <p className="sb-hero-sub">
+            I&apos;m a <span className="sb-highlight-soft">Systems Engineer</span>{" "}
+            based in <span className="sb-highlight-soft">Bengaluru, India</span>,
+            building kernels, consensus engines &amp; developer tooling at{" "}
+            <Link
+              href="/resume#professional-experience"
+              className="sb-inline-link"
+            >
+              Valura.Ai CTO&apos;s Office
+            </Link>
+            .
+          </p>
         </section>
 
-        {/* Middle Collage: Punched Torn Notebook + CRT Polaroid + Taped Clippings */}
-        <section className="sb-collage-grid">
-          {/* Torn Ruled Notebook Sheet with Binder Holes & Pen Doodles */}
-          <article className="sb-notebook-sheet">
-            <span className="sb-tape sb-tape-tl" aria-hidden="true" />
-            <span className="sb-tape sb-tape-tr" aria-hidden="true" />
-            <div className="sb-binder-holes" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
+        {/* Wide Featured Torn-Paper Card: Hiroshi OS */}
+        <article className="sb-wide-card">
+          <img
+            src="/scrapbook/figma/torn-paper-wide.webp"
+            alt=""
+            className="sb-card-paper-bg"
+            aria-hidden="true"
+          />
+          <div className="sb-wide-card-grid">
+            <div className="sb-wide-media">
+              <img
+                src="/scrapbook/crt-terminal.jpg"
+                alt="Hiroshi OS durable AI execution engine"
+                className="sb-wide-photo"
+              />
             </div>
-            <div className="sb-notebook-margin" aria-hidden="true" />
-            <div className="sb-notebook-content">
-              <span className="sb-hand-kicker">Field notes —</span>
-              <p className="sb-hand-body">
-                Undergrad at BIT Mesra focused on distributed consensus, OS
-                internals, and developer ergonomics. Currently interning at{" "}
-                <Link href="/resume#professional-experience" className="sb-highlight-ink">
-                  Valura.Ai CTO&apos;s Office
-                </Link>{" "}
-                building AI gateway infra &amp; payment ledger tests.
+            <img
+              src="/scrapbook/figma/tape-vertical.webp"
+              alt=""
+              className="sb-tape-vert"
+              aria-hidden="true"
+            />
+            <div className="sb-wide-copy">
+              <h2 className="sb-card-title">Hiroshi OS</h2>
+              <p className="sb-card-meta">2026 · Rust, SQLite &amp; GPUIX</p>
+              <p className="sb-card-desc">
+                Durable AI execution engine with typed replay feeds, SQLite
+                persistence, and crash recovery built from first principles.
               </p>
-              <div className="sb-notebook-doodles" aria-hidden="true">
-                <span className="sb-tic-tac">O × / × O</span>
-                <span className="sb-stamp-round">BENGALURU / RANCHI</span>
+              <Link href="/projects/hiroshi-os" className="sb-story-link">
+                <span>Read the full story</span>
+                <img
+                  src="/scrapbook/figma/link-arrow.svg"
+                  alt=""
+                  width={20}
+                  height={20}
+                />
+              </Link>
+            </div>
+          </div>
+        </article>
+
+        {/* Two-Column Torn-Paper Project Row */}
+        <section className="sb-two-col-row">
+          <article className="sb-tall-card">
+            <img
+              src="/scrapbook/figma/torn-paper-tall.webp"
+              alt=""
+              className="sb-card-paper-bg"
+              aria-hidden="true"
+            />
+            <div className="sb-tall-visual is-biscuit">
+              <div className="sb-mini-editor">
+                <div className="sb-mini-dots">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <code>ast::parse(src, &amp;RUST)</code>
               </div>
+            </div>
+            <img
+              src="/scrapbook/figma/tape-horizontal.webp"
+              alt=""
+              className="sb-tape-horiz"
+              aria-hidden="true"
+            />
+            <div className="sb-tall-copy">
+              <h2 className="sb-card-title is-sm">Biscuit &amp; quorumkv</h2>
+              <p className="sb-card-meta">2025 · Tree-sitter &amp; Raft</p>
+              <Link href="/projects/biscuit" className="sb-story-link">
+                <span>Read the full story</span>
+                <img
+                  src="/scrapbook/figma/link-arrow.svg"
+                  alt=""
+                  width={20}
+                  height={20}
+                />
+              </Link>
             </div>
           </article>
 
-          {/* Polaroid 1: Retro CRT Terminal (Hiroshi OS) */}
-          <Link href="/projects/hiroshi-os" className="sb-polaroid is-left">
-            <span className="sb-tape sb-tape-top" aria-hidden="true" />
-            <div className="sb-polaroid-frame is-media">
-              <img
-                src="/scrapbook/crt-terminal.jpg"
-                alt="Retro CRT monitor showing Hiroshi OS kernel terminal"
-                className="sb-polaroid-photo"
-              />
-              <span className="sb-torn-date-badge">RUST · SQLITE</span>
-            </div>
-            <div className="sb-polaroid-caption">
-              <strong>Hiroshi OS</strong>
-              <span>Durable AI Execution Engine</span>
-            </div>
-          </Link>
-
-          {/* Polaroid 2: Biscuit & quorumkv */}
-          <Link href="/projects/biscuit" className="sb-polaroid is-right">
-            <span className="sb-pushpin sb-pin-center" aria-hidden="true" />
-            <div className="sb-polaroid-frame is-warm">
-              <div className="sb-polaroid-art">
-                <Code width={32} height={32} />
-                <span className="sb-polaroid-code">ast.rs · quorumkv</span>
+          <article className="sb-tall-card">
+            <img
+              src="/scrapbook/figma/torn-paper-tall.webp"
+              alt=""
+              className="sb-card-paper-bg"
+              aria-hidden="true"
+            />
+            <div className="sb-tall-visual is-oss">
+              <div className="sb-oss-stat">
+                <strong>4,766+</strong>
+                <span>commits across @hiroshi-os, Zulip &amp; KubeVirt</span>
               </div>
             </div>
-            <div className="sb-polaroid-caption">
-              <strong>Biscuit &amp; Raft</strong>
-              <span>Tree-sitter · WAL · Porcupine</span>
+            <img
+              src="/scrapbook/figma/tape-horizontal.webp"
+              alt=""
+              className="sb-tape-horiz"
+              aria-hidden="true"
+            />
+            <div className="sb-tall-copy">
+              <h2 className="sb-card-title is-sm">Open Source &amp; OSS</h2>
+              <p className="sb-card-meta">Maintainer · Systems &amp; Tooling</p>
+              <Link href="/oss" className="sb-story-link">
+                <span>Explore contributions</span>
+                <img
+                  src="/scrapbook/figma/link-arrow.svg"
+                  alt=""
+                  width={20}
+                  height={20}
+                />
+              </Link>
             </div>
-          </Link>
-
-          {/* Newsprint Clipping: OSS */}
-          <Link href="/oss" className="sb-newsprint-clip">
-            <span className="sb-tape sb-tape-corner" aria-hidden="true" />
-            <div className="sb-clip-header">
-              <GitBranch width={15} height={15} />
-              <span>THE OSS CHRONICLE · ISSUE 4766</span>
-            </div>
-            <h2 className="sb-clip-title">4,766+ Commits &amp; Counting</h2>
-            <p className="sb-clip-meta">
-              @hiroshi-os · @biscuit-extensions · Zulip · prometheus-operator · KubeVirt
-            </p>
-            <span className="sb-torn-yellow-slip">OPEN SOURCE ARCHIVE →</span>
-          </Link>
+          </article>
         </section>
 
-        {/* Bottom Taped Scrap Links */}
-        <footer className="sb-footer-scraps">
-          <div className="sb-scrap-links">
-            <Link href="/projects" className="sb-scrap-btn">
-              <span>Projects</span>
-              <ArrowUpRight width={14} height={14} />
-            </Link>
-            <Link href="/resume" className="sb-scrap-btn is-yellow">
-              <span>Resume</span>
-              <ArrowUpRight width={14} height={14} />
-            </Link>
-            <Link href="/journal" className="sb-scrap-btn">
-              <span>Journal</span>
-              <ArrowUpRight width={14} height={14} />
-            </Link>
-            <Link href="/terminal" className="sb-scrap-btn is-dark">
-              <Terminal width={14} height={14} />
-              <span>Unkernel</span>
+        {/* Bottom CTA */}
+        <section className="sb-cta-section">
+          <h2 className="sb-cta-title">
+            Like what you see? <span className="sb-highlight">Let&apos;s talk.</span>
+          </h2>
+          <div className="sb-cta-links">
+            <a href="mailto:hello@tomlin7.com" className="sb-story-link">
+              <span>Say hello</span>
+              <img
+                src="/scrapbook/figma/link-arrow.svg"
+                alt=""
+                width={20}
+                height={20}
+              />
+            </a>
+            <Link href="/terminal" className="sb-story-link">
+              <span>Open Unkernel</span>
+              <img
+                src="/scrapbook/figma/link-arrow.svg"
+                alt=""
+                width={20}
+                height={20}
+              />
             </Link>
           </div>
-          <a href="mailto:hello@tomlin7.com" className="sb-hand-sign">
-            — hello@tomlin7.com
-          </a>
+        </section>
+
+        <footer className="sb-footer">
+          <div className="sb-footer-links">
+            <Link href="/projects">Projects</Link>
+            <span>•</span>
+            <Link href="/resume">Resume</Link>
+            <span>•</span>
+            <Link href="/journal">Journal</Link>
+            <span>•</span>
+            <Link href="/blog">Blog</Link>
+          </div>
+          <p className="sb-footer-note">
+            <img
+              src="/scrapbook/figma/stick-figure.svg"
+              alt=""
+              width={16}
+              height={22}
+            />
+            <span>made in bengaluru with systems &amp; coffee — tomlin7</span>
+          </p>
         </footer>
       </main>
     </div>

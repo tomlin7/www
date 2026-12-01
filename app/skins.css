@@ -1830,70 +1830,516 @@ html[data-skin="rebus"] .gallery-page .gallery-item {
 
 
 
+
 /* ==========================================================================
-   SKIN #03: SCRAPBOOK DESIGN (Kraft Paper, Washi Tape, Polaroids, Cutouts)
+   SKIN #03: SCRAPBOOK (Grid Paper, Torn Cards, Tape, Doodles & Highlighter)
+   Adapted from Figma Design Portfolio Template (Scrapbook Aesthetic)
    ========================================================================== */
 html[data-skin="scrapbook"],
 html[data-skin="scrapbook"] body,
 html[data-skin="scrapbook"] .site-shell:not(.is-terminal) {
-  background-color: #d8b994;
-  background-image: url("/scrapbook/kraft-paper.jpg");
-  background-size: 540px 540px;
-  background-repeat: repeat;
-  color: #1c1917;
-  --background: #d8b994;
-  --foreground: #1c1917;
+  background-color: #f4f4f3;
+  background-image:
+    linear-gradient(to right, rgba(24, 23, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 23, 23, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: #181717;
+  --background: #f4f4f3;
+  --foreground: #181717;
 }
 
-/* Scrapbook Tab Bar: Masking-tape / index-tab strip */
+/* Scrapbook Tab Bar: Clean top bar with hand-drawn Circle Mark on active tab */
 html[data-skin="scrapbook"] .desktop-nav {
-  top: 16px;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 4px;
-  background: rgba(251, 246, 236, 0.94);
-  border: 1px dashed rgba(92, 68, 42, 0.35);
-  box-shadow: 0 6px 18px rgba(60, 42, 22, 0.14);
+  top: 0;
+  left: 0;
+  right: 0;
+  transform: none;
+  justify-content: center;
+  gap: 18px;
+  padding: 20px 24px;
+  border-radius: 0;
+  background: rgba(244, 244, 243, 0.88);
+  border: none;
+  box-shadow: none;
+  backdrop-filter: blur(8px);
 }
 
 html[data-skin="scrapbook"] .desktop-nav a {
-  padding: 4px 10px;
-  border-radius: 3px;
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  font-weight: 600;
-  color: rgba(28, 25, 23, 0.68);
+  position: relative;
+  padding: 5px 16px;
+  border-radius: 0;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #606060;
+  background: transparent;
 }
 
 html[data-skin="scrapbook"] .desktop-nav a:hover {
-  color: #1c1917;
-  background: rgba(253, 224, 71, 0.45);
+  color: #181717;
+  background: transparent;
 }
 
 html[data-skin="scrapbook"] .desktop-nav a[aria-current="page"] {
-  background: #fde047;
-  color: #1c1917;
-  transform: rotate(-1.5deg);
-  box-shadow: 0 2px 6px rgba(60, 42, 22, 0.16);
+  color: #181717;
+  font-weight: 700;
+  background-color: transparent;
+  background-image: url("/scrapbook/figma/circle-mark.svg");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
-/* Scrapbook Board Container */
+/* Page Wrapper & Decorative Desk Layer */
 .sb-page-wrapper {
+  position: relative;
   width: 100%;
   min-height: 100svh;
-  padding: 92px 20px 104px;
+  padding: 112px 24px 96px;
   box-sizing: border-box;
+  overflow-x: clip;
 }
 
+.sb-decor-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.sb-decor {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sb-decor-tl {
+  top: 28px;
+  left: -48px;
+  width: 190px;
+  opacity: 0.55;
+  transform: rotate(12deg);
+}
+
+.sb-decor-stars {
+  top: 64px;
+  right: -60px;
+  width: 240px;
+  transform: rotate(75deg);
+}
+
+.sb-decor-heart {
+  top: 155px;
+  left: 54%;
+  width: 44px;
+}
+
+.sb-decor-flower {
+  top: 130px;
+  right: 16%;
+  width: 36px;
+  opacity: 0.72;
+}
+
+.sb-decor-smiley {
+  top: 310px;
+  right: 19%;
+  width: 52px;
+}
+
+.sb-decor-coil {
+  top: 295px;
+  right: 29%;
+  width: 130px;
+  transform: rotate(-21deg);
+}
+
+.sb-decor-spring {
+  top: 490px;
+  left: 24px;
+  width: 105px;
+  transform: rotate(-11deg);
+}
+
+.sb-decor-coffee {
+  top: 620px;
+  right: -95px;
+  width: 310px;
+  opacity: 0.75;
+}
+
+.sb-decor-star {
+  top: 900px;
+  left: -20px;
+  width: 92px;
+  opacity: 0.7;
+}
+
+.sb-decor-shavings {
+  top: 1010px;
+  left: -70px;
+  width: 210px;
+  opacity: 0.8;
+}
+
+.sb-decor-pencils {
+  bottom: 30px;
+  left: -75px;
+  width: 250px;
+  transform: rotate(-28deg);
+}
+
+.sb-decor-marker {
+  bottom: -40px;
+  right: -10px;
+  width: 260px;
+  opacity: 0.9;
+}
+
+/* Main Content Container */
 .sb-board {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 940px;
+  max-width: 960px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
+  gap: 56px;
+}
+
+/* Hero Copy */
+.sb-hero {
+  max-width: 660px;
+  padding-top: 12px;
+}
+
+.sb-hero-title {
+  margin: 0 0 20px;
+  font-family: var(--font-instrument), Georgia, serif;
+  font-size: clamp(3rem, 6.4vw, 4.5rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: #181717;
+}
+
+.sb-highlight {
+  display: inline-block;
+  background: #fffaa3;
+  padding: 0 8px;
+}
+
+.sb-hero-sub {
+  margin: 0;
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(1.1rem, 2vw, 1.38rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  color: #606060;
+}
+
+.sb-highlight-soft {
+  background: #fffaa3;
+  color: #181717;
+  padding: 0 4px;
+}
+
+.sb-inline-link {
+  color: #181717;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Wide Torn-Paper Card */
+.sb-wide-card {
+  position: relative;
+  padding: 28px;
+  box-shadow: 0 6px 12px rgba(64, 64, 64, 0.08), 0 2px 4px rgba(64, 64, 64, 0.08);
+  overflow: visible;
+}
+
+.sb-card-paper-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sb-wide-card-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .sb-wide-card-grid {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 44px;
+  }
+}
+
+.sb-wide-media {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #14161c;
+}
+
+.sb-wide-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sb-tape-vert {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .sb-tape-vert {
+    display: block;
+    position: absolute;
+    left: 51%;
+    top: -48px;
+    width: 118px;
+    height: auto;
+    transform: translateX(-50%) rotate(-5deg);
+    z-index: 3;
+    pointer-events: none;
+  }
+}
+
+.sb-wide-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sb-card-title {
+  margin: 0;
+  font-family: var(--font-instrument), Georgia, serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #181717;
+}
+
+.sb-card-title.is-sm {
+  font-size: clamp(1.65rem, 2.5vw, 2rem);
+}
+
+.sb-card-meta {
+  margin: 0;
+  font-size: 13px;
+  font-style: italic;
+  color: #8c8983;
+}
+
+.sb-card-desc {
+  margin: 4px 0 8px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: #606060;
+}
+
+.sb-story-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fffaa3;
+  border-bottom: 1.5px solid #181717;
+  padding: 2px 6px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #181717;
+  text-decoration: none;
+  transition: transform 0.18s ease;
+}
+
+.sb-story-link:hover {
+  transform: translateY(-1px);
+}
+
+/* Two-Column Tall Torn-Paper Cards */
+.sb-two-col-row {
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 28px;
 }
 
+@media (min-width: 768px) {
+  .sb-two-col-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+}
+
+.sb-tall-card {
+  position: relative;
+  padding: 22px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 6px 12px rgba(64, 64, 64, 0.08), 0 2px 4px rgba(64, 64, 64, 0.08);
+}
+
+.sb-tall-visual {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 16 / 10;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.sb-tall-visual.is-biscuit {
+  background: #3b82c4;
+}
+
+.sb-tall-visual.is-oss {
+  background: #dce8d5;
+}
+
+.sb-mini-editor {
+  background: #18191e;
+  color: #e4e4e7;
+  padding: 16px 22px;
+  border-radius: 10px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+}
+
+.sb-mini-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.sb-mini-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.sb-oss-stat {
+  text-align: center;
+  color: #181717;
+}
+
+.sb-oss-stat strong {
+  display: block;
+  font-family: var(--font-instrument), Georgia, serif;
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.sb-oss-stat span {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #4a5546;
+}
+
+.sb-tape-horiz {
+  position: relative;
+  z-index: 2;
+  width: 104%;
+  margin-left: -2%;
+  margin-top: -30px;
+  margin-bottom: -14px;
+  height: 28px;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.sb-tall-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* Bottom CTA & Footer */
+.sb-cta-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  padding: 16px 0;
+}
+
+.sb-cta-title {
+  margin: 0;
+  font-family: var(--font-instrument), Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 400;
+  color: #181717;
+}
+
+.sb-cta-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.sb-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.sb-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  color: #606060;
+}
+
+.sb-footer-links a:hover {
+  color: #181717;
+}
+
+.sb-footer-note {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-style: italic;
+  color: #8c8983;
+}
+
+/* Subpages Shared Scrapbook Classes */
 .sb-top-strip {
   display: flex;
   flex-wrap: wrap;
@@ -1903,481 +2349,105 @@ html[data-skin="scrapbook"] .desktop-nav a[aria-current="page"] {
 }
 
 .sb-manila-tag {
-  position: relative;
-  display: inline-block;
-  padding: 5px 12px;
-  background: #f5ebd6;
-  border: 1px solid rgba(92, 68, 42, 0.28);
+  background: #fffaa3;
+  padding: 4px 10px;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: #443527;
-  box-shadow: 0 4px 10px rgba(40, 28, 16, 0.16);
+  font-weight: 600;
+  color: #181717;
 }
 
-.sb-tape-mini {
-  top: -8px;
-  left: 10px;
-  width: 34px;
-  height: 14px;
-  transform: rotate(-10deg);
+.sb-sub-title {
+  margin: 0;
+  font-family: var(--font-instrument), Georgia, serif;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 400;
+  color: #181717;
 }
 
-.sb-pin-sm {
-  top: -6px;
-  width: 10px;
-  height: 10px;
+.sb-section-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #8c8983;
+  margin-top: 8px;
 }
 
-.sb-manila-tag.is-tilted {
-  transform: rotate(1.5deg);
-  background: #fde68a;
+.sb-pinboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
 }
 
-/* Ransom-Note Cutout Title */
-.sb-ransom-hero {
+@media (min-width: 720px) {
+  .sb-pinboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.sb-polaroid,
+.sb-newsprint-clip,
+.sb-notebook-sheet {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 0 8px;
-}
-
-.sb-yarn-svg {
-  position: absolute;
-  top: -4px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(100%, 600px);
-  height: 82px;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.sb-ransom-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
   gap: 10px;
-  position: relative;
-  z-index: 2;
-}
-
-.sb-cutout-letter {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: clamp(2rem, 4.6vw, 3.35rem);
-  font-weight: 800;
-  filter: url(#sb-torn-edge) drop-shadow(0 6px 10px rgba(40, 28, 16, 0.25));
+  background-color: #fbfbfa;
+  background-image: url("/scrapbook/figma/torn-paper-tall.webp");
+  background-size: 100% 100%;
+  padding: 24px 26px;
+  color: #181717;
+  text-decoration: none;
+  box-shadow: 0 6px 12px rgba(64, 64, 64, 0.08);
   transition: transform 0.2s ease;
 }
 
-.sb-cutout-letter:hover {
-  transform: scale(1.08) rotate(0deg) !important;
-}
-
-.sb-pushpin {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 24px;
-  height: 24px;
-  background-image: url("/scrapbook/pushpin.png");
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.35));
-  z-index: 4;
-  pointer-events: none;
-}
-
-.sb-pin-center {
-  top: -13px;
-}
-
-.sb-subtitle-tape {
-  background: rgba(255, 252, 240, 0.9);
-  padding: 5px 16px;
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #1c1917;
-  transform: rotate(-1deg);
-  filter: url(#sb-torn-edge) drop-shadow(0 3px 6px rgba(40, 28, 16, 0.16));
-}
-
-/* Real Crinkly Masking Tape PNG */
-.sb-tape {
-  position: absolute;
-  width: 96px;
-  height: 30px;
-  background-image: url("/scrapbook/masking-tape.png");
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  opacity: 0.9;
-  filter: drop-shadow(0 2px 4px rgba(40, 28, 16, 0.22));
-  z-index: 4;
-  pointer-events: none;
-}
-
-.sb-tape-tl {
-  top: -10px;
-  left: 18px;
-  transform: rotate(-14deg);
-}
-
-.sb-tape-tr {
-  top: -10px;
-  right: 18px;
-  transform: rotate(12deg);
-}
-
-.sb-tape-top {
-  top: -11px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-3deg);
-}
-
-.sb-tape-corner {
-  top: -12px;
-  right: 12px;
-  transform: rotate(22deg);
-}
-
-.sb-tape-inline {
-  position: relative;
-  display: inline-block;
-  width: 68px;
-  height: 22px;
-  margin-right: 10px;
-  vertical-align: middle;
-  transform: rotate(-6deg);
-}
-
-/* Collage Grid */
-.sb-collage-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 22px;
-}
-
-@media (min-width: 768px) {
-  .sb-collage-grid {
-    grid-template-columns: repeat(12, 1fr);
-    align-items: start;
-  }
-
-  .sb-notebook-sheet {
-    grid-column: 1 / 8;
-  }
-
-  .sb-polaroid.is-left {
-    grid-column: 8 / 13;
-  }
-
-  .sb-polaroid.is-right {
-    grid-column: 1 / 6;
-  }
-
-  .sb-newsprint-clip {
-    grid-column: 6 / 13;
-  }
-}
-
-/* Ruled Notebook Sheet */
-.sb-notebook-sheet {
-  position: relative;
-  background-color: #fbf8f1;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 29px,
-    rgba(96, 165, 250, 0.35) 30px
-  );
-  padding: 28px 28px 34px 58px;
-  transform: rotate(-0.8deg);
-  filter: url(#sb-torn-heavy) drop-shadow(0 10px 20px rgba(45, 32, 18, 0.22));
-}
-
-.sb-binder-holes {
-  position: absolute;
-  top: 22px;
-  bottom: 28px;
-  left: 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  pointer-events: none;
-}
-
-.sb-binder-holes span {
-  width: 12px;
-  height: 12px;
-  border-radius: 9999px;
-  background: #cbb08c;
-  box-shadow: inset 0 2px 3px rgba(40, 28, 16, 0.35);
-}
-
-.sb-notebook-margin {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 42px;
-  width: 1.5px;
-  background: rgba(244, 63, 94, 0.38);
-}
-
-.sb-polaroid-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.sb-polaroid:hover,
+.sb-newsprint-clip:hover {
+  transform: translateY(-2px);
 }
 
 .sb-polaroid-frame {
-  position: relative;
-}
-
-.sb-torn-date-badge {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  background: #2563eb;
-  color: #ffffff;
-  font-family: var(--font-mono), monospace;
-  font-size: 9.5px;
-  font-weight: 700;
-  padding: 3px 8px;
-  transform: rotate(-4deg);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.32);
-}
-
-.sb-torn-yellow-slip {
-  align-self: flex-start;
-  margin-top: 4px;
-  background: #fde047;
-  color: #1c1917;
-  font-family: var(--font-mono), monospace;
-  font-size: 10.5px;
-  font-weight: 800;
-  padding: 4px 10px;
-  transform: rotate(-1.5deg);
-  box-shadow: 0 2px 6px rgba(40, 28, 16, 0.14);
-}
-
-.sb-tic-tac {
-  font-family: var(--font-caveat), cursive;
-  font-size: 1.35rem;
-  letter-spacing: 0.06em;
-}
-
-.sb-hand-kicker {
-  display: block;
-  font-family: var(--font-caveat), cursive;
-  font-size: 1.45rem;
-  font-weight: 700;
-  color: #dc2626;
-  margin-bottom: 4px;
-}
-
-.sb-hand-body {
-  margin: 0;
-  font-family: var(--font-caveat), cursive;
-  font-size: 1.5rem;
-  line-height: 30px;
-  color: #1c1917;
-}
-
-.sb-highlight-ink {
-  background: rgba(253, 224, 71, 0.7);
-  padding: 0 5px;
-  color: #1c1917;
-  text-decoration: underline;
-  text-decoration-style: wavy;
-  text-decoration-color: #2563eb;
-}
-
-.sb-notebook-doodles {
-  margin-top: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-caveat), cursive;
-  font-size: 1.25rem;
-  color: rgba(28, 25, 23, 0.55);
-}
-
-.sb-stamp-round {
-  border: 1.5px solid #2563eb;
-  color: #2563eb;
-  padding: 2px 9px;
-  border-radius: 9999px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  font-weight: 700;
-  transform: rotate(-3deg);
-}
-
-/* Polaroid Frames */
-.sb-polaroid {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  background: #ffffff;
-  padding: 12px 12px 18px;
-  box-shadow: 0 12px 26px rgba(45, 32, 18, 0.18);
-  text-decoration: none;
-  color: #1c1917;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.sb-polaroid.is-left,
-.sb-polaroid.is-tilt-l {
-  transform: rotate(-2.2deg);
-}
-
-.sb-polaroid.is-right,
-.sb-polaroid.is-tilt-r {
-  transform: rotate(2deg);
-}
-
-.sb-polaroid:hover {
-  transform: rotate(0deg) translateY(-3px);
-  box-shadow: 0 18px 34px rgba(45, 32, 18, 0.24);
-  z-index: 5;
-}
-
-.sb-polaroid-frame {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border-radius: 3px;
   overflow: hidden;
-}
-
-.sb-polaroid-frame.is-dark {
-  background: #14161c;
-  color: #34d399;
-}
-
-.sb-polaroid-frame.is-warm {
-  background: #fef3c7;
-  color: #1c1917;
-}
-
-.sb-polaroid-frame.is-media {
-  background: #e7e0d3;
-}
-
-.sb-polaroid-art {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.sb-polaroid-code {
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  opacity: 0.85;
+  aspect-ratio: 16 / 10;
+  background: #ecece9;
 }
 
 .sb-polaroid-caption {
-  margin-top: 12px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
-.sb-polaroid-caption strong {
-  font-family: var(--font-caveat), cursive;
-  font-size: 1.5rem;
-  line-height: 1.1;
-  color: #1c1917;
-}
-
-.sb-polaroid-caption span {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  color: rgba(28, 25, 23, 0.6);
-}
-
-.sb-polaroid-note {
-  margin: 6px 0 0;
-  font-size: 12.5px;
-  color: rgba(28, 25, 23, 0.72);
-  line-height: 1.4;
-}
-
-/* Newsprint Clipping */
-.sb-newsprint-clip {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  background: #ede7db;
-  padding: 22px 24px;
-  border: 1px solid rgba(28, 25, 23, 0.16);
-  text-decoration: none;
-  color: #1c1917;
-  transform: rotate(-1.2deg);
-  filter: url(#sb-torn-edge) drop-shadow(0 10px 18px rgba(45, 32, 18, 0.18));
-  transition: transform 0.2s ease;
-}
-
-.sb-newsprint-clip.is-tilt-r {
-  transform: rotate(1.4deg);
-}
-
-.sb-newsprint-clip:hover {
-  transform: rotate(0deg) translateY(-2px);
-}
-
-.sb-clip-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: rgba(28, 25, 23, 0.62);
-  border-bottom: 1.5px solid #1c1917;
-  padding-bottom: 6px;
-}
-
-.sb-clip-title {
-  margin: 4px 0 0;
+.sb-polaroid-caption strong,
+.sb-clip-title,
+.sb-resume-heading {
   font-family: var(--font-instrument), Georgia, serif;
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   font-weight: 400;
-  line-height: 1.15;
-  color: #1c1917;
-}
-
-.sb-clip-meta {
+  color: #181717;
   margin: 0;
-  font-size: 13px;
-  color: rgba(28, 25, 23, 0.74);
-  line-height: 1.45;
 }
 
-/* Footer Scraps */
-.sb-footer-scraps {
+.sb-polaroid-caption span,
+.sb-clip-header {
+  font-size: 12.5px;
+  font-style: italic;
+  color: #8c8983;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 8px;
+  gap: 6px;
+}
+
+.sb-polaroid-note,
+.sb-clip-meta,
+.sb-resume-body {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #606060;
 }
 
 .sb-scrap-links {
@@ -2389,115 +2459,47 @@ html[data-skin="scrapbook"] .desktop-nav a[aria-current="page"] {
 .sb-scrap-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  background: #fbf8f1;
-  border: 1px solid rgba(28, 25, 23, 0.22);
-  color: #1c1917;
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  font-weight: 600;
+  gap: 5px;
+  background: #ffffff;
+  border: 1px solid rgba(24, 23, 23, 0.16);
+  padding: 6px 12px;
+  font-size: 13px;
+  color: #181717;
   text-decoration: none;
-  box-shadow: 0 3px 8px rgba(45, 32, 18, 0.12);
-  transition: transform 0.18s ease, background-color 0.18s ease;
-}
-
-.sb-scrap-btn:hover {
-  transform: translateY(-2px) rotate(-1deg);
 }
 
 .sb-scrap-btn.is-yellow {
-  background: #fde047;
-}
-
-.sb-scrap-btn.is-dark {
-  background: #1c1917;
-  color: #fbf8f1;
-}
-
-.sb-hand-sign {
-  font-family: var(--font-caveat), cursive;
-  font-size: 1.55rem;
-  color: #1c1917;
-  text-decoration: none;
-}
-
-/* Scrapbook Subpages */
-.sb-sub-title {
-  margin: 0;
-  font-family: var(--font-caveat), cursive;
-  font-size: clamp(2.5rem, 5.5vw, 3.8rem);
-  font-weight: 700;
-  line-height: 1.05;
-  color: #1c1917;
-}
-
-.sb-section-label {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  color: rgba(28, 25, 23, 0.62);
-  margin-top: 8px;
-}
-
-.sb-pinboard-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 22px;
-}
-
-@media (min-width: 720px) {
-  .sb-pinboard-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  background: #fffaa3;
+  border-color: #181717;
 }
 
 .sb-resume-stack {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
 }
 
-.sb-resume-sheet {
-  transform: rotate(0deg);
-}
-
-.sb-resume-heading {
-  margin: 0 0 10px;
-  font-family: var(--font-caveat), cursive;
-  font-size: 1.9rem;
-  color: #dc2626;
-}
-
-.sb-resume-body {
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: #1c1917;
-}
-
-.sb-resume-body p {
-  margin: 0 0 10px;
-}
-
-/* Scrapbook overrides for Article / Project-Study / Gallery routes */
+/* Scrapbook Overrides for Article / Project-Study / Gallery Routes */
 html[data-skin="scrapbook"] .reading-page .page-heading,
 html[data-skin="scrapbook"] .reading-page .article-heading,
 html[data-skin="scrapbook"] .reading-page .project-study-heading,
 html[data-skin="scrapbook"] .gallery-page .gallery-heading {
-  background: #fbf8f1;
-  color: #1c1917;
-  border: 1px solid rgba(92, 68, 42, 0.24);
-  border-radius: 4px;
-  box-shadow: 0 8px 20px rgba(45, 32, 18, 0.14);
+  background: transparent;
+  color: #181717;
+  border: none;
+  border-bottom: 1px solid rgba(24, 23, 23, 0.14);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 0 24px;
 }
 
 html[data-skin="scrapbook"] .reading-page .page-heading h1,
 html[data-skin="scrapbook"] .reading-page .article-heading h1,
 html[data-skin="scrapbook"] .reading-page .project-study-heading h1 {
-  font-family: var(--font-caveat), cursive;
+  font-family: var(--font-instrument), Georgia, serif;
   font-size: clamp(2.4rem, 5vw, 3.6rem);
-  color: #1c1917;
+  font-weight: 400;
+  color: #181717;
 }
 
 html[data-skin="scrapbook"] .reading-page .page-heading p,
@@ -2505,24 +2507,15 @@ html[data-skin="scrapbook"] .reading-page .article-heading .eyebrow,
 html[data-skin="scrapbook"] .reading-page .project-study-heading p,
 html[data-skin="scrapbook"] .gallery-page .gallery-intro,
 html[data-skin="scrapbook"] .gallery-page .gallery-description {
-  color: rgba(28, 25, 23, 0.72);
+  color: #606060;
 }
 
 html[data-skin="scrapbook"] .reading-page .article-body,
 html[data-skin="scrapbook"] .reading-page .prose,
 html[data-skin="scrapbook"] .reading-page .project-study-body {
-  background: #fbf8f1;
-  color: #1c1917;
-  border: 1px solid rgba(92, 68, 42, 0.22);
+  background: #fbfbfa;
+  color: #181717;
+  border: none;
   border-radius: 4px;
-  box-shadow: 0 10px 24px rgba(45, 32, 18, 0.14);
-}
-
-html[data-skin="scrapbook"] .reading-page .project-study-image,
-html[data-skin="scrapbook"] .gallery-page .gallery-grid figure,
-html[data-skin="scrapbook"] .gallery-page .gallery-item {
-  background: #ffffff;
-  padding: 10px;
-  border-radius: 2px;
-  box-shadow: 0 10px 24px rgba(45, 32, 18, 0.18);
+  box-shadow: 0 6px 12px rgba(64, 64, 64, 0.08);
 }
