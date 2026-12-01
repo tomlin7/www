@@ -4,6 +4,7 @@ import { ArrowUpRight } from "@mojilibrary/react";
 import data from "@/content/portfolio.json";
 import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
+import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import { useSkin } from "@/components/skin-provider";
 import {
   StickerCoffee,
@@ -79,24 +80,38 @@ export function MiscView() {
     return (
       <div className="sb-page-wrapper">
         <main id="main-content" className="sb-board">
+          <ScrapbookDecor variant="sub" />
+
           <header className="sb-top-strip">
             <span className="sb-manila-tag">MISC · STACK &amp; MIXTAPE</span>
             <span className="sb-manila-tag is-tilted">LINER NOTES</span>
           </header>
 
           <h1 className="sb-sub-title">
-            <span className="sb-tape sb-tape-inline" aria-hidden="true" />
-            Tools &amp; Mixtape
+            Tools &amp; <span className="sb-highlight">Mixtape</span>
           </h1>
 
           <div className="sb-resume-stack">
             {data.skills.map((skill, idx) => (
-              <div key={skill.name} className="sb-notebook-sheet sb-resume-sheet">
-                <span
-                  className={idx % 2 === 0 ? "sb-tape sb-tape-tl" : "sb-pushpin sb-pin-center"}
-                  aria-hidden="true"
-                />
-                <div className="sb-notebook-margin" aria-hidden="true" />
+              <div
+                key={skill.name}
+                className={`sb-notebook-sheet sb-resume-sheet${idx % 2 === 0 ? " is-tilt-l" : " is-tilt-r is-ruled-card"}`}
+              >
+                {idx % 2 === 0 ? (
+                  <img
+                    src="/scrapbook/figma/tape-horizontal.webp"
+                    alt=""
+                    className="sb-sub-tape"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <img
+                    src="/scrapbook/pushpin.png"
+                    alt=""
+                    className="sb-sub-pin"
+                    aria-hidden="true"
+                  />
+                )}
                 <div className="sb-notebook-content">
                   <h2 className="sb-resume-heading">{skill.name}</h2>
                   <div className="sb-scrap-links">
@@ -119,9 +134,23 @@ export function MiscView() {
                 href={track.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`sb-newsprint-clip${index % 2 === 1 ? " is-tilt-r" : ""}`}
+                className={`sb-newsprint-clip${index % 2 === 1 ? " is-tilt-r" : " is-tilt-l"}`}
               >
-                <span className="sb-tape sb-tape-corner" aria-hidden="true" />
+                {index % 2 === 0 ? (
+                  <img
+                    src="/scrapbook/figma/tape-horizontal.webp"
+                    alt=""
+                    className="sb-sub-tape"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <img
+                    src="/scrapbook/pushpin.png"
+                    alt=""
+                    className="sb-sub-pin"
+                    aria-hidden="true"
+                  />
+                )}
                 <div className="sb-clip-header">
                   <span>TRACK {String(index + 1).padStart(2, "0")}</span>
                   <span>{track.duration}</span>

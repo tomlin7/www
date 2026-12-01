@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "@mojilibrary/react";
 import { VisualMedia } from "@/components/visual-media";
 import { useSkin } from "@/components/skin-provider";
+import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import {
   StickerCascade,
   StickerChili,
@@ -96,14 +97,15 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
     return (
       <div className="sb-page-wrapper">
         <main id="main-content" className="sb-board">
+          <ScrapbookDecor variant="sub" />
+
           <header className="sb-top-strip">
             <span className="sb-manila-tag">PROJECTS · {projects.length} CLIPPINGS</span>
             <span className="sb-manila-tag is-tilted">PINBOARD ARCHIVE</span>
           </header>
 
           <h1 className="sb-sub-title">
-            <span className="sb-tape sb-tape-inline" aria-hidden="true" />
-            Projects &amp; Lab Notes
+            Projects &amp; <span className="sb-highlight">Lab Notes</span>
           </h1>
 
           <div className="sb-pinboard-grid">
@@ -114,10 +116,21 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
                 href={`/projects/${project.slug}`}
                 className={`sb-polaroid sb-pinboard-card${index % 2 === 0 ? " is-tilt-l" : " is-tilt-r"}`}
               >
-                <span
-                  className={index % 3 === 0 ? "sb-pushpin sb-pin-center" : "sb-tape sb-tape-top"}
-                  aria-hidden="true"
-                />
+                {index % 2 === 0 ? (
+                  <img
+                    src="/scrapbook/figma/tape-horizontal.webp"
+                    alt=""
+                    className="sb-sub-tape"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <img
+                    src="/scrapbook/pushpin.png"
+                    alt=""
+                    className="sb-sub-pin"
+                    aria-hidden="true"
+                  />
+                )}
                 <div className="sb-polaroid-frame is-media">
                   <VisualMedia
                     src={project.image.src}

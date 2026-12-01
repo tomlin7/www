@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight } from "@mojilibrary/react";
 import data from "@/lib/portfolio";
 import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
+import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import { useSkin } from "@/components/skin-provider";
 import {
   StickerBarcode,
@@ -72,14 +73,15 @@ export function ResumeView() {
     return (
       <div className="sb-page-wrapper">
         <main id="main-content" className="sb-board">
+          <ScrapbookDecor variant="sub" />
+
           <header className="sb-top-strip">
             <span className="sb-manila-tag">DHEERAJ C. · BENGALURU</span>
             <span className="sb-manila-tag is-tilted">RESUME · 2026</span>
           </header>
 
           <h1 className="sb-sub-title">
-            <span className="sb-tape sb-tape-inline" aria-hidden="true" />
-            Curriculum Vitae
+            Curriculum <span className="sb-highlight">Vitae</span>
           </h1>
 
           <div className="sb-scrap-links">
@@ -102,13 +104,23 @@ export function ResumeView() {
               <section
                 key={section.heading}
                 id={section.heading.replaceAll(" ", "-")}
-                className="sb-notebook-sheet sb-resume-sheet"
+                className={`sb-notebook-sheet sb-resume-sheet${idx % 2 === 0 ? " is-tilt-l" : " is-tilt-r is-ruled-card"}`}
               >
-                <span
-                  className={idx % 2 === 0 ? "sb-tape sb-tape-tl" : "sb-pushpin sb-pin-center"}
-                  aria-hidden="true"
-                />
-                <div className="sb-notebook-margin" aria-hidden="true" />
+                {idx % 2 === 0 ? (
+                  <img
+                    src="/scrapbook/figma/tape-horizontal.webp"
+                    alt=""
+                    className="sb-sub-tape"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <img
+                    src="/scrapbook/pushpin.png"
+                    alt=""
+                    className="sb-sub-pin"
+                    aria-hidden="true"
+                  />
+                )}
                 <div className="sb-notebook-content">
                   <h2 className="sb-resume-heading">{section.heading}</h2>
                   <div className="sb-resume-body">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "@mojilibrary/react";
 import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
+import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import { useSkin } from "@/components/skin-provider";
 import {
   StickerBarcode,
@@ -103,6 +104,8 @@ export function WritingListView({
     return (
       <div className="sb-page-wrapper">
         <main id="main-content" className="sb-board">
+          <ScrapbookDecor variant="sub" />
+
           <header className="sb-top-strip">
             <span className="sb-manila-tag">
               {kind === "blog" ? "ENGINEERING NOTES" : "DAILY LOGBOOK"}
@@ -113,8 +116,7 @@ export function WritingListView({
           </header>
 
           <h1 className="sb-sub-title">
-            <span className="sb-tape sb-tape-inline" aria-hidden="true" />
-            {title}
+            <span className="sb-highlight">{title}</span> &amp; Clippings
           </h1>
 
           <div className="sb-pinboard-grid">
@@ -122,12 +124,23 @@ export function WritingListView({
               <Link
                 key={item.slug}
                 href={item.href}
-                className={`sb-newsprint-clip${idx % 2 === 1 ? " is-tilt-r" : ""}`}
+                className={`sb-newsprint-clip${idx % 2 === 1 ? " is-tilt-r is-ruled-card" : " is-tilt-l"}`}
               >
-                <span
-                  className={idx % 2 === 0 ? "sb-tape sb-tape-top" : "sb-pushpin sb-pin-center"}
-                  aria-hidden="true"
-                />
+                {idx % 2 === 0 ? (
+                  <img
+                    src="/scrapbook/figma/tape-horizontal.webp"
+                    alt=""
+                    className="sb-sub-tape"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <img
+                    src="/scrapbook/pushpin.png"
+                    alt=""
+                    className="sb-sub-pin"
+                    aria-hidden="true"
+                  />
+                )}
                 <div className="sb-clip-header">
                   <span>{item.formattedDate}</span>
                 </div>

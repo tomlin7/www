@@ -2060,9 +2060,10 @@ html[data-skin="scrapbook"] .desktop-nav a[aria-current="page"] {
 
 .sb-hero-yarn {
   position: absolute;
-  inset: -6px -10px;
-  width: calc(100% + 20px);
-  height: calc(100% + 12px);
+  top: -14px;
+  left: -6px;
+  width: calc(100% + 12px);
+  height: 36px;
   pointer-events: none;
   z-index: 3;
 }
@@ -2072,11 +2073,9 @@ html[data-skin="scrapbook"] .desktop-nav a[aria-current="page"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: clamp(38px, 5vw, 52px);
-  height: clamp(46px, 6vw, 62px);
-  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  font-size: clamp(1.7rem, 3.3vw, 2.45rem);
   font-weight: 800;
-  box-shadow: 0 5px 12px rgba(24, 23, 23, 0.18);
+  box-shadow: 0 6px 14px rgba(24, 23, 23, 0.2);
   clip-path: polygon(
     0% 3%, 16% 0%, 34% 4%, 56% 0%, 78% 3%, 98% 0%, 100% 24%,
     97% 52%, 100% 82%, 97% 100%, 74% 97%, 48% 100%, 20% 97%, 2% 100%,
@@ -2156,7 +2155,8 @@ html[data-skin="scrapbook"] .desktop-nav a[aria-current="page"] {
 /* Wide Torn-Paper Card */
 .sb-wide-card {
   position: relative;
-  filter: drop-shadow(0 6px 12px rgba(64, 64, 64, 0.12));
+  filter: drop-shadow(0 8px 14px rgba(64, 64, 64, 0.14));
+  transform: rotate(-1.1deg);
   overflow: visible;
 }
 
@@ -2288,13 +2288,23 @@ html[data-skin="scrapbook"] .desktop-nav a[aria-current="page"] {
 .sb-two-col-row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 28px;
+  gap: 32px;
+  align-items: start;
 }
 
 @media (min-width: 768px) {
   .sb-two-col-row {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 32px;
+    grid-template-columns: 1.14fr 0.86fr;
+    gap: 36px;
+  }
+
+  .sb-two-col-row > .sb-tall-card:first-child {
+    transform: rotate(1.6deg);
+  }
+
+  .sb-two-col-row > .sb-tall-card:last-child {
+    margin-top: 38px;
+    transform: rotate(-2.1deg);
   }
 }
 
@@ -2512,16 +2522,69 @@ html[data-skin="scrapbook"] .desktop-nav a[aria-current="page"] {
   background-color: #fbfbfa;
   background-image: url("/scrapbook/figma/torn-paper-tall.webp");
   background-size: 100% 100%;
-  padding: 24px 26px;
+  padding: 28px 26px 26px;
   color: #181717;
   text-decoration: none;
-  box-shadow: 0 6px 12px rgba(64, 64, 64, 0.08);
+  box-shadow: 0 8px 16px rgba(64, 64, 64, 0.11);
   transition: transform 0.2s ease;
+}
+
+.sb-polaroid.is-tilt-l,
+.sb-newsprint-clip.is-tilt-l,
+.sb-notebook-sheet.is-tilt-l {
+  transform: rotate(-1.5deg);
+}
+
+.sb-polaroid.is-tilt-r,
+.sb-newsprint-clip.is-tilt-r,
+.sb-notebook-sheet.is-tilt-r {
+  transform: rotate(1.8deg);
+}
+
+@media (min-width: 720px) {
+  .sb-pinboard-grid > .is-tilt-r {
+    margin-top: 26px;
+  }
+}
+
+.sb-newsprint-clip.is-ruled-card,
+.sb-notebook-sheet.is-ruled-card {
+  background-color: #fbf8f1;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(96, 165, 250, 0.34) 28px
+  );
+  border-left: 2px solid rgba(244, 63, 94, 0.36);
+}
+
+.sb-sub-tape {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 150px;
+  height: auto;
+  transform: translateX(-50%) rotate(-3deg);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.sb-sub-pin {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 3;
 }
 
 .sb-polaroid:hover,
 .sb-newsprint-clip:hover {
-  transform: translateY(-2px);
+  transform: rotate(0deg) translateY(-3px);
+  z-index: 4;
 }
 
 .sb-polaroid-frame {

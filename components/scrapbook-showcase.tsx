@@ -1,96 +1,25 @@
 "use client";
 
 import Link from "next/link";
+import { ScrapbookDecor } from "@/components/scrapbook-decor";
 
 const CUTOUT_NAME = [
-  { char: "D", bg: "#14532d", fg: "#fef3c7", rot: "-6deg", font: "var(--font-instrument)", pin: true },
-  { char: "H", bg: "#dc2626", fg: "#ffffff", rot: "4deg", font: "var(--font-syne)", pin: false },
-  { char: "E", bg: "#2563eb", fg: "#ffffff", rot: "-3deg", font: "var(--font-sans)", pin: true },
-  { char: "E", bg: "#fffaa3", fg: "#181717", rot: "5deg", font: "var(--font-instrument)", pin: false },
-  { char: "R", bg: "#eab308", fg: "#181717", rot: "-4deg", font: "var(--font-geist-mono)", pin: true },
-  { char: "A", bg: "#181717", fg: "#f4f4f3", rot: "3deg", font: "var(--font-syne)", pin: false },
-  { char: "J", bg: "#ea580c", fg: "#ffffff", rot: "-5deg", font: "var(--font-caveat)", pin: true },
+  { char: "D", bg: "#14532d", fg: "#fef3c7", rot: "-9deg", font: "var(--font-instrument)", w: "48px", h: "66px", y: "-6px", pin: true },
+  { char: "H", bg: "#dc2626", fg: "#ffffff", rot: "5deg", font: "var(--font-syne)", w: "58px", h: "52px", y: "5px", pin: false },
+  { char: "E", bg: "#2563eb", fg: "#ffffff", rot: "-4deg", font: "var(--font-sans)", w: "42px", h: "62px", y: "-3px", pin: true },
+  { char: "E", bg: "#fffaa3", fg: "#181717", rot: "8deg", font: "var(--font-instrument)", w: "46px", h: "48px", y: "7px", pin: false },
+  { char: "R", bg: "#eab308", fg: "#181717", rot: "-7deg", font: "var(--font-geist-mono)", w: "56px", h: "68px", y: "-5px", pin: true },
+  { char: "A", bg: "#181717", fg: "#f4f4f3", rot: "4deg", font: "var(--font-syne)", w: "50px", h: "54px", y: "4px", pin: false },
+  { char: "J", bg: "#ea580c", fg: "#ffffff", rot: "10deg", font: "var(--font-caveat)", w: "44px", h: "60px", y: "-2px", pin: true },
 ];
 
 export function ScrapbookShowcase() {
   return (
     <div className="sb-page-wrapper">
       <main id="main-content" className="sb-board">
-        {/* Decorative Figma + Paper-Cut Scrapbook Desk Layer */}
-        <div className="sb-decor-layer" aria-hidden="true">
-          <img
-            src="/scrapbook/figma/doodle-top-left.png"
-            alt=""
-            className="sb-decor sb-decor-tl"
-          />
-          <img
-            src="/scrapbook/figma/star-confetti.webp"
-            alt=""
-            className="sb-decor sb-decor-stars"
-          />
-          <img
-            src="/scrapbook/figma/heart-doodle.svg"
-            alt=""
-            className="sb-decor sb-decor-heart"
-          />
-          <img
-            src="/scrapbook/figma/doodle-flower.png"
-            alt=""
-            className="sb-decor sb-decor-flower"
-          />
-          <img
-            src="/scrapbook/figma/smiley-doodle.svg"
-            alt=""
-            className="sb-decor sb-decor-smiley"
-          />
-          <img
-            src="/scrapbook/figma/doodle-coil-2.png"
-            alt=""
-            className="sb-decor sb-decor-coil"
-          />
-          <img
-            src="/scrapbook/figma/spring-doodle.svg"
-            alt=""
-            className="sb-decor sb-decor-spring"
-          />
-          <img
-            src="/scrapbook/figma/coffee-stain.webp"
-            alt=""
-            className="sb-decor sb-decor-coffee"
-          />
-          <img
-            src="/scrapbook/figma/doodle-star.png"
-            alt=""
-            className="sb-decor sb-decor-star"
-          />
-          <img
-            src="/scrapbook/figma/pencil-shavings.png"
-            alt=""
-            className="sb-decor sb-decor-shavings"
-          />
-          <img
-            src="/scrapbook/figma/pencils.webp"
-            alt=""
-            className="sb-decor sb-decor-pencils"
-          />
-          <img
-            src="/scrapbook/figma/doodle-marker.png"
-            alt=""
-            className="sb-decor sb-decor-marker"
-          />
-          <img
-            src="/scrapbook/sticker-plane.png"
-            alt=""
-            className="sb-decor sb-decor-plane"
-          />
-          <img
-            src="/scrapbook/sticker-megaphone.png"
-            alt=""
-            className="sb-decor sb-decor-megaphone"
-          />
-        </div>
+        <ScrapbookDecor variant="home" />
 
-        {/* Hero Copy (Serif + Ransom-Cutout Name + Yellow Highlighter) */}
+        {/* Hero Copy (Serif + Asymmetric Ransom-Cutout Name + Yellow Highlighter) */}
         <section className="sb-hero">
           <div className="sb-hero-top-row">
             <h1 className="sb-hero-title">
@@ -99,16 +28,15 @@ export function ScrapbookShowcase() {
             <div className="sb-cutout-name-wrap">
               <svg
                 className="sb-hero-yarn"
-                viewBox="0 0 420 64"
+                viewBox="0 0 390 42"
                 fill="none"
                 aria-hidden="true"
               >
                 <path
-                  d="M24 14 L112 46 L186 12 L274 48 L352 14 L398 42"
+                  d="M22 8 Q72 24 128 11 T242 9 T362 12"
                   stroke="#2563eb"
-                  strokeWidth="2.2"
+                  strokeWidth="2"
                   strokeLinecap="round"
-                  strokeLinejoin="round"
                 />
               </svg>
               {CUTOUT_NAME.map((tile, idx) => (
@@ -119,7 +47,9 @@ export function ScrapbookShowcase() {
                     backgroundColor: tile.bg,
                     color: tile.fg,
                     fontFamily: tile.font,
-                    transform: `rotate(${tile.rot})`,
+                    width: tile.w,
+                    height: tile.h,
+                    transform: `translateY(${tile.y}) rotate(${tile.rot})`,
                   }}
                 >
                   {tile.pin && (

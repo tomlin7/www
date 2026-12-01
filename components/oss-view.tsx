@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, Code, GitBranch } from "@mojilibrary/react";
 import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
+import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import { useSkin } from "@/components/skin-provider";
 import {
   StickerOvalStamp,
@@ -133,14 +134,15 @@ export function OssView() {
     return (
       <div className="sb-page-wrapper">
         <main id="main-content" className="sb-board">
+          <ScrapbookDecor variant="sub" />
+
           <header className="sb-top-strip">
             <span className="sb-manila-tag">OPEN SOURCE · @TOMLIN7</span>
             <span className="sb-manila-tag is-tilted">4,766+ COMMITS</span>
           </header>
 
           <h1 className="sb-sub-title">
-            <span className="sb-tape sb-tape-inline" aria-hidden="true" />
-            Open Source &amp; Clippings
+            Open Source &amp; <span className="sb-highlight">Clippings</span>
           </h1>
 
           <div className="sb-pinboard-grid">
@@ -148,9 +150,14 @@ export function OssView() {
               href="https://github.com/tomlin7/biscuit"
               target="_blank"
               rel="noopener noreferrer"
-              className="sb-newsprint-clip"
+              className="sb-newsprint-clip is-tilt-l"
             >
-              <span className="sb-tape sb-tape-top" aria-hidden="true" />
+              <img
+                src="/scrapbook/figma/tape-horizontal.webp"
+                alt=""
+                className="sb-sub-tape"
+                aria-hidden="true"
+              />
               <div className="sb-clip-header">
                 <Code width={14} height={14} />
                 <span>MAINTAINING · PYTHON</span>
@@ -165,9 +172,14 @@ export function OssView() {
               href="https://github.com/tomlin7/cupcake"
               target="_blank"
               rel="noopener noreferrer"
-              className="sb-newsprint-clip is-tilt-r"
+              className="sb-newsprint-clip is-tilt-r is-ruled-card"
             >
-              <span className="sb-pushpin sb-pin-center" aria-hidden="true" />
+              <img
+                src="/scrapbook/pushpin.png"
+                alt=""
+                className="sb-sub-pin"
+                aria-hidden="true"
+              />
               <div className="sb-clip-header">
                 <Code width={14} height={14} />
                 <span>MAINTAINING · TKINTER</span>
