@@ -2,11 +2,21 @@
 
 import Link from "next/link";
 
+const CUTOUT_NAME = [
+  { char: "D", bg: "#14532d", fg: "#fef3c7", rot: "-6deg", font: "var(--font-instrument)", pin: true },
+  { char: "H", bg: "#dc2626", fg: "#ffffff", rot: "4deg", font: "var(--font-syne)", pin: false },
+  { char: "E", bg: "#2563eb", fg: "#ffffff", rot: "-3deg", font: "var(--font-sans)", pin: true },
+  { char: "E", bg: "#fffaa3", fg: "#181717", rot: "5deg", font: "var(--font-instrument)", pin: false },
+  { char: "R", bg: "#eab308", fg: "#181717", rot: "-4deg", font: "var(--font-geist-mono)", pin: true },
+  { char: "A", bg: "#181717", fg: "#f4f4f3", rot: "3deg", font: "var(--font-syne)", pin: false },
+  { char: "J", bg: "#ea580c", fg: "#ffffff", rot: "-5deg", font: "var(--font-caveat)", pin: true },
+];
+
 export function ScrapbookShowcase() {
   return (
     <div className="sb-page-wrapper">
       <main id="main-content" className="sb-board">
-        {/* Decorative Figma Scrapbook Desk Textures & Doodles */}
+        {/* Decorative Figma + Paper-Cut Scrapbook Desk Layer */}
         <div className="sb-decor-layer" aria-hidden="true">
           <img
             src="/scrapbook/figma/doodle-top-left.png"
@@ -68,13 +78,64 @@ export function ScrapbookShowcase() {
             alt=""
             className="sb-decor sb-decor-marker"
           />
+          <img
+            src="/scrapbook/sticker-plane.png"
+            alt=""
+            className="sb-decor sb-decor-plane"
+          />
+          <img
+            src="/scrapbook/sticker-megaphone.png"
+            alt=""
+            className="sb-decor sb-decor-megaphone"
+          />
         </div>
 
-        {/* Hero Copy (Serif + Yellow Highlighter) */}
+        {/* Hero Copy (Serif + Ransom-Cutout Name + Yellow Highlighter) */}
         <section className="sb-hero">
-          <h1 className="sb-hero-title">
-            Hi, I&apos;m <span className="sb-highlight">Dheeraj</span>
-          </h1>
+          <div className="sb-hero-top-row">
+            <h1 className="sb-hero-title">
+              Hi, I&apos;m
+            </h1>
+            <div className="sb-cutout-name-wrap">
+              <svg
+                className="sb-hero-yarn"
+                viewBox="0 0 420 64"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M24 14 L112 46 L186 12 L274 48 L352 14 L398 42"
+                  stroke="#2563eb"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              {CUTOUT_NAME.map((tile, idx) => (
+                <span
+                  key={idx}
+                  className="sb-hero-cutout-tile"
+                  style={{
+                    backgroundColor: tile.bg,
+                    color: tile.fg,
+                    fontFamily: tile.font,
+                    transform: `rotate(${tile.rot})`,
+                  }}
+                >
+                  {tile.pin && (
+                    <img
+                      src="/scrapbook/pushpin.png"
+                      alt=""
+                      className="sb-tile-pin"
+                      aria-hidden="true"
+                    />
+                  )}
+                  {tile.char}
+                </span>
+              ))}
+            </div>
+          </div>
+
           <p className="sb-hero-sub">
             I&apos;m a <span className="sb-highlight-soft">Systems Engineer</span>{" "}
             based in <span className="sb-highlight-soft">Bengaluru, India</span>,
@@ -107,8 +168,9 @@ export function ScrapbookShowcase() {
                 />
               </div>
               <div className="sb-wide-copy">
+                <span className="sb-blue-torn-tag">RUST · SQLITE · GPUIX</span>
                 <h2 className="sb-card-title">Hiroshi OS</h2>
-                <p className="sb-card-meta">2026 · Rust, SQLite &amp; GPUIX</p>
+                <p className="sb-card-meta">2026 · durable AI execution</p>
                 <p className="sb-card-desc">
                   Durable AI execution engine with typed replay feeds, SQLite
                   persistence, and crash recovery built from first principles.
@@ -183,7 +245,7 @@ export function ScrapbookShowcase() {
                 className="sb-card-paper-bg"
                 aria-hidden="true"
               />
-              <div className="sb-tall-visual is-oss">
+              <div className="sb-tall-visual is-oss-ruled">
                 <div className="sb-oss-stat">
                   <strong>4,766+</strong>
                   <span>commits across @hiroshi-os, Zulip &amp; KubeVirt</span>
@@ -212,7 +274,7 @@ export function ScrapbookShowcase() {
           </article>
         </section>
 
-        {/* Bottom CTA */}
+        {/* Bottom CTA (No Unkernel button — paper fold handles that) */}
         <section className="sb-cta-section">
           <h2 className="sb-cta-title">
             Like what you see? <span className="sb-highlight">Let&apos;s talk.</span>
@@ -227,8 +289,8 @@ export function ScrapbookShowcase() {
                 height={20}
               />
             </a>
-            <Link href="/terminal" className="sb-story-link">
-              <span>Open Unkernel</span>
+            <Link href="/resume" className="sb-story-link">
+              <span>View resume</span>
               <img
                 src="/scrapbook/figma/link-arrow.svg"
                 alt=""
