@@ -2701,31 +2701,26 @@ html[data-skin="scrapbook"] .reading-page .project-study-body {
 
 
 /* ==========================================================================
-   SKIN #04: BOHEMIAN (Earthy Arches, Botanical Prints, Groovy Serifs & Linen)
+   SKIN #04: BOHEMIAN (Rich Terracotta, Forest Green, Ochre & Gouache Prints)
    ========================================================================== */
 html[data-skin="bohemian"],
 html[data-skin="bohemian"] body,
 html[data-skin="bohemian"] .site-shell:not(.is-terminal) {
-  background-color: #f4ede3;
-  background-image:
-    radial-gradient(rgba(127, 43, 20, 0.04) 1px, transparent 1px),
-    radial-gradient(rgba(63, 107, 78, 0.04) 1px, transparent 1px);
-  background-size: 22px 22px, 31px 31px;
-  background-position: 0 0, 11px 11px;
-  color: #1e1b18;
-  --background: #f4ede3;
-  --foreground: #1e1b18;
+  background-color: #ead9c3;
+  color: #231914;
+  --background: #ead9c3;
+  --foreground: #231914;
 }
 
-/* Bohemian Tab Bar: Warm linen strip with terracotta active pill */
+/* Bohemian Tab Bar: Rich Espresso pill with Marigold active tab */
 html[data-skin="bohemian"] .desktop-nav {
   top: 16px;
   gap: 8px;
   padding: 7px 14px;
   border-radius: 9999px;
-  background: rgba(244, 237, 227, 0.9);
-  border: 1px solid rgba(184, 93, 59, 0.24);
-  box-shadow: 0 10px 28px rgba(92, 62, 38, 0.08);
+  background: rgba(35, 25, 20, 0.92);
+  border: 1px solid rgba(226, 154, 50, 0.45);
+  box-shadow: 0 12px 32px rgba(35, 25, 20, 0.28);
   backdrop-filter: blur(12px);
 }
 
@@ -2734,30 +2729,377 @@ html[data-skin="bohemian"] .desktop-nav a {
   border-radius: 9999px;
   font-family: var(--font-instrument), Georgia, serif;
   font-size: 16px;
-  color: rgba(30, 27, 24, 0.72);
+  color: rgba(244, 237, 227, 0.78);
 }
 
 html[data-skin="bohemian"] .desktop-nav a:hover {
-  color: #1e1b18;
-  background: rgba(184, 93, 59, 0.1);
+  color: #fdf7ee;
+  background: rgba(226, 154, 50, 0.16);
 }
 
 html[data-skin="bohemian"] .desktop-nav a[aria-current="page"] {
-  background: #b85d3b;
-  color: #f5efe6;
+  background: #e29a32;
+  color: #231914;
+  font-weight: 600;
 }
 
-/* Canvas & Top Ribbon */
+/* Page Wrapper & Full-Bleed Stack */
 .boho-page-wrapper {
   position: relative;
   width: 100%;
   min-height: 100svh;
-  padding: 96px 24px 104px;
   box-sizing: border-box;
   overflow-x: clip;
 }
 
-/* Full-Viewport Bohemian Backdrop (Botanical & Gouache Cutouts) */
+.boho-editorial-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1. Terracotta Hero Banner */
+.boho-hero-banner {
+  background: linear-gradient(160deg, #b85d3b 0%, #9b4728 100%);
+  color: #fdf7ee;
+  padding: 104px 24px 72px;
+  position: relative;
+}
+
+.boho-hero-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+  position: relative;
+}
+
+@media (min-width: 860px) {
+  .boho-hero-inner {
+    grid-template-columns: 32px 1.15fr 0.85fr 32px;
+    gap: 28px;
+  }
+}
+
+.boho-side-label {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .boho-side-label {
+    display: block;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(253, 247, 238, 0.68);
+    justify-self: center;
+  }
+
+  .boho-side-label.is-left {
+    transform: rotate(180deg);
+  }
+}
+
+.boho-sun-kicker {
+  display: inline-block;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #f5c368;
+  margin-bottom: 12px;
+}
+
+.boho-groovy-title {
+  margin: 0 0 18px;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(3.2rem, 6.8vw, 5.2rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  color: #fdf7ee;
+}
+
+.boho-groovy-sub {
+  display: block;
+  font-family: var(--font-instrument), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.72em;
+  color: #f5c368;
+  margin-top: 4px;
+}
+
+.boho-hero-bio {
+  margin: 0 0 26px;
+  font-size: clamp(1.05rem, 1.8vw, 1.24rem);
+  line-height: 1.55;
+  color: rgba(253, 247, 238, 0.9);
+  max-width: 48ch;
+}
+
+.boho-hero-link {
+  color: #f5c368;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.boho-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.boho-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background: #e29a32;
+  color: #231914;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.boho-btn-gold:hover {
+  transform: translateY(-2px);
+  background: #f5c368;
+}
+
+.boho-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(253, 247, 238, 0.6);
+  color: #fdf7ee;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.boho-btn-outline:hover {
+  transform: translateY(-2px);
+  background: rgba(253, 247, 238, 0.12);
+}
+
+.boho-hero-art-wrap {
+  border-radius: 190px 190px 20px 20px;
+  overflow: hidden;
+  border: 3px solid rgba(245, 195, 104, 0.45);
+  box-shadow: 0 24px 48px rgba(35, 25, 20, 0.3);
+  max-width: 330px;
+  width: 100%;
+  justify-self: center;
+}
+
+.boho-hero-art-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 2. Deep Forest Green Band */
+.boho-band.is-forest {
+  background: #244634;
+  color: #fdf7ee;
+  padding: 72px 24px;
+}
+
+.boho-band-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .boho-band-inner {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 52px;
+  }
+}
+
+.boho-band-art {
+  border-radius: 170px 170px 16px 16px;
+  overflow: hidden;
+  border: 3px solid rgba(226, 154, 50, 0.5);
+  max-width: 310px;
+  justify-self: center;
+  width: 100%;
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.28);
+}
+
+.boho-band-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.boho-band-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.boho-band-kicker {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #f5c368;
+}
+
+.boho-band-kicker.is-dark {
+  color: #7f2b14;
+}
+
+.boho-band-kicker.is-light {
+  color: #fef3c7;
+}
+
+.boho-band-title {
+  margin: 0;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(2.4rem, 4.8vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.02;
+  color: #fdf7ee;
+}
+
+.boho-band-desc {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(253, 247, 238, 0.85);
+  max-width: 46ch;
+}
+
+/* 3. Warm Sand & Sage Split Band */
+.boho-split-band {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .boho-split-band {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.boho-split-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 56px 32px;
+  gap: 24px;
+  text-decoration: none;
+  transition: filter 0.2s ease;
+}
+
+.boho-split-panel:hover {
+  filter: brightness(1.03);
+}
+
+.boho-split-panel.is-sand {
+  background: #e5d2b8;
+  color: #231914;
+}
+
+.boho-split-panel.is-sage {
+  background: #4d6b53;
+  color: #fdf7ee;
+}
+
+.boho-split-img {
+  width: 220px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 120px 120px 14px 14px;
+  border: 2px solid rgba(35, 25, 20, 0.16);
+  box-shadow: 0 14px 28px rgba(35, 25, 20, 0.18);
+}
+
+.boho-split-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 38ch;
+}
+
+.boho-split-title {
+  margin: 0;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #7f2b14;
+}
+
+.boho-split-title.is-light {
+  color: #fdf7ee;
+}
+
+.boho-split-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(35, 25, 20, 0.78);
+}
+
+.boho-split-desc.is-light {
+  color: rgba(253, 247, 238, 0.86);
+}
+
+/* 4. Espresso Footer Band */
+.boho-espresso-footer {
+  background: #231914;
+  color: #ead9c3;
+  padding: 36px 24px 88px;
+}
+
+.boho-footer-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.boho-footer-brand {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-style: italic;
+  font-size: 1.45rem;
+  color: #e29a32;
+}
+
+.boho-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  color: rgba(234, 217, 195, 0.82);
+}
+
+.boho-footer-links a:hover {
+  color: #e29a32;
+}
+
+/* Subpages Shared Bohemian Styles (Rich Warm Canvas + Backdrop) */
 .boho-backdrop-layer {
   position: fixed;
   inset: 0;
@@ -2770,35 +3112,22 @@ html[data-skin="bohemian"] .desktop-nav a[aria-current="page"] {
   position: absolute;
   mix-blend-mode: multiply;
   pointer-events: none;
-  user-select: none;
 }
 
 .boho-float-arches {
-  top: 40px;
-  right: -45px;
-  width: clamp(220px, 26vw, 340px);
-  opacity: 0.24;
-  transform: rotate(6deg);
-}
-
-.boho-float-arches.is-sub {
-  opacity: 0.28;
+  top: 48px;
+  right: -35px;
+  width: clamp(220px, 25vw, 320px);
+  opacity: 0.45;
+  transform: rotate(5deg);
 }
 
 .boho-float-linocut {
   bottom: 24px;
-  left: -55px;
-  width: clamp(190px, 20vw, 270px);
-  opacity: 0.2;
-  transform: rotate(-9deg);
-}
-
-.boho-float-sun {
-  bottom: -20px;
-  right: -35px;
-  width: clamp(180px, 19vw, 250px);
-  opacity: 0.16;
-  transform: rotate(8deg);
+  left: -40px;
+  width: clamp(190px, 20vw, 260px);
+  opacity: 0.38;
+  transform: rotate(-8deg);
 }
 
 .boho-canvas {
@@ -2807,9 +3136,11 @@ html[data-skin="bohemian"] .desktop-nav a[aria-current="page"] {
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
+  padding: 96px 24px 104px;
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: 36px;
+  box-sizing: border-box;
 }
 
 .boho-top-ribbon {
@@ -2820,44 +3151,19 @@ html[data-skin="bohemian"] .desktop-nav a[aria-current="page"] {
   gap: 10px;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(30, 27, 24, 0.62);
-  border-bottom: 1px solid rgba(184, 93, 59, 0.26);
+  color: #7f2b14;
+  border-bottom: 1.5px solid rgba(184, 93, 59, 0.35);
   padding-bottom: 12px;
 }
 
-/* Hero Split */
-.boho-hero-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
-  align-items: center;
-}
-
-@media (min-width: 768px) {
-  .boho-hero-grid {
-    grid-template-columns: 1.25fr 0.75fr;
-    gap: 44px;
-  }
-}
-
-.boho-kicker {
-  display: inline-block;
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  color: #3f6b4e;
-  margin-bottom: 10px;
-}
-
-.boho-hero-title {
-  margin: 0 0 16px;
+.boho-sub-title {
+  margin: 0;
   font-family: var(--font-fraunces), Georgia, serif;
-  font-size: clamp(2.8rem, 6vw, 4.4rem);
-  font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.6rem, 5.4vw, 4rem);
+  font-weight: 800;
+  line-height: 1.02;
   color: #7f2b14;
 }
 
@@ -2865,24 +3171,17 @@ html[data-skin="bohemian"] .desktop-nav a[aria-current="page"] {
   font-family: var(--font-instrument), Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  color: #b85d3b;
+  color: #244634;
 }
 
-.boho-hero-sub {
-  margin: 0 0 24px;
-  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
-  line-height: 1.5;
-  color: rgba(30, 27, 24, 0.8);
+.boho-section-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #244634;
+  font-weight: 700;
 }
 
-.boho-inline-link {
-  color: #7f2b14;
-  text-decoration: underline;
-  text-decoration-color: #d98a2b;
-  text-underline-offset: 4px;
-}
-
-.boho-hero-actions,
 .boho-pill-wrap {
   display: flex;
   flex-wrap: wrap;
@@ -2895,67 +3194,32 @@ html[data-skin="bohemian"] .desktop-nav a[aria-current="page"] {
   gap: 6px;
   padding: 9px 18px;
   border-radius: 9999px;
+  background: #fbf7f1;
   border: 1.5px solid #b85d3b;
   color: #7f2b14;
   font-size: 13.5px;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   transition: transform 0.18s ease, background-color 0.18s ease;
 }
 
 .boho-pill-btn:hover {
   transform: translateY(-2px);
-  background: rgba(184, 93, 59, 0.1);
+  background: #e29a32;
+  color: #231914;
+  border-color: #e29a32;
 }
 
 .boho-pill-btn.is-terracotta {
   background: #b85d3b;
-  color: #f5efe6;
+  color: #fdf7ee;
 }
 
-.boho-pill-btn.is-terracotta:hover {
-  background: #7f2b14;
-  border-color: #7f2b14;
-}
-
-/* Open Full-Canvas Hero + Seamless Gouache Bleed */
-.boho-hero-open {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-  align-items: center;
-}
-
-@media (min-width: 768px) {
-  .boho-hero-open {
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 32px;
-  }
-}
-
-.boho-hero-art-bleed {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.boho-bleed-img {
-  width: 100%;
-  max-width: 320px;
-  height: auto;
-  display: block;
-  mix-blend-mode: multiply;
-}
-
-.boho-bleed-img.is-sm {
-  max-width: 220px;
-}
-
-/* Flowing Editorial Works (Zero Cards / Zero Cells) */
+/* Subpages Flow Rows */
 .boho-flow-works {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid rgba(184, 93, 59, 0.24);
+  gap: 18px;
 }
 
 .boho-flow-row {
@@ -2963,30 +3227,48 @@ html[data-skin="bohemian"] .desktop-nav a[aria-current="page"] {
   grid-template-columns: 1fr;
   gap: 24px;
   align-items: center;
-  padding: 36px 0;
-  border-bottom: 1px solid rgba(184, 93, 59, 0.2);
+  padding: 28px 30px;
+  border-radius: 28px;
+  background: #fdf7ee;
+  border: 1.5px solid rgba(184, 93, 59, 0.28);
   text-decoration: none;
-  color: #1e1b18;
+  color: #231914;
+  box-shadow: 0 10px 26px rgba(92, 62, 38, 0.08);
   transition: transform 0.22s ease;
 }
 
+.boho-flow-row:nth-child(even) {
+  background: #244634;
+  color: #fdf7ee;
+  border-color: #244634;
+}
+
+.boho-flow-row:nth-child(even) .boho-flow-title,
+.boho-flow-row:nth-child(even) .boho-card-tag,
+.boho-flow-row:nth-child(even) .boho-flow-link {
+  color: #f5c368;
+}
+
+.boho-flow-row:nth-child(even) .boho-flow-desc {
+  color: rgba(253, 247, 238, 0.84);
+}
+
 .boho-flow-row:hover {
-  transform: translateX(4px);
+  transform: translateY(-3px);
 }
 
 .boho-flow-row.is-compact {
   grid-template-columns: 1fr auto;
-  padding: 24px 0;
 }
 
 @media (min-width: 720px) {
   .boho-flow-row:not(.is-compact) {
-    grid-template-columns: 240px 1fr;
-    gap: 44px;
+    grid-template-columns: 230px 1fr;
+    gap: 36px;
   }
 
   .boho-flow-row.is-reversed:not(.is-compact) {
-    grid-template-columns: 1fr 240px;
+    grid-template-columns: 1fr 230px;
   }
 
   .boho-flow-row.is-reversed:not(.is-compact) .boho-flow-art,
@@ -3001,12 +3283,19 @@ html[data-skin="bohemian"] .desktop-nav a[aria-current="page"] {
   justify-content: center;
 }
 
+.boho-bleed-img.is-sm {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  border-radius: 16px;
+}
+
 .boho-flow-media-arch {
   border-radius: 130px 130px 14px 14px;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  background: #ebe1d2;
-  border: 1px solid rgba(184, 93, 59, 0.22);
+  background: #e5d2b8;
+  border: 2px solid rgba(226, 154, 50, 0.4);
 }
 
 .boho-flow-copy {
@@ -3016,158 +3305,38 @@ html[data-skin="bohemian"] .desktop-nav a[aria-current="page"] {
   gap: 8px;
 }
 
+.boho-card-tag {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #b85d3b;
+}
+
 .boho-flow-title {
   margin: 0;
   font-family: var(--font-fraunces), Georgia, serif;
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
-  font-weight: 600;
+  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+  font-weight: 700;
   line-height: 1.1;
   color: #7f2b14;
 }
 
 .boho-flow-desc {
   margin: 0;
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.55;
-  color: rgba(30, 27, 24, 0.78);
-  max-width: 54ch;
+  color: rgba(35, 25, 20, 0.78);
 }
 
 .boho-flow-link {
-  margin-top: 6px;
+  margin-top: 4px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
   font-size: 13.5px;
   font-weight: 600;
   color: #b85d3b;
-  border-bottom: 1px solid #d98a2b;
-  padding-bottom: 2px;
-}
-
-/* Arched Art-Print Cards */
-.boho-arches-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 22px;
-}
-
-@media (min-width: 768px) {
-  .boho-arches-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-}
-
-.boho-sub-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 22px;
-}
-
-@media (min-width: 720px) {
-  .boho-sub-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-  }
-}
-
-.boho-arch-card {
-  display: flex;
-  flex-direction: column;
-  border-radius: 140px 140px 18px 18px;
-  overflow: hidden;
-  text-decoration: none;
-  color: #1e1b18;
-  border: 1px solid rgba(184, 93, 59, 0.18);
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.boho-arch-card:hover {
-  transform: translateY(-4px);
-}
-
-.boho-arch-card.is-sienna {
-  background: #efe2d4;
-}
-
-.boho-arch-card.is-sand {
-  background: #eadbc8;
-}
-
-.boho-arch-card.is-sage {
-  background: #e3e6dc;
-}
-
-.boho-arch-art {
-  padding: 28px 24px 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 190px;
-}
-
-.boho-card-svg {
-  width: 165px;
-  height: auto;
-}
-
-.boho-sub-media {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: rgba(30, 27, 24, 0.06);
-}
-
-.boho-arch-body {
-  padding: 18px 24px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.boho-card-tag {
-  font-family: var(--font-mono), monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  color: #7f2b14;
-}
-
-.boho-card-title {
-  margin: 0;
-  font-family: var(--font-fraunces), Georgia, serif;
-  font-size: 1.55rem;
-  font-weight: 600;
-  line-height: 1.15;
-  color: #1e1b18;
-}
-
-.boho-card-title.is-sm {
-  font-size: 1.35rem;
-}
-
-.boho-card-desc {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: rgba(30, 27, 24, 0.74);
-}
-
-.boho-sub-title {
-  margin: 0;
-  font-family: var(--font-fraunces), Georgia, serif;
-  font-size: clamp(2.4rem, 5vw, 3.6rem);
-  font-weight: 700;
-  line-height: 1.04;
-  color: #7f2b14;
-}
-
-.boho-section-label {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: #3f6b4e;
-  margin-top: 8px;
+  border-bottom: 1.5px solid #e29a32;
 }
 
 .boho-resume-list {
@@ -3177,53 +3346,35 @@ html[data-skin="bohemian"] .desktop-nav a[aria-current="page"] {
 }
 
 .boho-linen-card {
-  background: #fbf7f1;
-  border: 1px solid rgba(184, 93, 59, 0.22);
-  border-radius: 18px;
-  padding: 24px 28px;
+  background: #fdf7ee;
+  border: 1.5px solid rgba(184, 93, 59, 0.28);
+  border-radius: 24px;
+  padding: 26px 30px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
+.boho-linen-card:nth-child(even) {
+  background: #e5d2b8;
+}
+
+.boho-card-title.is-sm {
+  margin: 0;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #7f2b14;
+}
+
 .boho-prose-copy {
   font-size: 14.5px;
   line-height: 1.65;
-  color: rgba(30, 27, 24, 0.82);
+  color: #231914;
 }
 
 .boho-prose-copy p {
   margin: 0 0 10px;
-}
-
-.boho-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  border-top: 1px solid rgba(184, 93, 59, 0.24);
-  padding-top: 18px;
-}
-
-.boho-footer-brand {
-  font-family: var(--font-instrument), Georgia, serif;
-  font-style: italic;
-  font-size: 1.3rem;
-  color: #7f2b14;
-}
-
-.boho-footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  font-size: 13.5px;
-  color: rgba(30, 27, 24, 0.72);
-}
-
-.boho-footer-links a:hover {
-  color: #7f2b14;
 }
 
 /* Bohemian Overrides for Article / Project-Study / Gallery Routes */
@@ -3231,9 +3382,9 @@ html[data-skin="bohemian"] .reading-page .page-heading,
 html[data-skin="bohemian"] .reading-page .article-heading,
 html[data-skin="bohemian"] .reading-page .project-study-heading,
 html[data-skin="bohemian"] .gallery-page .gallery-heading {
-  background: #efe2d4;
-  color: #1e1b18;
-  border: 1px solid rgba(184, 93, 59, 0.24);
+  background: #b85d3b;
+  color: #fdf7ee;
+  border: none;
   border-radius: 28px 28px 16px 16px;
 }
 
@@ -3241,7 +3392,7 @@ html[data-skin="bohemian"] .reading-page .page-heading h1,
 html[data-skin="bohemian"] .reading-page .article-heading h1,
 html[data-skin="bohemian"] .reading-page .project-study-heading h1 {
   font-family: var(--font-fraunces), Georgia, serif;
-  color: #7f2b14;
+  color: #fdf7ee;
 }
 
 html[data-skin="bohemian"] .reading-page .page-heading p,
@@ -3249,16 +3400,16 @@ html[data-skin="bohemian"] .reading-page .article-heading .eyebrow,
 html[data-skin="bohemian"] .reading-page .project-study-heading p,
 html[data-skin="bohemian"] .gallery-page .gallery-intro,
 html[data-skin="bohemian"] .gallery-page .gallery-description {
-  color: rgba(30, 27, 24, 0.72);
+  color: rgba(253, 247, 238, 0.86);
 }
 
 html[data-skin="bohemian"] .reading-page .article-body,
 html[data-skin="bohemian"] .reading-page .prose,
 html[data-skin="bohemian"] .reading-page .project-study-body {
-  background: #fbf7f1;
-  color: #1e1b18;
-  border: 1px solid rgba(184, 93, 59, 0.2);
-  border-radius: 18px;
+  background: #fdf7ee;
+  color: #231914;
+  border: 1.5px solid rgba(184, 93, 59, 0.24);
+  border-radius: 22px;
 }
 
 html[data-skin="bohemian"] .reading-page .project-study-image,
@@ -3266,5 +3417,5 @@ html[data-skin="bohemian"] .gallery-page .gallery-grid figure,
 html[data-skin="bohemian"] .gallery-page .gallery-item {
   border-radius: 140px 140px 16px 16px;
   overflow: hidden;
-  background: #efe2d4;
+  background: #244634;
 }
