@@ -3419,3 +3419,125 @@ html[data-skin="bohemian"] .gallery-page .gallery-item {
   overflow: hidden;
   background: #244634;
 }
+
+/* Subpage Full-Bleed Bohemian Hero & Color-Blocked Bands */
+.boho-sub-hero {
+  background: linear-gradient(160deg, #b85d3b 0%, #9b4728 100%);
+  color: #fdf7ee;
+  padding: 104px 24px 60px;
+}
+
+.boho-sub-hero-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .boho-sub-hero-inner {
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 44px;
+  }
+}
+
+.boho-sub-hero-art {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  justify-self: center;
+  border-radius: 140px 140px 16px 16px;
+  border: 3px solid rgba(245, 195, 104, 0.48);
+  box-shadow: 0 20px 42px rgba(35, 25, 20, 0.28);
+}
+
+.boho-band.is-sand {
+  background: #e5d2b8;
+  color: #231914;
+  padding: 64px 24px;
+}
+
+.boho-band.is-sand .boho-band-title {
+  color: #7f2b14;
+}
+
+.boho-band.is-sand .boho-band-kicker {
+  color: #b85d3b;
+}
+
+.boho-band.is-sand .boho-band-desc {
+  color: rgba(35, 25, 20, 0.82);
+}
+
+.boho-band.is-sage {
+  background: #4d6b53;
+  color: #fdf7ee;
+  padding: 64px 24px;
+}
+
+.boho-band-stack {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.boho-band-link {
+  text-decoration: none;
+}
+
+.boho-band-prose {
+  font-size: 15.5px;
+  line-height: 1.7;
+  max-width: 72ch;
+}
+
+.boho-band-prose p {
+  margin: 0 0 12px;
+}
+
+.boho-playlist-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+@media (min-width: 720px) {
+  .boho-playlist-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.boho-track-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: #fdf7ee;
+  border: 1px solid rgba(184, 93, 59, 0.24);
+  text-decoration: none;
+  color: #231914;
+  transition: transform 0.18s ease;
+}
+
+.boho-track-tile:hover {
+  transform: translateY(-2px);
+}
+
+.boho-track-name {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 1.2rem;
+  color: #7f2b14;
+}
+
+.boho-track-artist {
+  font-size: 13px;
+  color: rgba(35, 25, 20, 0.72);
+}

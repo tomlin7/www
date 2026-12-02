@@ -4,7 +4,6 @@ import { ArrowDown, ArrowUpRight } from "@mojilibrary/react";
 import data from "@/lib/portfolio";
 import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
-import { BohemianBackdrop } from "@/components/boho-decor";
 import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import { useSkin } from "@/components/skin-provider";
 import {
@@ -141,48 +140,55 @@ export function ResumeView() {
   if (skin.id === "bohemian") {
     return (
       <div className="boho-page-wrapper">
-        <BohemianBackdrop variant="sub" />
-        <main id="main-content" className="boho-canvas">
-          <header className="boho-top-ribbon">
-            <span>DHEERAJ C. · BENGALURU</span>
-            <span>CURRICULUM VITAE</span>
-          </header>
+        <main id="main-content" className="boho-editorial-stack">
+          <section className="boho-sub-hero">
+            <div className="boho-sub-hero-inner">
+              <div>
+                <span className="boho-sun-kicker">DHEERAJ C. · BENGALURU</span>
+                <h1 className="boho-groovy-title">
+                  Journey
+                  <span className="boho-groovy-sub">&amp; Record</span>
+                </h1>
+                <div className="boho-hero-actions" style={{ marginTop: "20px" }}>
+                  <a href="/Resume.pdf" download className="boho-btn-gold">
+                    <ArrowDown width={14} height={14} />
+                    <span>Download PDF</span>
+                  </a>
+                  <a href="mailto:hello@tomlin7.com" className="boho-btn-outline">
+                    <span>hello@tomlin7.com</span>
+                    <ArrowUpRight width={14} height={14} />
+                  </a>
+                  <a href="/resume.txt" className="boho-btn-outline">
+                    <span>plain text</span>
+                    <ArrowUpRight width={14} height={14} />
+                  </a>
+                </div>
+              </div>
+              <img
+                src="/boho/botanical-vase.webp"
+                alt=""
+                className="boho-sub-hero-art"
+                aria-hidden="true"
+              />
+            </div>
+          </section>
 
-          <h1 className="boho-sub-title">
-            Journey &amp; <span className="boho-italic">Record</span>
-          </h1>
-
-          <div className="boho-pill-wrap">
-            <a href="/Resume.pdf" download className="boho-pill-btn is-terracotta">
-              <ArrowDown width={14} height={14} />
-              <span>Download PDF</span>
-            </a>
-            <a href="mailto:hello@tomlin7.com" className="boho-pill-btn">
-              <span>hello@tomlin7.com</span>
-              <ArrowUpRight width={14} height={14} />
-            </a>
-            <a href="/resume.txt" className="boho-pill-btn">
-              <span>plain text</span>
-              <ArrowUpRight width={14} height={14} />
-            </a>
-          </div>
-
-          <div className="boho-resume-list">
-            {data.resume.map((section) => (
-              <section
-                key={section.heading}
-                id={section.heading.replaceAll(" ", "-")}
-                className="boho-linen-card"
-              >
-                <h2 className="boho-card-title is-sm">{section.heading}</h2>
-                <div className="boho-prose-copy">
+          {data.resume.map((section, idx) => (
+            <section
+              key={section.heading}
+              id={section.heading.replaceAll(" ", "-")}
+              className={`boho-band ${idx % 3 === 0 ? "is-forest" : idx % 3 === 1 ? "is-sand" : "is-sage"}`}
+            >
+              <div className="boho-band-stack">
+                <h2 className="boho-band-title">{section.heading}</h2>
+                <div className="boho-band-prose">
                   {section.content.split(/\n\n+/).map((paragraph, index) => (
                     <p key={index}>{paragraph}</p>
                   ))}
                 </div>
-              </section>
-            ))}
-          </div>
+              </div>
+            </section>
+          ))}
         </main>
       </div>
     );

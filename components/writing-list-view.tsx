@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "@mojilibrary/react";
 import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
-import { BohemianBackdrop } from "@/components/boho-decor";
 import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import { useSkin } from "@/components/skin-provider";
 import {
@@ -170,49 +169,56 @@ export function WritingListView({
   if (skin.id === "bohemian") {
     return (
       <div className="boho-page-wrapper">
-        <BohemianBackdrop variant="sub" />
-        <main id="main-content" className="boho-canvas">
-          <header className="boho-top-ribbon">
-            <span>{kind === "blog" ? "FIELD ESSAYS" : "DAILY LOG"}</span>
-            <span>{items.length} ENTRIES</span>
-          </header>
+        <main id="main-content" className="boho-editorial-stack">
+          <section className="boho-sub-hero">
+            <div className="boho-sub-hero-inner">
+              <div>
+                <span className="boho-sun-kicker">
+                  {kind === "blog" ? "FIELD ESSAYS" : "DAILY LOG"} · {items.length} ENTRIES
+                </span>
+                <h1 className="boho-groovy-title">
+                  {title}
+                  <span className="boho-groovy-sub">Archive</span>
+                </h1>
+                {rssHref && (
+                  <div className="boho-hero-actions" style={{ marginTop: "20px" }}>
+                    <a href={rssHref} className="boho-btn-gold">
+                      <span>RSS Feed</span>
+                      <ArrowUpRight width={14} height={14} />
+                    </a>
+                  </div>
+                )}
+              </div>
+              <img
+                src="/boho/arches-botanical.webp"
+                alt=""
+                className="boho-sub-hero-art"
+                aria-hidden="true"
+              />
+            </div>
+          </section>
 
-          <h1 className="boho-sub-title">
-            {title} <span className="boho-italic">Archive</span>
-          </h1>
-
-          <div className="boho-flow-works">
-            {items.map((item, idx) => (
-              <Link
-                key={item.slug}
-                href={item.href}
-                className="boho-flow-row is-compact"
-              >
-                <div className="boho-flow-copy">
-                  <span className="boho-card-tag">
-                    {String(idx + 1).padStart(2, "0")} · {item.formattedDate}
-                  </span>
-                  <h2 className="boho-flow-title">{item.title}</h2>
-                  <p className="boho-flow-desc">
-                    {item.meta}
-                    {item.description ? ` — ${item.description}` : ""}
-                  </p>
-                </div>
-                <span className="boho-flow-link">
-                  Read <ArrowUpRight width={14} height={14} />
+          {items.map((item, idx) => (
+            <section
+              key={item.slug}
+              className={`boho-band ${idx % 3 === 0 ? "is-forest" : idx % 3 === 1 ? "is-sand" : "is-sage"}`}
+            >
+              <Link href={item.href} className="boho-band-stack boho-band-link">
+                <span className="boho-band-kicker">
+                  {String(idx + 1).padStart(2, "0")} · {item.formattedDate}
+                </span>
+                <h2 className="boho-band-title">{item.title}</h2>
+                <p className="boho-band-desc">
+                  {item.meta}
+                  {item.description ? ` — ${item.description}` : ""}
+                </p>
+                <span className="boho-btn-gold">
+                  <span>Read entry</span>
+                  <ArrowUpRight width={14} height={14} />
                 </span>
               </Link>
-            ))}
-          </div>
-
-          {rssHref && (
-            <div>
-              <a href={rssHref} className="boho-pill-btn">
-                <span>RSS Feed</span>
-                <ArrowUpRight width={14} height={14} />
-              </a>
-            </div>
-          )}
+            </section>
+          ))}
         </main>
       </div>
     );

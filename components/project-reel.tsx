@@ -5,7 +5,6 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "@mojilibrary/react";
 import { VisualMedia } from "@/components/visual-media";
 import { useSkin } from "@/components/skin-provider";
-import { BohemianBackdrop } from "@/components/boho-decor";
 import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import {
   StickerCascade,
@@ -156,47 +155,62 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
   if (skin.id === "bohemian") {
     return (
       <div className="boho-page-wrapper">
-        <BohemianBackdrop variant="sub" />
-        <main id="main-content" className="boho-canvas">
-          <header className="boho-top-ribbon">
-            <span>LA BOTANIQUE · PROJECTS</span>
-            <span>{projects.length} WORKS</span>
-          </header>
+        <main id="main-content" className="boho-editorial-stack">
+          <section className="boho-sub-hero">
+            <div className="boho-sub-hero-inner">
+              <div>
+                <span className="boho-sun-kicker">LA BOTANIQUE · {projects.length} WORKS</span>
+                <h1 className="boho-groovy-title">
+                  Crafted
+                  <span className="boho-groovy-sub">Systems &amp; Tools</span>
+                </h1>
+              </div>
+              <img
+                src="/boho/horizon-sun.webp"
+                alt=""
+                className="boho-sub-hero-art"
+                aria-hidden="true"
+              />
+            </div>
+          </section>
 
-          <h1 className="boho-sub-title">
-            Crafted <span className="boho-italic">Systems</span>
-          </h1>
-
-          <div className="boho-flow-works">
-            {projects.map((project, index) => (
-              <Link
-                key={project.slug}
-                id={project.slug}
-                href={`/projects/${project.slug}`}
-                className={`boho-flow-row${index % 2 === 1 ? " is-reversed" : ""}`}
-              >
-                <div className="boho-flow-media-arch">
-                  <VisualMedia
-                    src={project.image.src}
-                    alt={project.image.alt}
-                    label="print in progress"
-                    sizes="(max-width: 767px) 92vw, 40vw"
-                  />
-                </div>
-                <div className="boho-flow-copy">
-                  <span className="boho-card-tag">
-                    {String(index + 1).padStart(2, "0")} ·{" "}
-                    {project.technologies.slice(0, 3).join(" · ")}
-                  </span>
-                  <h2 className="boho-flow-title">{project.title}</h2>
-                  <p className="boho-flow-desc">{project.subtitle}</p>
-                  <span className="boho-flow-link">
-                    View project <ArrowUpRight width={14} height={14} />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+          {projects.map((project, index) => {
+            const bandTone =
+              index % 3 === 0
+                ? "is-forest"
+                : index % 3 === 1
+                  ? "is-sand"
+                  : "is-sage";
+            return (
+              <section key={project.slug} id={project.slug} className={`boho-band ${bandTone}`}>
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className={`boho-band-inner boho-band-link${index % 2 === 1 ? " is-reversed" : ""}`}
+                >
+                  <div className="boho-flow-media-arch">
+                    <VisualMedia
+                      src={project.image.src}
+                      alt={project.image.alt}
+                      label="print in progress"
+                      sizes="(max-width: 767px) 92vw, 40vw"
+                    />
+                  </div>
+                  <div className="boho-band-copy">
+                    <span className="boho-band-kicker">
+                      {String(index + 1).padStart(2, "0")} ·{" "}
+                      {project.technologies.slice(0, 3).join(" · ")}
+                    </span>
+                    <h2 className="boho-band-title">{project.title}</h2>
+                    <p className="boho-band-desc">{project.subtitle}</p>
+                    <span className="boho-btn-gold">
+                      <span>Explore project</span>
+                      <ArrowUpRight width={15} height={15} />
+                    </span>
+                  </div>
+                </Link>
+              </section>
+            );
+          })}
         </main>
       </div>
     );

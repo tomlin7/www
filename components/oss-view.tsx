@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ArrowUpRight, Code, GitBranch } from "@mojilibrary/react";
 import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
-import { BohemianBackdrop } from "@/components/boho-decor";
 import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import { useSkin } from "@/components/skin-provider";
 import {
@@ -230,98 +229,101 @@ export function OssView() {
   if (skin.id === "bohemian") {
     return (
       <div className="boho-page-wrapper">
-        <BohemianBackdrop variant="sub" />
-        <main id="main-content" className="boho-canvas">
-          <header className="boho-top-ribbon">
-            <span>OPEN SOURCE · @TOMLIN7</span>
-            <span>4,766+ COMMITS</span>
-          </header>
+        <main id="main-content" className="boho-editorial-stack">
+          <section className="boho-sub-hero">
+            <div className="boho-sub-hero-inner">
+              <div>
+                <span className="boho-sun-kicker">OPEN SOURCE · 4,766+ COMMITS</span>
+                <h1 className="boho-groovy-title">
+                  Shared
+                  <span className="boho-groovy-sub">Craft &amp; Code</span>
+                </h1>
+              </div>
+              <img
+                src="/boho/linocut-sun.webp"
+                alt=""
+                className="boho-sub-hero-art"
+                aria-hidden="true"
+              />
+            </div>
+          </section>
 
-          <h1 className="boho-sub-title">
-            Shared <span className="boho-italic">Craft</span>
-          </h1>
-
-          <div className="boho-flow-works">
+          <section className="boho-split-band">
             <a
               href="https://github.com/tomlin7/biscuit"
               target="_blank"
               rel="noopener noreferrer"
-              className="boho-flow-row"
+              className="boho-split-panel is-sand"
             >
-              <div className="boho-flow-art">
-                <img
-                  src="/boho/cutout-linocut.png"
-                  alt=""
-                  className="boho-bleed-img is-sm"
-                />
-              </div>
-              <div className="boho-flow-copy">
-                <span className="boho-card-tag">PYTHON · TREE-SITTER</span>
-                <h2 className="boho-flow-title">biscuit</h2>
-                <p className="boho-flow-desc">
+              <img
+                src="/boho/botanical-vase.webp"
+                alt=""
+                className="boho-split-img"
+              />
+              <div className="boho-split-copy">
+                <span className="boho-band-kicker is-dark">PYTHON · TREE-SITTER</span>
+                <h2 className="boho-split-title">biscuit</h2>
+                <p className="boho-split-desc">
                   Native code editor with AI agents · pip install biscuit-editor
                 </p>
-                <span className="boho-flow-link">
-                  GitHub <ArrowUpRight width={14} height={14} />
-                </span>
               </div>
             </a>
             <a
               href="https://github.com/tomlin7/cupcake"
               target="_blank"
               rel="noopener noreferrer"
-              className="boho-flow-row is-reversed"
+              className="boho-split-panel is-sage"
             >
-              <div className="boho-flow-art">
-                <img
-                  src="/boho/botanical-vase.webp"
-                  alt=""
-                  className="boho-bleed-img is-sm"
-                />
-              </div>
-              <div className="boho-flow-copy">
-                <span className="boho-card-tag">PYTHON · TKINTER</span>
-                <h2 className="boho-flow-title">cupcake</h2>
-                <p className="boho-flow-desc">
+              <img
+                src="/boho/arches-botanical.webp"
+                alt=""
+                className="boho-split-img"
+              />
+              <div className="boho-split-copy">
+                <span className="boho-band-kicker is-light">PYTHON · TKINTER</span>
+                <h2 className="boho-split-title is-light">cupcake</h2>
+                <p className="boho-split-desc is-light">
                   Embeddable code editor · pip install cupcake-editor
                 </p>
-                <span className="boho-flow-link">
-                  GitHub <ArrowUpRight width={14} height={14} />
-                </span>
               </div>
             </a>
-          </div>
+          </section>
 
-          <div className="boho-section-label">SYSTEMS &amp; TOOLS</div>
-          <div className="boho-pill-wrap">
-            {systemsProjects.map((project) => (
-              <Link
-                key={project.slug}
-                href={`/projects/${project.slug}`}
-                className="boho-pill-btn"
-              >
-                <span>{project.title}</span>
-                <ArrowUpRight width={13} height={13} />
-              </Link>
-            ))}
-          </div>
-
-          <div className="boho-section-label">UPSTREAM CONTRIBUTIONS</div>
-          <div className="boho-pill-wrap">
-            {contributions.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="boho-pill-btn is-terracotta"
-              >
-                <GitBranch width={13} height={13} />
-                <span>{item.name}</span>
-                <ArrowUpRight width={13} height={13} />
-              </a>
-            ))}
-          </div>
+          <section className="boho-band is-forest">
+            <div className="boho-band-stack">
+              <span className="boho-band-kicker">SYSTEMS &amp; TOOLS</span>
+              <div className="boho-pill-wrap">
+                {systemsProjects.map((project) => (
+                  <Link
+                    key={project.slug}
+                    href={`/projects/${project.slug}`}
+                    className="boho-btn-outline"
+                  >
+                    <span>{project.title}</span>
+                    <ArrowUpRight width={13} height={13} />
+                  </Link>
+                ))}
+              </div>
+              <span className="boho-band-kicker" style={{ marginTop: "18px" }}>
+                UPSTREAM CONTRIBUTIONS
+              </span>
+              <div className="boho-pill-wrap">
+                {contributions.map((item) => (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="boho-btn-gold"
+                  >
+                    <GitBranch width={13} height={13} />
+                    <span>{item.name}</span>
+                    <ArrowUpRight width={13} height={13} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
         </main>
       </div>
     );

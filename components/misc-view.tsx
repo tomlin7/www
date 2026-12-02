@@ -4,7 +4,6 @@ import { ArrowUpRight } from "@mojilibrary/react";
 import data from "@/content/portfolio.json";
 import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
-import { BohemianBackdrop } from "@/components/boho-decor";
 import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import { useSkin } from "@/components/skin-provider";
 import {
@@ -169,52 +168,64 @@ export function MiscView() {
   if (skin.id === "bohemian") {
     return (
       <div className="boho-page-wrapper">
-        <BohemianBackdrop variant="sub" />
-        <main id="main-content" className="boho-canvas">
-          <header className="boho-top-ribbon">
-            <span>TOOLS &amp; SOUND</span>
-            <span>SUN SEEKER PLAYLIST</span>
-          </header>
-
-          <h1 className="boho-sub-title">
-            Craft &amp; <span className="boho-italic">Rhythm</span>
-          </h1>
-
-          <div className="boho-resume-list">
-            {data.skills.map((skill) => (
-              <div key={skill.name} className="boho-linen-card">
-                <h2 className="boho-card-title is-sm">{skill.name}</h2>
-                <div className="boho-pill-wrap">
-                  {skill.items.map((item) => (
-                    <span key={item} className="boho-pill-btn">
-                      {item}
-                    </span>
-                  ))}
-                </div>
+        <main id="main-content" className="boho-editorial-stack">
+          <section className="boho-sub-hero">
+            <div className="boho-sub-hero-inner">
+              <div>
+                <span className="boho-sun-kicker">TOOLS &amp; SOUND · PLAYLIST</span>
+                <h1 className="boho-groovy-title">
+                  Craft
+                  <span className="boho-groovy-sub">&amp; Rhythm</span>
+                </h1>
               </div>
-            ))}
-          </div>
+              <img
+                src="/boho/horizon-sun.webp"
+                alt=""
+                className="boho-sub-hero-art"
+                aria-hidden="true"
+              />
+            </div>
+          </section>
 
-          <div className="boho-section-label">PLAYLIST</div>
-          <div className="boho-sub-grid">
-            {data.tracks.map((track, index) => (
-              <a
-                key={track.title}
-                href={track.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`boho-arch-card ${index % 3 === 0 ? "is-sand" : index % 3 === 1 ? "is-sage" : "is-sienna"}`}
-              >
-                <div className="boho-arch-body">
-                  <span className="boho-card-tag">
-                    {String(index + 1).padStart(2, "0")} · {track.duration}
-                  </span>
-                  <h2 className="boho-card-title is-sm">{track.title}</h2>
-                  <p className="boho-card-desc">{track.artist}</p>
+          <section className="boho-band is-forest">
+            <div className="boho-band-stack">
+              {data.skills.map((skill) => (
+                <div key={skill.name} style={{ marginBottom: "18px" }}>
+                  <span className="boho-band-kicker">{skill.name.toUpperCase()}</span>
+                  <div className="boho-pill-wrap" style={{ marginTop: "8px" }}>
+                    {skill.items.map((item) => (
+                      <span key={item} className="boho-btn-outline">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </a>
-            ))}
-          </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="boho-band is-sand">
+            <div className="boho-band-stack">
+              <span className="boho-band-kicker is-dark">SUN SEEKER PLAYLIST</span>
+              <div className="boho-playlist-grid">
+                {data.tracks.map((track, index) => (
+                  <a
+                    key={track.title}
+                    href={track.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="boho-track-tile"
+                  >
+                    <span className="boho-card-tag">
+                      {String(index + 1).padStart(2, "0")} · {track.duration}
+                    </span>
+                    <strong className="boho-track-name">{track.title}</strong>
+                    <span className="boho-track-artist">{track.artist}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
         </main>
       </div>
     );
