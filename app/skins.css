@@ -2870,22 +2870,46 @@ html[data-skin="bohemian"] .desktop-nav a[aria-current="page"] {
   border-color: #7f2b14;
 }
 
-.boho-hero-arch-frame {
-  background: #ebe1d2;
-  border-radius: 180px 180px 18px 18px;
-  padding: 24px 24px 0;
+.boho-hero-print-frame {
+  border-radius: 160px 160px 18px 18px;
   overflow: hidden;
   border: 1px solid rgba(184, 93, 59, 0.22);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  aspect-ratio: 3 / 4;
+  max-width: 290px;
+  justify-self: center;
+  width: 100%;
+  box-shadow: 0 18px 36px rgba(92, 62, 38, 0.12);
 }
 
-.boho-hero-svg {
+.boho-print-img {
   width: 100%;
-  max-width: 240px;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
+}
+
+.boho-print-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #1e1b18;
+  background: #fbf7f1;
+  border: 1px solid rgba(184, 93, 59, 0.2);
+  box-shadow: 0 10px 24px rgba(92, 62, 38, 0.08);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.boho-print-card:hover {
+  transform: translateY(-4px);
+}
+
+.boho-print-media {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #f4ede3;
 }
 
 /* Arched Art-Print Cards */

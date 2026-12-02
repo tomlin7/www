@@ -2,12 +2,6 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "@mojilibrary/react";
-import {
-  BohoArchesHero,
-  BohoBotanicalVase,
-  BohoHorizonSun,
-  BohoLinocutSun,
-} from "@/components/boho-art";
 
 export function BohemianShowcase() {
   return (
@@ -19,7 +13,7 @@ export function BohemianShowcase() {
           <span>BIT MESRA · CSE &apos;27</span>
         </header>
 
-        {/* Hero: Groovy Serif + Arches & Botanical Print */}
+        {/* Hero: Groovy Serif + Full-Bleed Gouache Arches Print */}
         <section className="boho-hero-grid">
           <div className="boho-hero-copy">
             <span className="boho-kicker">SUN SEEKER · BENGALURU</span>
@@ -49,16 +43,24 @@ export function BohemianShowcase() {
             </div>
           </div>
 
-          <div className="boho-hero-arch-frame">
-            <BohoArchesHero className="boho-hero-svg" />
+          <div className="boho-hero-print-frame">
+            <img
+              src="/boho/arches-botanical.webp"
+              alt="Bohemian gouache arches and botanical print"
+              className="boho-print-img"
+            />
           </div>
         </section>
 
-        {/* Three Arched Art-Print Cards */}
+        {/* Three Art-Print Cards */}
         <section className="boho-arches-grid" aria-label="Featured works">
-          <Link href="/projects/hiroshi-os" className="boho-arch-card is-sienna">
-            <div className="boho-arch-art">
-              <BohoHorizonSun className="boho-card-svg" />
+          <Link href="/projects/hiroshi-os" className="boho-print-card">
+            <div className="boho-print-media">
+              <img
+                src="/boho/horizon-sun.webp"
+                alt="Sunburst and botanical waves gouache print"
+                className="boho-print-img"
+              />
             </div>
             <div className="boho-arch-body">
               <span className="boho-card-tag">RUST · SQLITE · GPUIX</span>
@@ -70,9 +72,13 @@ export function BohemianShowcase() {
             </div>
           </Link>
 
-          <Link href="/projects/biscuit" className="boho-arch-card is-sand">
-            <div className="boho-arch-art">
-              <BohoBotanicalVase className="boho-card-svg" />
+          <Link href="/projects/biscuit" className="boho-print-card">
+            <div className="boho-print-media">
+              <img
+                src="/boho/botanical-vase.webp"
+                alt="Matisse-inspired botanical vase print"
+                className="boho-print-img"
+              />
             </div>
             <div className="boho-arch-body">
               <span className="boho-card-tag">TREE-SITTER · RAFT · GO</span>
@@ -83,9 +89,13 @@ export function BohemianShowcase() {
             </div>
           </Link>
 
-          <Link href="/oss" className="boho-arch-card is-sage">
-            <div className="boho-arch-art">
-              <BohoLinocutSun className="boho-card-svg" />
+          <Link href="/oss" className="boho-print-card">
+            <div className="boho-print-media">
+              <img
+                src="/boho/linocut-sun.webp"
+                alt="Sage green linocut botanical print"
+                className="boho-print-img"
+              />
             </div>
             <div className="boho-arch-body">
               <span className="boho-card-tag">4,766+ COMMITS · OSS</span>
