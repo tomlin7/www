@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "@mojilibrary/react";
+import { BohemianBackdrop } from "@/components/boho-decor";
 
 export function BohemianShowcase() {
   return (
     <div className="boho-page-wrapper">
+      <BohemianBackdrop variant="home" />
+
       <main id="main-content" className="boho-canvas">
         {/* Top Artisanal Print Header */}
         <header className="boho-top-ribbon">
@@ -13,8 +16,8 @@ export function BohemianShowcase() {
           <span>BIT MESRA · CSE &apos;27</span>
         </header>
 
-        {/* Hero: Groovy Serif + Full-Bleed Gouache Arches Print */}
-        <section className="boho-hero-grid">
+        {/* Hero: Full-Canvas Editorial Typography + Floating Gouache Arches */}
+        <section className="boho-hero-open">
           <div className="boho-hero-copy">
             <span className="boho-kicker">SUN SEEKER · BENGALURU</span>
             <h1 className="boho-hero-title">
@@ -43,67 +46,77 @@ export function BohemianShowcase() {
             </div>
           </div>
 
-          <div className="boho-hero-print-frame">
+          <div className="boho-hero-art-bleed" aria-hidden="true">
             <img
-              src="/boho/arches-botanical.webp"
-              alt="Bohemian gouache arches and botanical print"
-              className="boho-print-img"
+              src="/boho/cutout-arches.png"
+              alt=""
+              className="boho-bleed-img"
             />
           </div>
         </section>
 
-        {/* Three Art-Print Cards */}
-        <section className="boho-arches-grid" aria-label="Featured works">
-          <Link href="/projects/hiroshi-os" className="boho-print-card">
-            <div className="boho-print-media">
+        {/* Flowing Editorial Works (Zero Cards / Zero Cells) */}
+        <section className="boho-flow-works" aria-label="Featured works">
+          <Link href="/projects/hiroshi-os" className="boho-flow-row">
+            <div className="boho-flow-art">
               <img
-                src="/boho/horizon-sun.webp"
-                alt="Sunburst and botanical waves gouache print"
-                className="boho-print-img"
+                src="/boho/cutout-horizon-sun.png"
+                alt=""
+                className="boho-bleed-img is-sm"
               />
             </div>
-            <div className="boho-arch-body">
-              <span className="boho-card-tag">RUST · SQLITE · GPUIX</span>
-              <h2 className="boho-card-title">Hiroshi OS</h2>
-              <p className="boho-card-desc">
-                Durable AI execution engine with replay feeds &amp; crash
-                recovery.
+            <div className="boho-flow-copy">
+              <span className="boho-card-tag">01 · RUST · SQLITE · GPUIX</span>
+              <h2 className="boho-flow-title">Hiroshi OS</h2>
+              <p className="boho-flow-desc">
+                Durable AI execution engine with typed replay feeds, SQLite
+                persistence, and crash recovery built from first principles.
               </p>
+              <span className="boho-flow-link">
+                Read story <ArrowUpRight width={14} height={14} />
+              </span>
             </div>
           </Link>
 
-          <Link href="/projects/biscuit" className="boho-print-card">
-            <div className="boho-print-media">
+          <Link href="/projects/biscuit" className="boho-flow-row is-reversed">
+            <div className="boho-flow-art">
               <img
                 src="/boho/botanical-vase.webp"
-                alt="Matisse-inspired botanical vase print"
-                className="boho-print-img"
+                alt=""
+                className="boho-bleed-img is-sm"
               />
             </div>
-            <div className="boho-arch-body">
-              <span className="boho-card-tag">TREE-SITTER · RAFT · GO</span>
-              <h2 className="boho-card-title">Biscuit &amp; quorumkv</h2>
-              <p className="boho-card-desc">
-                Extensible AST code editor &amp; linearizable consensus store.
+            <div className="boho-flow-copy">
+              <span className="boho-card-tag">02 · TREE-SITTER · RAFT · GO</span>
+              <h2 className="boho-flow-title">Biscuit &amp; quorumkv</h2>
+              <p className="boho-flow-desc">
+                Extensible AST code editor paired with a linearizable Raft
+                consensus key-value store verified with Porcupine.
               </p>
+              <span className="boho-flow-link">
+                Read story <ArrowUpRight width={14} height={14} />
+              </span>
             </div>
           </Link>
 
-          <Link href="/oss" className="boho-print-card">
-            <div className="boho-print-media">
+          <Link href="/oss" className="boho-flow-row">
+            <div className="boho-flow-art">
               <img
-                src="/boho/linocut-sun.webp"
-                alt="Sage green linocut botanical print"
-                className="boho-print-img"
+                src="/boho/cutout-linocut.png"
+                alt=""
+                className="boho-bleed-img is-sm"
               />
             </div>
-            <div className="boho-arch-body">
-              <span className="boho-card-tag">4,766+ COMMITS · OSS</span>
-              <h2 className="boho-card-title">Open Source</h2>
-              <p className="boho-card-desc">
-                Maintainer &amp; contributor across @hiroshi-os, Zulip &amp;
-                KubeVirt.
+            <div className="boho-flow-copy">
+              <span className="boho-card-tag">03 · 4,766+ COMMITS · OSS</span>
+              <h2 className="boho-flow-title">Open Source &amp; Research</h2>
+              <p className="boho-flow-desc">
+                Maintaining biscuit &amp; cupcake, plus upstream pull requests
+                to Zulip, prometheus-operator &amp; KubeVirt.
               </p>
+              <span className="boho-flow-link">
+                Explore OSS <ArrowUpRight width={14} height={14} />
+              </span>
             </div>
           </Link>
         </section>

@@ -2749,13 +2749,61 @@ html[data-skin="bohemian"] .desktop-nav a[aria-current="page"] {
 
 /* Canvas & Top Ribbon */
 .boho-page-wrapper {
+  position: relative;
   width: 100%;
   min-height: 100svh;
   padding: 96px 24px 104px;
   box-sizing: border-box;
+  overflow-x: clip;
+}
+
+/* Full-Viewport Bohemian Backdrop (Botanical & Gouache Cutouts) */
+.boho-backdrop-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.boho-float {
+  position: absolute;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+}
+
+.boho-float-arches {
+  top: 40px;
+  right: -45px;
+  width: clamp(220px, 26vw, 340px);
+  opacity: 0.24;
+  transform: rotate(6deg);
+}
+
+.boho-float-arches.is-sub {
+  opacity: 0.28;
+}
+
+.boho-float-linocut {
+  bottom: 24px;
+  left: -55px;
+  width: clamp(190px, 20vw, 270px);
+  opacity: 0.2;
+  transform: rotate(-9deg);
+}
+
+.boho-float-sun {
+  bottom: -20px;
+  right: -35px;
+  width: clamp(180px, 19vw, 250px);
+  opacity: 0.16;
+  transform: rotate(8deg);
 }
 
 .boho-canvas {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
@@ -2870,46 +2918,131 @@ html[data-skin="bohemian"] .desktop-nav a[aria-current="page"] {
   border-color: #7f2b14;
 }
 
-.boho-hero-print-frame {
-  border-radius: 160px 160px 18px 18px;
-  overflow: hidden;
-  border: 1px solid rgba(184, 93, 59, 0.22);
-  aspect-ratio: 3 / 4;
-  max-width: 290px;
-  justify-self: center;
-  width: 100%;
-  box-shadow: 0 18px 36px rgba(92, 62, 38, 0.12);
+/* Open Full-Canvas Hero + Seamless Gouache Bleed */
+.boho-hero-open {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
 }
 
-.boho-print-img {
+@media (min-width: 768px) {
+  .boho-hero-open {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 32px;
+  }
+}
+
+.boho-hero-art-bleed {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.boho-bleed-img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  max-width: 320px;
+  height: auto;
   display: block;
+  mix-blend-mode: multiply;
 }
 
-.boho-print-card {
+.boho-bleed-img.is-sm {
+  max-width: 220px;
+}
+
+/* Flowing Editorial Works (Zero Cards / Zero Cells) */
+.boho-flow-works {
   display: flex;
   flex-direction: column;
-  border-radius: 18px;
-  overflow: hidden;
+  border-top: 1px solid rgba(184, 93, 59, 0.24);
+}
+
+.boho-flow-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 36px 0;
+  border-bottom: 1px solid rgba(184, 93, 59, 0.2);
   text-decoration: none;
   color: #1e1b18;
-  background: #fbf7f1;
-  border: 1px solid rgba(184, 93, 59, 0.2);
-  box-shadow: 0 10px 24px rgba(92, 62, 38, 0.08);
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.22s ease;
 }
 
-.boho-print-card:hover {
-  transform: translateY(-4px);
+.boho-flow-row:hover {
+  transform: translateX(4px);
 }
 
-.boho-print-media {
-  width: 100%;
-  aspect-ratio: 4 / 5;
+.boho-flow-row.is-compact {
+  grid-template-columns: 1fr auto;
+  padding: 24px 0;
+}
+
+@media (min-width: 720px) {
+  .boho-flow-row:not(.is-compact) {
+    grid-template-columns: 240px 1fr;
+    gap: 44px;
+  }
+
+  .boho-flow-row.is-reversed:not(.is-compact) {
+    grid-template-columns: 1fr 240px;
+  }
+
+  .boho-flow-row.is-reversed:not(.is-compact) .boho-flow-art,
+  .boho-flow-row.is-reversed:not(.is-compact) .boho-flow-media-arch {
+    order: 2;
+  }
+}
+
+.boho-flow-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boho-flow-media-arch {
+  border-radius: 130px 130px 14px 14px;
   overflow: hidden;
-  background: #f4ede3;
+  aspect-ratio: 4 / 3;
+  background: #ebe1d2;
+  border: 1px solid rgba(184, 93, 59, 0.22);
+}
+
+.boho-flow-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.boho-flow-title {
+  margin: 0;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: #7f2b14;
+}
+
+.boho-flow-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(30, 27, 24, 0.78);
+  max-width: 54ch;
+}
+
+.boho-flow-link {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #b85d3b;
+  border-bottom: 1px solid #d98a2b;
+  padding-bottom: 2px;
 }
 
 /* Arched Art-Print Cards */

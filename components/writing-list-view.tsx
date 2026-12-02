@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "@mojilibrary/react";
 import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
+import { BohemianBackdrop } from "@/components/boho-decor";
 import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import { useSkin } from "@/components/skin-provider";
 import {
@@ -169,6 +170,7 @@ export function WritingListView({
   if (skin.id === "bohemian") {
     return (
       <div className="boho-page-wrapper">
+        <BohemianBackdrop variant="sub" />
         <main id="main-content" className="boho-canvas">
           <header className="boho-top-ribbon">
             <span>{kind === "blog" ? "FIELD ESSAYS" : "DAILY LOG"}</span>
@@ -179,21 +181,26 @@ export function WritingListView({
             {title} <span className="boho-italic">Archive</span>
           </h1>
 
-          <div className="boho-sub-grid">
+          <div className="boho-flow-works">
             {items.map((item, idx) => (
               <Link
                 key={item.slug}
                 href={item.href}
-                className={`boho-arch-card ${idx % 3 === 0 ? "is-sienna" : idx % 3 === 1 ? "is-sand" : "is-sage"}`}
+                className="boho-flow-row is-compact"
               >
-                <div className="boho-arch-body">
-                  <span className="boho-card-tag">{item.formattedDate}</span>
-                  <h2 className="boho-card-title is-sm">{item.title}</h2>
-                  <p className="boho-card-desc">
+                <div className="boho-flow-copy">
+                  <span className="boho-card-tag">
+                    {String(idx + 1).padStart(2, "0")} · {item.formattedDate}
+                  </span>
+                  <h2 className="boho-flow-title">{item.title}</h2>
+                  <p className="boho-flow-desc">
                     {item.meta}
                     {item.description ? ` — ${item.description}` : ""}
                   </p>
                 </div>
+                <span className="boho-flow-link">
+                  Read <ArrowUpRight width={14} height={14} />
+                </span>
               </Link>
             ))}
           </div>

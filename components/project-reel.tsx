@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "@mojilibrary/react";
 import { VisualMedia } from "@/components/visual-media";
 import { useSkin } from "@/components/skin-provider";
+import { BohemianBackdrop } from "@/components/boho-decor";
 import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import {
   StickerCascade,
@@ -155,6 +156,7 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
   if (skin.id === "bohemian") {
     return (
       <div className="boho-page-wrapper">
+        <BohemianBackdrop variant="sub" />
         <main id="main-content" className="boho-canvas">
           <header className="boho-top-ribbon">
             <span>LA BOTANIQUE · PROJECTS</span>
@@ -165,15 +167,15 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
             Crafted <span className="boho-italic">Systems</span>
           </h1>
 
-          <div className="boho-sub-grid">
+          <div className="boho-flow-works">
             {projects.map((project, index) => (
               <Link
                 key={project.slug}
                 id={project.slug}
                 href={`/projects/${project.slug}`}
-                className={`boho-arch-card ${index % 3 === 0 ? "is-sienna" : index % 3 === 1 ? "is-sand" : "is-sage"}`}
+                className={`boho-flow-row${index % 2 === 1 ? " is-reversed" : ""}`}
               >
-                <div className="boho-sub-media">
+                <div className="boho-flow-media-arch">
                   <VisualMedia
                     src={project.image.src}
                     alt={project.image.alt}
@@ -181,12 +183,16 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
                     sizes="(max-width: 767px) 92vw, 40vw"
                   />
                 </div>
-                <div className="boho-arch-body">
+                <div className="boho-flow-copy">
                   <span className="boho-card-tag">
+                    {String(index + 1).padStart(2, "0")} ·{" "}
                     {project.technologies.slice(0, 3).join(" · ")}
                   </span>
-                  <h2 className="boho-card-title">{project.title}</h2>
-                  <p className="boho-card-desc">{project.subtitle}</p>
+                  <h2 className="boho-flow-title">{project.title}</h2>
+                  <p className="boho-flow-desc">{project.subtitle}</p>
+                  <span className="boho-flow-link">
+                    View project <ArrowUpRight width={14} height={14} />
+                  </span>
                 </div>
               </Link>
             ))}

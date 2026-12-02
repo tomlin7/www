@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight } from "@mojilibrary/react";
 import data from "@/lib/portfolio";
 import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
+import { BohemianBackdrop } from "@/components/boho-decor";
 import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import { useSkin } from "@/components/skin-provider";
 import {
@@ -140,6 +141,7 @@ export function ResumeView() {
   if (skin.id === "bohemian") {
     return (
       <div className="boho-page-wrapper">
+        <BohemianBackdrop variant="sub" />
         <main id="main-content" className="boho-canvas">
           <header className="boho-top-ribbon">
             <span>DHEERAJ C. · BENGALURU</span>

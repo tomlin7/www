@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, Code, GitBranch } from "@mojilibrary/react";
 import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
+import { BohemianBackdrop } from "@/components/boho-decor";
 import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import { useSkin } from "@/components/skin-provider";
 import {
@@ -229,6 +230,7 @@ export function OssView() {
   if (skin.id === "bohemian") {
     return (
       <div className="boho-page-wrapper">
+        <BohemianBackdrop variant="sub" />
         <main id="main-content" className="boho-canvas">
           <header className="boho-top-ribbon">
             <span>OPEN SOURCE · @TOMLIN7</span>
@@ -239,33 +241,53 @@ export function OssView() {
             Shared <span className="boho-italic">Craft</span>
           </h1>
 
-          <div className="boho-sub-grid">
+          <div className="boho-flow-works">
             <a
               href="https://github.com/tomlin7/biscuit"
               target="_blank"
               rel="noopener noreferrer"
-              className="boho-arch-card is-sand"
+              className="boho-flow-row"
             >
-              <div className="boho-arch-body">
+              <div className="boho-flow-art">
+                <img
+                  src="/boho/cutout-linocut.png"
+                  alt=""
+                  className="boho-bleed-img is-sm"
+                />
+              </div>
+              <div className="boho-flow-copy">
                 <span className="boho-card-tag">PYTHON · TREE-SITTER</span>
-                <h2 className="boho-card-title">biscuit</h2>
-                <p className="boho-card-desc">
+                <h2 className="boho-flow-title">biscuit</h2>
+                <p className="boho-flow-desc">
                   Native code editor with AI agents · pip install biscuit-editor
                 </p>
+                <span className="boho-flow-link">
+                  GitHub <ArrowUpRight width={14} height={14} />
+                </span>
               </div>
             </a>
             <a
               href="https://github.com/tomlin7/cupcake"
               target="_blank"
               rel="noopener noreferrer"
-              className="boho-arch-card is-sage"
+              className="boho-flow-row is-reversed"
             >
-              <div className="boho-arch-body">
+              <div className="boho-flow-art">
+                <img
+                  src="/boho/botanical-vase.webp"
+                  alt=""
+                  className="boho-bleed-img is-sm"
+                />
+              </div>
+              <div className="boho-flow-copy">
                 <span className="boho-card-tag">PYTHON · TKINTER</span>
-                <h2 className="boho-card-title">cupcake</h2>
-                <p className="boho-card-desc">
+                <h2 className="boho-flow-title">cupcake</h2>
+                <p className="boho-flow-desc">
                   Embeddable code editor · pip install cupcake-editor
                 </p>
+                <span className="boho-flow-link">
+                  GitHub <ArrowUpRight width={14} height={14} />
+                </span>
               </div>
             </a>
           </div>
