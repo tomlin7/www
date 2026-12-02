@@ -1,5 +1,6 @@
 import {
   Caveat,
+  Fraunces,
   Geist_Mono,
   Instrument_Serif,
   Inter,
@@ -26,6 +27,12 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
 const syne = Syne({
   subsets: ["latin"],
   variable: "--font-syne",
@@ -42,6 +49,7 @@ export const fontVariables = [
   inter.variable,
   geistMono.variable,
   instrumentSerif.variable,
+  fraunces.variable,
   syne.variable,
   caveat.variable,
 ].join(" ");

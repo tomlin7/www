@@ -137,6 +137,55 @@ export function ResumeView() {
     );
   }
 
+  if (skin.id === "bohemian") {
+    return (
+      <div className="boho-page-wrapper">
+        <main id="main-content" className="boho-canvas">
+          <header className="boho-top-ribbon">
+            <span>DHEERAJ C. · BENGALURU</span>
+            <span>CURRICULUM VITAE</span>
+          </header>
+
+          <h1 className="boho-sub-title">
+            Journey &amp; <span className="boho-italic">Record</span>
+          </h1>
+
+          <div className="boho-pill-wrap">
+            <a href="/Resume.pdf" download className="boho-pill-btn is-terracotta">
+              <ArrowDown width={14} height={14} />
+              <span>Download PDF</span>
+            </a>
+            <a href="mailto:hello@tomlin7.com" className="boho-pill-btn">
+              <span>hello@tomlin7.com</span>
+              <ArrowUpRight width={14} height={14} />
+            </a>
+            <a href="/resume.txt" className="boho-pill-btn">
+              <span>plain text</span>
+              <ArrowUpRight width={14} height={14} />
+            </a>
+          </div>
+
+          <div className="boho-resume-list">
+            {data.resume.map((section) => (
+              <section
+                key={section.heading}
+                id={section.heading.replaceAll(" ", "-")}
+                className="boho-linen-card"
+              >
+                <h2 className="boho-card-title is-sm">{section.heading}</h2>
+                <div className="boho-prose-copy">
+                  {section.content.split(/\n\n+/).map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        </main>
+      </div>
+    );
+  }
+
   return (
     <main id="main-content" className="reading-page">
       <PageHeading title="Resume" description="Dheeraj C. · Bengaluru, India">

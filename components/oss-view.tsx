@@ -226,6 +226,85 @@ export function OssView() {
     );
   }
 
+  if (skin.id === "bohemian") {
+    return (
+      <div className="boho-page-wrapper">
+        <main id="main-content" className="boho-canvas">
+          <header className="boho-top-ribbon">
+            <span>OPEN SOURCE · @TOMLIN7</span>
+            <span>4,766+ COMMITS</span>
+          </header>
+
+          <h1 className="boho-sub-title">
+            Shared <span className="boho-italic">Craft</span>
+          </h1>
+
+          <div className="boho-sub-grid">
+            <a
+              href="https://github.com/tomlin7/biscuit"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="boho-arch-card is-sand"
+            >
+              <div className="boho-arch-body">
+                <span className="boho-card-tag">PYTHON · TREE-SITTER</span>
+                <h2 className="boho-card-title">biscuit</h2>
+                <p className="boho-card-desc">
+                  Native code editor with AI agents · pip install biscuit-editor
+                </p>
+              </div>
+            </a>
+            <a
+              href="https://github.com/tomlin7/cupcake"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="boho-arch-card is-sage"
+            >
+              <div className="boho-arch-body">
+                <span className="boho-card-tag">PYTHON · TKINTER</span>
+                <h2 className="boho-card-title">cupcake</h2>
+                <p className="boho-card-desc">
+                  Embeddable code editor · pip install cupcake-editor
+                </p>
+              </div>
+            </a>
+          </div>
+
+          <div className="boho-section-label">SYSTEMS &amp; TOOLS</div>
+          <div className="boho-pill-wrap">
+            {systemsProjects.map((project) => (
+              <Link
+                key={project.slug}
+                href={`/projects/${project.slug}`}
+                className="boho-pill-btn"
+              >
+                <span>{project.title}</span>
+                <ArrowUpRight width={13} height={13} />
+              </Link>
+            ))}
+          </div>
+
+          <div className="boho-section-label">UPSTREAM CONTRIBUTIONS</div>
+          <div className="boho-pill-wrap">
+            {contributions.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="boho-pill-btn is-terracotta"
+              >
+                <GitBranch width={13} height={13} />
+                <span>{item.name}</span>
+                <ArrowUpRight width={13} height={13} />
+              </a>
+            ))}
+          </div>
+        </main>
+      </div>
+    );
+  }
+
   return (
     <main id="main-content" className="reading-page">
       <PageHeading title="Open source" />

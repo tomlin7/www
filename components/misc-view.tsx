@@ -165,6 +165,59 @@ export function MiscView() {
     );
   }
 
+  if (skin.id === "bohemian") {
+    return (
+      <div className="boho-page-wrapper">
+        <main id="main-content" className="boho-canvas">
+          <header className="boho-top-ribbon">
+            <span>TOOLS &amp; SOUND</span>
+            <span>SUN SEEKER PLAYLIST</span>
+          </header>
+
+          <h1 className="boho-sub-title">
+            Craft &amp; <span className="boho-italic">Rhythm</span>
+          </h1>
+
+          <div className="boho-resume-list">
+            {data.skills.map((skill) => (
+              <div key={skill.name} className="boho-linen-card">
+                <h2 className="boho-card-title is-sm">{skill.name}</h2>
+                <div className="boho-pill-wrap">
+                  {skill.items.map((item) => (
+                    <span key={item} className="boho-pill-btn">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="boho-section-label">PLAYLIST</div>
+          <div className="boho-sub-grid">
+            {data.tracks.map((track, index) => (
+              <a
+                key={track.title}
+                href={track.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`boho-arch-card ${index % 3 === 0 ? "is-sand" : index % 3 === 1 ? "is-sage" : "is-sienna"}`}
+              >
+                <div className="boho-arch-body">
+                  <span className="boho-card-tag">
+                    {String(index + 1).padStart(2, "0")} · {track.duration}
+                  </span>
+                  <h2 className="boho-card-title is-sm">{track.title}</h2>
+                  <p className="boho-card-desc">{track.artist}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </main>
+      </div>
+    );
+  }
+
   return (
     <main id="main-content" className="reading-page">
       <PageHeading title="Misc" />

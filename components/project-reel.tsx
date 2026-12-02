@@ -19,7 +19,7 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
   const reel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (skin.id === "rebus" || skin.id === "scrapbook") return;
+    if (skin.id === "rebus" || skin.id === "scrapbook" || skin.id === "bohemian") return;
     const element = viewport.current;
     if (!element) return;
     const wheel = (event: WheelEvent) => {
@@ -144,6 +144,50 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
                   <span>{project.technologies.slice(0, 3).join(" · ")}</span>
                 </div>
                 <p className="sb-polaroid-note">{project.subtitle}</p>
+              </Link>
+            ))}
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  if (skin.id === "bohemian") {
+    return (
+      <div className="boho-page-wrapper">
+        <main id="main-content" className="boho-canvas">
+          <header className="boho-top-ribbon">
+            <span>LA BOTANIQUE · PROJECTS</span>
+            <span>{projects.length} WORKS</span>
+          </header>
+
+          <h1 className="boho-sub-title">
+            Crafted <span className="boho-italic">Systems</span>
+          </h1>
+
+          <div className="boho-sub-grid">
+            {projects.map((project, index) => (
+              <Link
+                key={project.slug}
+                id={project.slug}
+                href={`/projects/${project.slug}`}
+                className={`boho-arch-card ${index % 3 === 0 ? "is-sienna" : index % 3 === 1 ? "is-sand" : "is-sage"}`}
+              >
+                <div className="boho-sub-media">
+                  <VisualMedia
+                    src={project.image.src}
+                    alt={project.image.alt}
+                    label="print in progress"
+                    sizes="(max-width: 767px) 92vw, 40vw"
+                  />
+                </div>
+                <div className="boho-arch-body">
+                  <span className="boho-card-tag">
+                    {project.technologies.slice(0, 3).join(" · ")}
+                  </span>
+                  <h2 className="boho-card-title">{project.title}</h2>
+                  <p className="boho-card-desc">{project.subtitle}</p>
+                </div>
               </Link>
             ))}
           </div>

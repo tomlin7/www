@@ -43,7 +43,7 @@ export const SKINS: SkinDefinition[] = [
     id: "scrapbook",
     number: 3,
     name: "Scrapbook",
-    tagline: "Kraft paper, washi tape, Polaroids & hand lettering",
+    tagline: "Kraft paper, washi tape, Polaroids & cutouts",
     coreElements:
       "Paper textures, washi tape, Polaroid frames, torn edges, ransom-note cutouts, hand lettering.",
     mood: "Sentimental, warm, nostalgic.",
@@ -51,6 +51,19 @@ export const SKINS: SkinDefinition[] = [
     isDark: false,
     accent: "#d97706",
     badge: "03 · SCRAPBOOK",
+  },
+  {
+    id: "bohemian",
+    number: 4,
+    name: "Bohemian",
+    tagline: "Earthy arches, botanical prints & warm linen",
+    coreElements:
+      "Warm linen textures, overlapping arches, botanical silhouettes, linocut suns, groovy serifs.",
+    mood: "Free, soulful, eclectic.",
+    layout: "bohemian-editorial",
+    isDark: false,
+    accent: "#b85d3b",
+    badge: "04 · BOHEMIAN",
   },
 ];
 

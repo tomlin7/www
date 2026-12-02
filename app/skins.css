@@ -2698,3 +2698,416 @@ html[data-skin="scrapbook"] .reading-page .project-study-body {
   border-radius: 4px;
   box-shadow: 0 6px 12px rgba(64, 64, 64, 0.08);
 }
+
+
+/* ==========================================================================
+   SKIN #04: BOHEMIAN (Earthy Arches, Botanical Prints, Groovy Serifs & Linen)
+   ========================================================================== */
+html[data-skin="bohemian"],
+html[data-skin="bohemian"] body,
+html[data-skin="bohemian"] .site-shell:not(.is-terminal) {
+  background-color: #f4ede3;
+  background-image:
+    radial-gradient(rgba(127, 43, 20, 0.04) 1px, transparent 1px),
+    radial-gradient(rgba(63, 107, 78, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px, 31px 31px;
+  background-position: 0 0, 11px 11px;
+  color: #1e1b18;
+  --background: #f4ede3;
+  --foreground: #1e1b18;
+}
+
+/* Bohemian Tab Bar: Warm linen strip with terracotta active pill */
+html[data-skin="bohemian"] .desktop-nav {
+  top: 16px;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: rgba(244, 237, 227, 0.9);
+  border: 1px solid rgba(184, 93, 59, 0.24);
+  box-shadow: 0 10px 28px rgba(92, 62, 38, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+html[data-skin="bohemian"] .desktop-nav a {
+  padding: 5px 13px;
+  border-radius: 9999px;
+  font-family: var(--font-instrument), Georgia, serif;
+  font-size: 16px;
+  color: rgba(30, 27, 24, 0.72);
+}
+
+html[data-skin="bohemian"] .desktop-nav a:hover {
+  color: #1e1b18;
+  background: rgba(184, 93, 59, 0.1);
+}
+
+html[data-skin="bohemian"] .desktop-nav a[aria-current="page"] {
+  background: #b85d3b;
+  color: #f5efe6;
+}
+
+/* Canvas & Top Ribbon */
+.boho-page-wrapper {
+  width: 100%;
+  min-height: 100svh;
+  padding: 96px 24px 104px;
+  box-sizing: border-box;
+}
+
+.boho-canvas {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.boho-top-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(30, 27, 24, 0.62);
+  border-bottom: 1px solid rgba(184, 93, 59, 0.26);
+  padding-bottom: 12px;
+}
+
+/* Hero Split */
+.boho-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .boho-hero-grid {
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 44px;
+  }
+}
+
+.boho-kicker {
+  display: inline-block;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #3f6b4e;
+  margin-bottom: 10px;
+}
+
+.boho-hero-title {
+  margin: 0 0 16px;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(2.8rem, 6vw, 4.4rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: #7f2b14;
+}
+
+.boho-italic {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #b85d3b;
+}
+
+.boho-hero-sub {
+  margin: 0 0 24px;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.5;
+  color: rgba(30, 27, 24, 0.8);
+}
+
+.boho-inline-link {
+  color: #7f2b14;
+  text-decoration: underline;
+  text-decoration-color: #d98a2b;
+  text-underline-offset: 4px;
+}
+
+.boho-hero-actions,
+.boho-pill-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.boho-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  border: 1.5px solid #b85d3b;
+  color: #7f2b14;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.boho-pill-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(184, 93, 59, 0.1);
+}
+
+.boho-pill-btn.is-terracotta {
+  background: #b85d3b;
+  color: #f5efe6;
+}
+
+.boho-pill-btn.is-terracotta:hover {
+  background: #7f2b14;
+  border-color: #7f2b14;
+}
+
+.boho-hero-arch-frame {
+  background: #ebe1d2;
+  border-radius: 180px 180px 18px 18px;
+  padding: 24px 24px 0;
+  overflow: hidden;
+  border: 1px solid rgba(184, 93, 59, 0.22);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.boho-hero-svg {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  display: block;
+}
+
+/* Arched Art-Print Cards */
+.boho-arches-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+@media (min-width: 768px) {
+  .boho-arches-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+.boho-sub-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+@media (min-width: 720px) {
+  .boho-sub-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+.boho-arch-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 140px 140px 18px 18px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #1e1b18;
+  border: 1px solid rgba(184, 93, 59, 0.18);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.boho-arch-card:hover {
+  transform: translateY(-4px);
+}
+
+.boho-arch-card.is-sienna {
+  background: #efe2d4;
+}
+
+.boho-arch-card.is-sand {
+  background: #eadbc8;
+}
+
+.boho-arch-card.is-sage {
+  background: #e3e6dc;
+}
+
+.boho-arch-art {
+  padding: 28px 24px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 190px;
+}
+
+.boho-card-svg {
+  width: 165px;
+  height: auto;
+}
+
+.boho-sub-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: rgba(30, 27, 24, 0.06);
+}
+
+.boho-arch-body {
+  padding: 18px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.boho-card-tag {
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: #7f2b14;
+}
+
+.boho-card-title {
+  margin: 0;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #1e1b18;
+}
+
+.boho-card-title.is-sm {
+  font-size: 1.35rem;
+}
+
+.boho-card-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(30, 27, 24, 0.74);
+}
+
+.boho-sub-title {
+  margin: 0;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.04;
+  color: #7f2b14;
+}
+
+.boho-section-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #3f6b4e;
+  margin-top: 8px;
+}
+
+.boho-resume-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.boho-linen-card {
+  background: #fbf7f1;
+  border: 1px solid rgba(184, 93, 59, 0.22);
+  border-radius: 18px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.boho-prose-copy {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(30, 27, 24, 0.82);
+}
+
+.boho-prose-copy p {
+  margin: 0 0 10px;
+}
+
+.boho-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px solid rgba(184, 93, 59, 0.24);
+  padding-top: 18px;
+}
+
+.boho-footer-brand {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: #7f2b14;
+}
+
+.boho-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  color: rgba(30, 27, 24, 0.72);
+}
+
+.boho-footer-links a:hover {
+  color: #7f2b14;
+}
+
+/* Bohemian Overrides for Article / Project-Study / Gallery Routes */
+html[data-skin="bohemian"] .reading-page .page-heading,
+html[data-skin="bohemian"] .reading-page .article-heading,
+html[data-skin="bohemian"] .reading-page .project-study-heading,
+html[data-skin="bohemian"] .gallery-page .gallery-heading {
+  background: #efe2d4;
+  color: #1e1b18;
+  border: 1px solid rgba(184, 93, 59, 0.24);
+  border-radius: 28px 28px 16px 16px;
+}
+
+html[data-skin="bohemian"] .reading-page .page-heading h1,
+html[data-skin="bohemian"] .reading-page .article-heading h1,
+html[data-skin="bohemian"] .reading-page .project-study-heading h1 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  color: #7f2b14;
+}
+
+html[data-skin="bohemian"] .reading-page .page-heading p,
+html[data-skin="bohemian"] .reading-page .article-heading .eyebrow,
+html[data-skin="bohemian"] .reading-page .project-study-heading p,
+html[data-skin="bohemian"] .gallery-page .gallery-intro,
+html[data-skin="bohemian"] .gallery-page .gallery-description {
+  color: rgba(30, 27, 24, 0.72);
+}
+
+html[data-skin="bohemian"] .reading-page .article-body,
+html[data-skin="bohemian"] .reading-page .prose,
+html[data-skin="bohemian"] .reading-page .project-study-body {
+  background: #fbf7f1;
+  color: #1e1b18;
+  border: 1px solid rgba(184, 93, 59, 0.2);
+  border-radius: 18px;
+}
+
+html[data-skin="bohemian"] .reading-page .project-study-image,
+html[data-skin="bohemian"] .gallery-page .gallery-grid figure,
+html[data-skin="bohemian"] .gallery-page .gallery-item {
+  border-radius: 140px 140px 16px 16px;
+  overflow: hidden;
+  background: #efe2d4;
+}

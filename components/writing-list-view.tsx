@@ -166,6 +166,51 @@ export function WritingListView({
     );
   }
 
+  if (skin.id === "bohemian") {
+    return (
+      <div className="boho-page-wrapper">
+        <main id="main-content" className="boho-canvas">
+          <header className="boho-top-ribbon">
+            <span>{kind === "blog" ? "FIELD ESSAYS" : "DAILY LOG"}</span>
+            <span>{items.length} ENTRIES</span>
+          </header>
+
+          <h1 className="boho-sub-title">
+            {title} <span className="boho-italic">Archive</span>
+          </h1>
+
+          <div className="boho-sub-grid">
+            {items.map((item, idx) => (
+              <Link
+                key={item.slug}
+                href={item.href}
+                className={`boho-arch-card ${idx % 3 === 0 ? "is-sienna" : idx % 3 === 1 ? "is-sand" : "is-sage"}`}
+              >
+                <div className="boho-arch-body">
+                  <span className="boho-card-tag">{item.formattedDate}</span>
+                  <h2 className="boho-card-title is-sm">{item.title}</h2>
+                  <p className="boho-card-desc">
+                    {item.meta}
+                    {item.description ? ` — ${item.description}` : ""}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          {rssHref && (
+            <div>
+              <a href={rssHref} className="boho-pill-btn">
+                <span>RSS Feed</span>
+                <ArrowUpRight width={14} height={14} />
+              </a>
+            </div>
+          )}
+        </main>
+      </div>
+    );
+  }
+
   return (
     <main id="main-content" className="reading-page">
       <PageHeading title={title} description={description}>
