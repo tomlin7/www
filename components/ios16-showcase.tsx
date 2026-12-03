@@ -3,19 +3,21 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  BookOpen2,
-  Briefcase,
-  ChevronRight,
-  Code,
-  Cpu,
-  FileText,
-  Folder,
-  GitBranch,
-  Globe,
-  Mail,
-  Terminal,
-} from "@mojilibrary/react";
+  IconBook2,
+  IconBrandGithub,
+  IconBriefcase,
+  IconChevronRight,
+  IconCode,
+  IconCpu,
+  IconFileText,
+  IconFolder,
+  IconGitBranch,
+  IconMail,
+  IconTerminal2,
+  IconWorld,
+} from "@tabler/icons-react";
 import { SKELETON_CONTENT } from "@/lib/content-skeleton";
+import { AppleLiquidGlassStage } from "@/components/apple-liquid-glass";
 
 const FIGMA_COLOR_GRID = [
   "#fefffe", "#ebebeb", "#d6d6d6", "#c2c2c2", "#adadad", "#999999", "#858585", "#707070", "#5c5c5c", "#474747", "#333333", "#000000",
@@ -31,7 +33,7 @@ const FIGMA_COLOR_GRID = [
 ];
 
 const INITIAL_SAVED_SWATCHES = [
-  "#000000",
+  "#007aff",
   "#b18cfe",
   "#ee719e",
   "#4d22b2",
@@ -42,17 +44,20 @@ const INITIAL_SAVED_SWATCHES = [
   "#fe6250",
 ];
 
-const HOURS = [5, 6, 7, 8, 9, 10, 11, 12, 1];
-const MINUTES = [37, 38, 39, 40, 41, 42, 43, 44, 45];
+const HOURS = [8, 9, 10];
+const MINUTES = [40, 41, 42];
 
+type WidgetTab = "featured" | "experience" | "stack";
 type PickerMode = "Grid" | "Spectrum" | "Slider";
 
 export function Ios16Showcase() {
   const [islandOpen, setIslandOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<WidgetTab>("featured");
+  const [colorSheetOpen, setColorSheetOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [pickerMode, setPickerMode] = useState<PickerMode>("Grid");
-  const [selectedColor, setSelectedColor] = useState("#3a87fd");
+  const [selectedColor, setSelectedColor] = useState("#007aff");
   const [opacity, setOpacity] = useState(100);
   const [savedSwatches, setSavedSwatches] = useState(INITIAL_SAVED_SWATCHES);
   const [hour, setHour] = useState(9);
@@ -86,299 +91,455 @@ export function Ios16Showcase() {
   };
 
   return (
-    <div
-      className="ios16-canvas"
+    <AppleLiquidGlassStage
+      className="apple-stage"
       style={{ "--ios-accent": selectedColor } as React.CSSProperties}
+      refractionTrigger={`${selectedColor}-${activeTab}-${islandOpen}-${colorSheetOpen}-${searchOpen}`}
     >
-      <main id="main-content" className="ios16-stage">
-        {/* LEFT: Exact Figma iPhone 14 Pro Homescreen (393 x 852) */}
-        <section className="ios16-phone-bezel" aria-label="iOS 16 Homescreen">
-          <div className="ios16-homescreen">
-            {/* Wallpaper */}
-            <img
-              src="/ios16/wallpaper.webp"
-              alt=""
-              className="ios16-wallpaper"
+      {/* Non-glass full-bleed background scene captured by WebGL Liquid Glass */}
+      <img
+        src="/ios16/wallpaper.webp"
+        alt=""
+        className="apple-wallpaper-bg"
+      />
+      <div className="apple-ambient-type" aria-hidden="true">
+        <span>Dheeraj Jha</span>
+        <small>Systems · Full-Stack · @tomlin7</small>
+      </div>
+
+      {/* 1. Dynamic Island Status Pill (Liquid Glass) */}
+      <button
+        type="button"
+        data-liquid-glass="true"
+        data-config={JSON.stringify({
+          cornerRadius: 26,
+          blurAmount: 0.25,
+          refraction: 0.78,
+          chromAberration: 0.08,
+          specular: 0.42,
+          button: true,
+        })}
+        className={`apple-glass apple-island-bar${islandOpen ? " is-expanded" : ""}`}
+        onClick={() => setIslandOpen((prev) => !prev)}
+        aria-expanded={islandOpen}
+        aria-label="Toggle live status"
+      >
+        <span className="apple-island-time">{formattedTime}</span>
+        <span className="apple-island-pill">
+          <span
+            className="apple-island-dot"
+            style={{ backgroundColor: selectedColor }}
+          />
+          <span className="apple-island-label">
+            {islandOpen
+              ? "Valura.Ai · CTO's Office — Building AI Gateway & Hiroshi OS"
+              : "Valura.Ai · CTO's Office"}
+          </span>
+        </span>
+        <img
+          src="/ios16/signal-wifi-battery.svg"
+          alt="Signal, Wi-Fi, and battery"
+          className="apple-status-svg"
+        />
+      </button>
+
+      {/* 2. Hero Identity Glass Widget (Liquid Glass) */}
+      <section
+        data-liquid-glass="true"
+        data-config={JSON.stringify({
+          cornerRadius: 28,
+          blurAmount: 0.24,
+          refraction: 0.72,
+          chromAberration: 0.07,
+          specular: 0.36,
+        })}
+        className="apple-glass apple-hero-widget"
+        aria-label="Introduction"
+      >
+        <div className="apple-widget-top">
+          <span
+            className="apple-accent-pill"
+            style={{ backgroundColor: selectedColor }}
+          >
+            CSE &apos;27 · BIT Mesra
+          </span>
+          <span className="apple-meta-text">Bengaluru / Ranchi</span>
+        </div>
+
+        <h1 className="apple-hero-title">{SKELETON_CONTENT.author.name}</h1>
+        <p className="apple-hero-sub">
+          Systems &amp; Full-Stack Engineer · @tomlin7
+        </p>
+        <p className="apple-hero-desc">{SKELETON_CONTENT.author.shortBio}</p>
+
+        <div className="apple-hero-actions">
+          <Link
+            href="/resume"
+            className="apple-cta-primary"
+            style={{ backgroundColor: selectedColor }}
+          >
+            Resume
+          </Link>
+          <Link href="/projects" className="apple-cta-secondary">
+            Explore Work
+          </Link>
+          <a
+            href="https://github.com/tomlin7"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="apple-cta-secondary"
+          >
+            GitHub
+          </a>
+        </div>
+      </section>
+
+      {/* 3. Telemetry, TimePicker & Color Well Widget (Liquid Glass) */}
+      <section
+        data-liquid-glass="true"
+        data-config={JSON.stringify({
+          cornerRadius: 28,
+          blurAmount: 0.24,
+          refraction: 0.74,
+          chromAberration: 0.08,
+          specular: 0.38,
+        })}
+        className="apple-glass apple-telemetry-widget"
+        aria-label="Telemetry and controls"
+      >
+        <div className="apple-widget-top">
+          <span className="apple-kicker">TELEMETRY &amp; CONTROLS</span>
+          <button
+            type="button"
+            className="apple-colorwell-btn"
+            onClick={() => setColorSheetOpen((prev) => !prev)}
+            title="Open Apple ColorPicker"
+          >
+            <img src="/ios16/eyedropper.svg" alt="" width={14} height={14} />
+            <span>Colors</span>
+            <span
+              className="apple-colorwell-dot"
+              style={{ backgroundColor: selectedColor }}
             />
+          </button>
+        </div>
 
-            {/* Status Bar (59px) with Dynamic Island */}
-            <header className="ios16-statusbar">
-              <div className="ios16-status-left">
-                <span className="ios16-status-time">{formattedTime}</span>
-              </div>
+        <div className="apple-stat-row">
+          <div>
+            <div className="apple-stat-num" style={{ color: selectedColor }}>
+              4,766+
+            </div>
+            <div className="apple-stat-label">GitHub Contributions</div>
+          </div>
+          <div>
+            <div className="apple-stat-num">8.44</div>
+            <div className="apple-stat-label">CGPA · CSE &apos;27</div>
+          </div>
+        </div>
 
-              <button
-                type="button"
-                className={`ios16-island${islandOpen ? " is-expanded" : ""}`}
-                onClick={() => setIslandOpen((prev) => !prev)}
-                aria-expanded={islandOpen}
-                aria-label="Toggle Dynamic Island"
+        {/* Compact Figma TimePicker Drum */}
+        <div className="apple-timepicker" aria-label="Time Picker">
+          <div className="apple-tp-selection" />
+          <div className="apple-tp-cols">
+            <div className="apple-tp-col">
+              {HOURS.map((h) => (
+                <button
+                  key={h}
+                  type="button"
+                  className={`apple-tp-item${hour === h ? " is-active" : ""}`}
+                  onClick={() => setHour(h)}
+                >
+                  {h}
+                </button>
+              ))}
+            </div>
+            <div className="apple-tp-col">
+              {MINUTES.map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  className={`apple-tp-item${minute === m ? " is-active" : ""}`}
+                  onClick={() => setMinute(m)}
+                >
+                  {m}
+                </button>
+              ))}
+            </div>
+            <div className="apple-tp-col">
+              {(["AM", "PM"] as const).map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  className={`apple-tp-item${period === p ? " is-active" : ""}`}
+                  onClick={() => setPeriod(p)}
+                >
+                  {p}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Apple Squircle App Grid (Liquid Glass) */}
+      <section
+        data-liquid-glass="true"
+        data-config={JSON.stringify({
+          cornerRadius: 28,
+          blurAmount: 0.22,
+          refraction: 0.7,
+          chromAberration: 0.07,
+          specular: 0.34,
+        })}
+        className="apple-glass apple-apps-panel"
+        aria-label="Applications"
+      >
+        <div className="apple-widget-top">
+          <span className="apple-kicker">APPLICATIONS</span>
+          <span className="apple-meta-text">8 Modules</span>
+        </div>
+
+        <div className="apple-app-grid">
+          <Link href="/projects/hiroshi-os" className="apple-app-item">
+            <div className="apple-squircle is-dark">
+              <IconCpu size={28} stroke={1.75} />
+            </div>
+            <span>Hiroshi OS</span>
+          </Link>
+          <Link href="/projects/biscuit" className="apple-app-item">
+            <div className="apple-squircle is-amber">
+              <IconCode size={28} stroke={1.75} />
+            </div>
+            <span>Biscuit</span>
+          </Link>
+          <Link href="/projects/quorumkv" className="apple-app-item">
+            <div className="apple-squircle is-indigo">
+              <IconGitBranch size={28} stroke={1.75} />
+            </div>
+            <span>QuorumKV</span>
+          </Link>
+          <Link href="/resume" className="apple-app-item">
+            <div className="apple-squircle is-red">
+              <IconFileText size={28} stroke={1.75} />
+            </div>
+            <span>Resume</span>
+          </Link>
+          <Link href="/projects" className="apple-app-item">
+            <div className="apple-squircle is-blue">
+              <IconFolder size={28} stroke={1.75} />
+            </div>
+            <span>Projects</span>
+          </Link>
+          <Link href="/oss" className="apple-app-item">
+            <div className="apple-squircle is-green">
+              <IconWorld size={28} stroke={1.75} />
+            </div>
+            <span>Open Source</span>
+          </Link>
+          <Link href="/journal" className="apple-app-item">
+            <div className="apple-squircle is-yellow">
+              <IconBook2 size={28} stroke={1.75} />
+            </div>
+            <span>Journal</span>
+          </Link>
+          <Link href="/blog" className="apple-app-item">
+            <div className="apple-squircle is-teal">
+              <IconBriefcase size={28} stroke={1.75} />
+            </div>
+            <span>Blog</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* 5. SegmentedPicker + DetailedTableView Glass Panel (Liquid Glass) */}
+      <section
+        data-liquid-glass="true"
+        data-config={JSON.stringify({
+          cornerRadius: 28,
+          blurAmount: 0.24,
+          refraction: 0.7,
+          chromAberration: 0.06,
+          specular: 0.32,
+        })}
+        className="apple-glass apple-table-panel"
+        aria-label="Detailed Table View"
+      >
+        <div className="apple-segmented" role="tablist">
+          {(
+            [
+              { id: "featured", label: "Featured" },
+              { id: "experience", label: "Experience" },
+              { id: "stack", label: "Stack" },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
+              className={`apple-seg-btn${activeTab === tab.id ? " is-active" : ""}`}
+              onClick={() => setActiveTab(tab.id)}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {activeTab === "featured" && (
+          <div className="apple-dt-card">
+            {SKELETON_CONTENT.featuredProjects.map((project, idx) => (
+              <Link
+                key={project.slug}
+                href={project.href}
+                className={`apple-dt-cell${
+                  idx === SKELETON_CONTENT.featuredProjects.length - 1
+                    ? " is-last"
+                    : ""
+                }`}
               >
-                {!islandOpen ? (
-                  <>
-                    <span className="ios16-island-truedepth" />
-                    <span className="ios16-island-facetime" />
-                  </>
-                ) : (
-                  <div className="ios16-island-live">
-                    <span
-                      className="ios16-island-dot"
-                      style={{ backgroundColor: selectedColor }}
-                    />
-                    <div className="ios16-island-copy">
-                      <strong>Valura.Ai · CTO&apos;s Office</strong>
-                      <span>AI Gateway &amp; Hiroshi OS</span>
-                    </div>
-                  </div>
-                )}
-              </button>
-
-              <div className="ios16-status-right">
-                <img
-                  src="/ios16/signal-wifi-battery.svg"
-                  alt="Signal, Wi-Fi, and battery"
-                  className="ios16-status-svg"
-                />
-              </div>
-            </header>
-
-            {/* Exact Figma Asymmetric Homescreen Grid */}
-            <div className="ios16-apps-widgets">
-              {/* Row 1: Small Widget (158x158) + 2x2 App Icons */}
-              <div className="ios16-row-split">
-                <div className="ios16-widget-wrap">
-                  <Link href="/resume" className="ios16-widget-small">
-                    <div className="ios16-w-top">
-                      <span
-                        className="ios16-w-pill"
-                        style={{ backgroundColor: selectedColor }}
-                      >
-                        CSE &apos;27
-                      </span>
-                      <span className="ios16-w-meta">@tomlin7</span>
-                    </div>
-                    <h1 className="ios16-w-name">
-                      {SKELETON_CONTENT.author.name}
-                    </h1>
-                    <p className="ios16-w-sub">
-                      Systems &amp; Full-Stack Engineer · Bengaluru
-                    </p>
-                  </Link>
-                  <span className="ios16-icon-caption">About</span>
+                <div
+                  className="apple-dt-icon"
+                  style={{ backgroundColor: selectedColor }}
+                >
+                  <img src="/ios16/bell.svg" alt="" width={14} height={16} />
                 </div>
-
-                <div className="ios16-apps-2x2">
-                  <div className="ios16-app-row">
-                    <Link href="/projects/hiroshi-os" className="ios16-app">
-                      <div className="ios16-app-squircle">
-                        <Cpu width={26} height={26} />
-                      </div>
-                      <span className="ios16-icon-caption">Hiroshi OS</span>
-                    </Link>
-                    <Link href="/projects/biscuit" className="ios16-app">
-                      <div className="ios16-app-squircle">
-                        <Code width={26} height={26} />
-                      </div>
-                      <span className="ios16-icon-caption">Biscuit</span>
-                    </Link>
-                  </div>
-                  <div className="ios16-app-row">
-                    <Link href="/projects/quorumkv" className="ios16-app">
-                      <div className="ios16-app-squircle">
-                        <GitBranch width={26} height={26} />
-                      </div>
-                      <span className="ios16-icon-caption">QuorumKV</span>
-                    </Link>
-                    <Link href="/resume" className="ios16-app">
-                      <div className="ios16-app-squircle">
-                        <FileText width={26} height={26} />
-                      </div>
-                      <span className="ios16-icon-caption">Resume</span>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-
-              {/* Row 2: 2x2 App Icons + Small Widget (158x158) */}
-              <div className="ios16-row-split is-swapped">
-                <div className="ios16-apps-2x2">
-                  <div className="ios16-app-row">
-                    <Link href="/projects" className="ios16-app">
-                      <div className="ios16-app-squircle">
-                        <Folder width={26} height={26} />
-                      </div>
-                      <span className="ios16-icon-caption">Projects</span>
-                    </Link>
-                    <Link href="/oss" className="ios16-app">
-                      <div className="ios16-app-squircle">
-                        <Globe width={26} height={26} />
-                      </div>
-                      <span className="ios16-icon-caption">Open Source</span>
-                    </Link>
-                  </div>
-                  <div className="ios16-app-row">
-                    <Link href="/journal" className="ios16-app">
-                      <div className="ios16-app-squircle">
-                        <BookOpen2 width={26} height={26} />
-                      </div>
-                      <span className="ios16-icon-caption">Journal</span>
-                    </Link>
-                    <Link href="/blog" className="ios16-app">
-                      <div className="ios16-app-squircle">
-                        <Briefcase width={26} height={26} />
-                      </div>
-                      <span className="ios16-icon-caption">Blog</span>
-                    </Link>
-                  </div>
-                </div>
-
-                <div className="ios16-widget-wrap">
-                  <Link href="/oss" className="ios16-widget-small">
-                    <div className="ios16-w-top">
-                      <span className="ios16-w-kicker">GITHUB</span>
-                      <span
-                        className="ios16-w-dot"
-                        style={{ backgroundColor: selectedColor }}
-                      />
-                    </div>
-                    <div className="ios16-w-stat" style={{ color: selectedColor }}>
-                      4,766+
-                    </div>
-                    <p className="ios16-w-sub">
-                      Contributions · CGPA 8.44 · BIT Mesra
-                    </p>
-                  </Link>
-                  <span className="ios16-icon-caption">Telemetry</span>
-                </div>
-              </div>
-
-              {/* Row 3: Medium Widget (338x157) */}
-              <div className="ios16-widget-wrap">
-                <Link href="/resume" className="ios16-widget-medium">
-                  <div className="ios16-w-top">
-                    <span className="ios16-w-kicker">CURRENTLY AT</span>
-                    <span className="ios16-w-meta">
-                      {SKELETON_CONTENT.currentRole.period}
+                <div className="apple-dt-content">
+                  <div className="apple-dt-texts">
+                    <span className="apple-dt-label">{project.title}</span>
+                    <span className="apple-dt-desc">
+                      {project.subtitle} · {project.tech.join(" / ")}
                     </span>
                   </div>
-                  <div className="ios16-w-med-title">
-                    {SKELETON_CONTENT.currentRole.company} ·{" "}
-                    {SKELETON_CONTENT.currentRole.role}
+                  <IconChevronRight
+                    size={16}
+                    stroke={2}
+                    className="apple-dt-chevron"
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {activeTab === "experience" && (
+          <div className="apple-dt-card">
+            {[SKELETON_CONTENT.currentRole, ...SKELETON_CONTENT.previousRoles].map(
+              (role, idx, arr) => (
+                <Link
+                  key={`${role.company}-${role.period}`}
+                  href={role.href}
+                  className={`apple-dt-cell${idx === arr.length - 1 ? " is-last" : ""}`}
+                >
+                  <div
+                    className="apple-dt-icon"
+                    style={{ backgroundColor: selectedColor }}
+                  >
+                    <IconBriefcase size={15} stroke={1.8} />
                   </div>
-                  <p className="ios16-w-med-desc">
-                    {SKELETON_CONTENT.currentRole.description}
-                  </p>
-                  <div className="ios16-w-med-tags">
-                    {SKELETON_CONTENT.skills.languages.slice(0, 4).map((lang) => (
-                      <span key={lang} className="ios16-w-tag">
-                        {lang}
+                  <div className="apple-dt-content">
+                    <div className="apple-dt-texts">
+                      <span className="apple-dt-label">
+                        {role.company} — {role.role}
                       </span>
-                    ))}
+                      <span className="apple-dt-desc">
+                        {role.period} · {role.description}
+                      </span>
+                    </div>
+                    <IconChevronRight
+                      size={16}
+                      stroke={2}
+                      className="apple-dt-chevron"
+                    />
                   </div>
                 </Link>
-                <span className="ios16-icon-caption">Experience</span>
-              </div>
-            </div>
-
-            {/* Search Pill (Figma 78x28) */}
-            <button
-              type="button"
-              className="ios16-search-pill"
-              onClick={() => setSearchOpen(true)}
-            >
-              <img src="/ios16/search.svg" alt="" width={11} height={11} />
-              <span>Search</span>
-            </button>
-
-            {/* Homescreen Dock (Figma 369x93) */}
-            <nav className="ios16-dock" aria-label="iOS Dock">
-              <a
-                href="https://github.com/tomlin7"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ios16-dock-icon"
-                aria-label="GitHub"
-              >
-                <div className="ios16-app-squircle">
-                  <GitBranch width={26} height={26} />
-                </div>
-              </a>
-              <Link
-                href="/projects"
-                className="ios16-dock-icon"
-                aria-label="Projects"
-              >
-                <div className="ios16-app-squircle">
-                  <Folder width={26} height={26} />
-                </div>
-              </Link>
-              <Link
-                href="/terminal"
-                className="ios16-dock-icon"
-                aria-label="Terminal"
-              >
-                <div className="ios16-app-squircle">
-                  <Terminal width={26} height={26} />
-                </div>
-              </Link>
-              <a
-                href="mailto:hello@tomlin7.com"
-                className="ios16-dock-icon"
-                aria-label="Mail"
-              >
-                <div className="ios16-app-squircle">
-                  <Mail width={26} height={26} />
-                </div>
-              </a>
-            </nav>
-
-            {/* Spotlight Search Overlay inside iPhone */}
-            {searchOpen && (
-              <div className="ios16-spotlight-overlay">
-                <div className="ios16-spotlight-bar">
-                  <img src="/ios16/search.svg" alt="" width={14} height={14} />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search projects, pages..."
-                    autoFocus
-                  />
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSearchOpen(false);
-                      setSearchQuery("");
-                    }}
-                  >
-                    Cancel
-                  </button>
-                </div>
-                <div className="ios16-spotlight-list">
-                  {searchableItems.map((item) => (
-                    <Link
-                      key={`${item.href}-${item.title}`}
-                      href={item.href}
-                      className="ios16-spotlight-row"
-                      onClick={() => setSearchOpen(false)}
-                    >
-                      <div>
-                        <strong>{item.title}</strong>
-                        <span>{item.desc}</span>
-                      </div>
-                      <ChevronRight width={16} height={16} />
-                    </Link>
-                  ))}
-                </div>
-              </div>
+              ),
             )}
           </div>
-        </section>
+        )}
 
-        {/* RIGHT: Exact Figma UI Kit Components (ColorPicker, TimePicker, DetailedTableView) */}
-        <section className="ios16-kit-column" aria-label="iOS 16 Controls">
-          {/* 1. Figma ColorPicker Sheet (393px) */}
-          <div className="ios16-colorpicker">
+        {activeTab === "stack" && (
+          <div className="apple-stack-chips">
+            {[
+              ...SKELETON_CONTENT.skills.languages,
+              ...SKELETON_CONTENT.skills.systems,
+              ...SKELETON_CONTENT.skills.webAndDesktop,
+            ].map((skill) => (
+              <span key={skill} className="apple-skill-chip">
+                {skill}
+              </span>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* 6. Floating Liquid Glass Dock */}
+      <nav
+        data-liquid-glass="true"
+        data-config={JSON.stringify({
+          cornerRadius: 34,
+          blurAmount: 0.28,
+          refraction: 0.84,
+          chromAberration: 0.1,
+          specular: 0.48,
+          fresnel: 1.0,
+        })}
+        className="apple-glass apple-dock"
+        aria-label="Apple Dock"
+      >
+        <button
+          type="button"
+          className="apple-dock-search"
+          onClick={() => setSearchOpen(true)}
+          aria-label="Spotlight Search"
+        >
+          <img src="/ios16/search.svg" alt="" width={13} height={13} />
+          <span>Search</span>
+        </button>
+
+        <div className="apple-dock-divider" />
+
+        <a
+          href="https://github.com/tomlin7"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="apple-dock-btn"
+          aria-label="GitHub"
+        >
+          <div className="apple-squircle is-dark">
+            <IconBrandGithub size={24} stroke={1.75} />
+          </div>
+        </a>
+        <Link href="/projects" className="apple-dock-btn" aria-label="Projects">
+          <div className="apple-squircle is-blue">
+            <IconFolder size={24} stroke={1.75} />
+          </div>
+        </Link>
+        <Link href="/terminal" className="apple-dock-btn" aria-label="Terminal">
+          <div className="apple-squircle is-green">
+            <IconTerminal2 size={24} stroke={1.75} />
+          </div>
+        </Link>
+        <a
+          href="mailto:hello@tomlin7.com"
+          className="apple-dock-btn"
+          aria-label="Email"
+        >
+          <div className="apple-squircle is-indigo">
+            <IconMail size={24} stroke={1.75} />
+          </div>
+        </a>
+      </nav>
+
+      {/* Optional Figma ColorPicker Sheet Modal */}
+      {colorSheetOpen && (
+        <div
+          className="apple-modal-backdrop"
+          onClick={() => setColorSheetOpen(false)}
+        >
+          <div
+            className="ios16-colorpicker"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="ios16-cp-header">
               <img
                 src="/ios16/eyedropper.svg"
@@ -390,15 +551,13 @@ export function Ios16Showcase() {
               <button
                 type="button"
                 className="ios16-cp-close"
-                onClick={() => setSelectedColor("#3a87fd")}
-                aria-label="Reset accent color"
-                title="Reset to default iOS blue"
+                onClick={() => setColorSheetOpen(false)}
+                aria-label="Close Colors"
               >
                 <img src="/ios16/close.svg" alt="" width={30} height={30} />
               </button>
             </div>
 
-            {/* SegmentedPicker (Grid | Spectrum | Slider) */}
             <div className="ios16-segmented" role="tablist">
               {(["Grid", "Spectrum", "Slider"] as const).map((mode) => (
                 <button
@@ -414,9 +573,8 @@ export function Ios16Showcase() {
               ))}
             </div>
 
-            {/* Color Selector Area */}
             {pickerMode === "Grid" && (
-              <div className="ios16-color-grid" role="listbox" aria-label="iOS Color Grid">
+              <div className="ios16-color-grid">
                 {FIGMA_COLOR_GRID.map((hex) => (
                   <button
                     key={hex}
@@ -439,7 +597,7 @@ export function Ios16Showcase() {
                   className="ios16-native-color"
                   aria-label="Pick custom color"
                 />
-                <span>Tap spectrum to set accent ({selectedColor})</span>
+                <span>Selected: {selectedColor}</span>
               </div>
             )}
 
@@ -463,7 +621,6 @@ export function Ios16Showcase() {
               </div>
             )}
 
-            {/* OPACITY Meter */}
             <div className="ios16-opacity-meter">
               <span className="ios16-opacity-label">OPACITY</span>
               <div className="ios16-opacity-row">
@@ -499,7 +656,6 @@ export function Ios16Showcase() {
               <div className="ios16-opacity-divider" />
             </div>
 
-            {/* Saved Swatch Selector */}
             <div className="ios16-saved-row">
               <div
                 className="ios16-swatch-preview"
@@ -529,101 +685,58 @@ export function Ios16Showcase() {
                 </button>
               </div>
             </div>
-
-            <img
-              src="/ios16/bottom-arrow.svg"
-              alt=""
-              className="ios16-cp-arrow"
-              width={47}
-              height={13}
-            />
           </div>
+        </div>
+      )}
 
-          {/* 2. Figma TimePicker Wheel */}
-          <div className="ios16-timepicker" aria-label="iOS Time Picker">
-            <div className="ios16-tp-bar" />
-            <div className="ios16-tp-cols">
-              <div className="ios16-tp-col is-hours">
-                {HOURS.map((h) => (
-                  <button
-                    key={h}
-                    type="button"
-                    className={`ios16-tp-item${hour === h ? " is-active" : ""}`}
-                    onClick={() => setHour(h)}
-                  >
-                    {h}
-                  </button>
-                ))}
-              </div>
-              <div className="ios16-tp-col is-mins">
-                {MINUTES.map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    className={`ios16-tp-item${minute === m ? " is-active" : ""}`}
-                    onClick={() => setMinute(m)}
-                  >
-                    {m}
-                  </button>
-                ))}
-              </div>
-              <div className="ios16-tp-col is-period">
-                {(["AM", "PM"] as const).map((p) => (
-                  <button
-                    key={p}
-                    type="button"
-                    className={`ios16-tp-item${period === p ? " is-active" : ""}`}
-                    onClick={() => setPeriod(p)}
-                  >
-                    {p}
-                  </button>
-                ))}
-              </div>
+      {/* Spotlight Search Modal */}
+      {searchOpen && (
+        <div
+          className="apple-modal-backdrop"
+          onClick={() => setSearchOpen(false)}
+        >
+          <div
+            className="apple-spotlight-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="ios16-spotlight-bar">
+              <img src="/ios16/search.svg" alt="" width={14} height={14} />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Spotlight Search — Projects, Pages, Notes..."
+                autoFocus
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchOpen(false);
+                  setSearchQuery("");
+                }}
+              >
+                Done
+              </button>
             </div>
-          </div>
-
-          {/* 3. Figma DetailedTableView */}
-          <div className="ios16-detailed-table">
-            <div className="ios16-dt-header">FEATURED WORK</div>
-            <div className="ios16-dt-card">
-              {SKELETON_CONTENT.featuredProjects.map((project, idx) => (
+            <div className="ios16-spotlight-list">
+              {searchableItems.map((item) => (
                 <Link
-                  key={project.slug}
-                  href={project.href}
-                  className={`ios16-dt-cell${
-                    idx === SKELETON_CONTENT.featuredProjects.length - 1
-                      ? " is-last"
-                      : ""
-                  }`}
+                  key={`${item.href}-${item.title}`}
+                  href={item.href}
+                  className="ios16-spotlight-row"
+                  onClick={() => setSearchOpen(false)}
                 >
-                  <div
-                    className="ios16-dt-icon"
-                    style={{ backgroundColor: selectedColor }}
-                  >
-                    <img src="/ios16/bell.svg" alt="" width={15} height={17} />
+                  <div>
+                    <strong>{item.title}</strong>
+                    <span>{item.desc}</span>
                   </div>
-                  <div className="ios16-dt-content">
-                    <div className="ios16-dt-texts">
-                      <span className="ios16-dt-label">{project.title}</span>
-                      <span className="ios16-dt-desc">
-                        {project.subtitle} · {project.tech.join(", ")}
-                      </span>
-                    </div>
-                    <ChevronRight
-                      width={16}
-                      height={16}
-                      className="ios16-dt-chevron"
-                    />
-                  </div>
+                  <IconChevronRight size={16} stroke={2} />
                 </Link>
               ))}
             </div>
-            <p className="ios16-dt-footer">
-              Tap any row to open the full case study.
-            </p>
           </div>
-        </section>
-      </main>
-    </div>
+        </div>
+      )}
+    </AppleLiquidGlassStage>
   );
 }

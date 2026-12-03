@@ -2711,19 +2711,23 @@ html[data-skin="ios16"] .site-shell:not(.is-terminal) {
   color: #000000;
   --background: #f2f2f7;
   --foreground: #000000;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* iOS 16 Tab Bar: Frosted Segmented Pill */
+/* Apple Liquid Glass Tab Bar */
 html[data-skin="ios16"] .desktop-nav {
   top: 14px;
   gap: 3px;
-  padding: 3px;
+  padding: 4px;
   border-radius: 9999px;
-  background: rgba(245, 245, 247, 0.82);
-  border: 0.5px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
+  background: rgba(255, 255, 255, 0.54);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
 }
 
 html[data-skin="ios16"] .desktop-nav a {
@@ -2750,436 +2754,598 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
 }
 
 /* ==========================================================================
-   iOS 16 Home Page: Exact Figma UI Kit (Homescreen + ColorPicker + TimePicker + DetailedTableView)
+   APPLE LIQUID GLASS PORTFOLIO STAGE (Full-Bleed, No Phone Frame)
    ========================================================================== */
-.ios16-canvas {
+.apple-stage {
+  position: relative;
   min-height: 100svh;
   width: 100%;
-  background: #f2f2f7;
-  color: #000000;
-  padding: 78px 20px 96px;
+  padding: 78px 20px 104px;
   box-sizing: border-box;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
-}
-
-.ios16-stage {
-  max-width: 920px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 1020px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 36px;
+  align-content: start;
+  overflow-x: clip;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
 }
 
-@media (min-width: 900px) {
-  .ios16-stage {
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 44px;
+@media (min-width: 820px) {
+  .apple-stage {
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 22px;
+    padding: 84px 28px 112px;
+  }
+
+  .apple-island-bar,
+  .apple-dock {
+    grid-column: span 2;
   }
 }
 
-/* iPhone 14 Pro Bezel + Exact 393x852 Figma Homescreen */
-.ios16-phone-bezel {
-  padding: 10px;
-  border-radius: 56px;
-  background: linear-gradient(145deg, #2b2b30 0%, #141416 100%);
-  box-shadow:
-    0 28px 70px rgba(0, 0, 0, 0.24),
-    0 4px 16px rgba(0, 0, 0, 0.14),
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
-  flex-shrink: 0;
-  max-width: 100%;
-}
-
-.ios16-homescreen {
-  position: relative;
-  width: 393px;
-  max-width: calc(100vw - 44px);
-  height: 852px;
-  border-radius: 47px;
-  overflow: hidden;
-  background: #000000;
-}
-
-.ios16-wallpaper {
-  position: absolute;
+.apple-wallpaper-bg {
+  position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   object-fit: cover;
+  z-index: 0;
   pointer-events: none;
 }
 
-/* StatusBar (59px) + Dynamic Island */
-.ios16-statusbar {
-  position: relative;
-  z-index: 3;
-  height: 59px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 22px;
-}
-
-.ios16-status-left {
-  width: 64px;
-  display: flex;
-  justify-content: center;
-}
-
-.ios16-status-time {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 21px;
-  letter-spacing: -0.32px;
-  color: #000000;
-}
-
-.ios16-island {
-  position: relative;
-  height: 37px;
-  min-width: 125px;
-  border-radius: 100px;
-  background: #000000;
-  border: none;
-  padding: 0 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  cursor: pointer;
-  color: #ffffff;
-  transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ios16-island.is-expanded {
-  min-width: 248px;
-  height: 50px;
-  border-radius: 26px;
-  padding: 6px 14px;
-}
-
-.ios16-island-truedepth {
-  width: 56px;
-  height: 16px;
-  border-radius: 100px;
-  background: #141418;
-}
-
-.ios16-island-facetime {
-  width: 16px;
-  height: 16px;
-  border-radius: 9999px;
-  background: radial-gradient(circle at 35% 35%, #3b82f6, #0f172a 72%);
-}
-
-.ios16-island-live {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  text-align: left;
-}
-
-.ios16-island-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 9999px;
-  flex-shrink: 0;
-}
-
-.ios16-island-copy {
+.apple-ambient-type {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0.24;
+  user-select: none;
 }
 
-.ios16-island-copy strong {
-  font-size: 11px;
+.apple-ambient-type span {
+  font-size: clamp(4.5rem, 15vw, 12rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  color: #ffffff;
+}
+
+.apple-ambient-type small {
+  margin-top: 14px;
+  font-size: clamp(0.95rem, 2vw, 1.4rem);
   font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffffff;
 }
 
-.ios16-island-copy span {
-  font-size: 10px;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.ios16-status-right {
-  width: 78px;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.ios16-status-svg {
-  width: 78.4px;
-  height: 13px;
-}
-
-/* Asymmetric Figma Homescreen Grid */
-.ios16-apps-widgets {
+/* Base Liquid Glass Surface (CSS Fallback + WebGL Shader Target) */
+.apple-glass {
   position: relative;
   z-index: 2;
-  margin: 12px auto 0;
-  width: 342px;
-  max-width: calc(100% - 32px);
-  display: flex;
-  flex-direction: column;
-  gap: 27px;
-}
-
-.ios16-row-split {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.ios16-widget-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-}
-
-.ios16-widget-small {
-  width: 158px;
-  height: 158px;
-  border-radius: 22px;
-  background: #ffffff;
-  padding: 14px;
-  box-sizing: border-box;
-  text-decoration: none;
+  background: rgba(255, 255, 255, 0.44);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
   color: #000000;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  transition: transform 0.18s ease;
 }
 
-.ios16-widget-small:hover,
-.ios16-widget-medium:hover {
-  transform: scale(1.02);
-}
-
-.ios16-widget-medium {
-  width: 338px;
-  max-width: 100%;
-  height: 157px;
-  border-radius: 22px;
-  background: #ffffff;
-  padding: 15px 16px;
-  box-sizing: border-box;
-  text-decoration: none;
-  color: #000000;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  transition: transform 0.18s ease;
-}
-
-.ios16-w-top {
+/* 1. Dynamic Island Status Pill */
+.apple-island-bar {
+  justify-self: center;
+  width: min(100%, 540px);
+  border-radius: 26px;
+  padding: 10px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 14px;
+  cursor: pointer;
+  transition: transform 0.22s ease, width 0.25s ease;
 }
 
-.ios16-w-pill {
-  font-size: 10px;
-  font-weight: 600;
-  color: #ffffff;
-  padding: 2px 7px;
-  border-radius: 9999px;
+.apple-island-bar.is-expanded {
+  width: min(100%, 660px);
 }
 
-.ios16-w-meta {
-  font-size: 10.5px;
-  color: rgba(60, 60, 67, 0.65);
+.apple-island-bar:hover {
+  transform: translateY(-1px);
 }
 
-.ios16-w-name {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: #000000;
-}
-
-.ios16-w-sub {
-  margin: 0;
-  font-size: 11px;
-  line-height: 1.35;
-  color: rgba(60, 60, 67, 0.72);
-}
-
-.ios16-w-kicker {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: rgba(60, 60, 67, 0.6);
-}
-
-.ios16-w-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 9999px;
-}
-
-.ios16-w-stat {
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-
-.ios16-w-med-title {
-  font-size: 15px;
+.apple-island-time {
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: #000000;
 }
 
-.ios16-w-med-desc {
-  margin: 0;
-  font-size: 11.5px;
-  line-height: 1.38;
-  color: rgba(60, 60, 67, 0.72);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.ios16-w-med-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.ios16-w-tag {
-  font-size: 10.5px;
+.apple-island-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #000000;
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 12px;
   font-weight: 500;
-  background: #f2f2f7;
-  color: #000000;
-  padding: 2px 8px;
+}
+
+.apple-island-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.apple-island-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 320px;
+}
+
+.apple-status-svg {
+  width: 68px;
+  height: 12px;
+}
+
+/* 2. Hero Identity Glass Widget */
+.apple-hero-widget {
+  border-radius: 28px;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.apple-widget-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.apple-accent-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #ffffff;
+  padding: 4px 11px;
   border-radius: 9999px;
 }
 
-/* 2x2 App Icon Clusters */
-.ios16-apps-2x2 {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.apple-meta-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(28, 28, 30, 0.7);
 }
 
-.ios16-app-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 28px;
+.apple-hero-title {
+  margin: 4px 0 0;
+  font-size: clamp(2.4rem, 5vw, 3.35rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  color: #000000;
 }
 
-.ios16-app {
-  width: 60px;
+.apple-hero-sub {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: rgba(28, 28, 30, 0.85);
+}
+
+.apple-hero-desc {
+  margin: 2px 0 6px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(28, 28, 30, 0.78);
+}
+
+.apple-hero-actions {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.apple-cta-primary,
+.apple-cta-secondary {
+  display: inline-flex;
   align-items: center;
-  gap: 5px;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  font-size: 13.5px;
+  font-weight: 600;
   text-decoration: none;
   transition: transform 0.16s ease;
 }
 
-.ios16-app:hover,
-.ios16-dock-icon:hover {
-  transform: scale(1.06);
+.apple-cta-primary {
+  color: #ffffff;
 }
 
-.ios16-app-squircle {
-  width: 60px;
-  height: 60px;
-  border-radius: 13px;
-  background: linear-gradient(180deg, #303030 0%, #121212 100%);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
-  color: #ffffff;
+.apple-cta-secondary {
+  background: rgba(255, 255, 255, 0.72);
+  color: #000000;
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+}
+
+.apple-cta-primary:hover,
+.apple-cta-secondary:hover {
+  transform: translateY(-1px);
+}
+
+/* 3. Telemetry, TimePicker & Color Well Widget */
+.apple-telemetry-widget {
+  border-radius: 28px;
+  padding: 24px;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
 }
 
-.ios16-icon-caption {
-  font-size: 11.5px;
-  font-weight: 500;
-  line-height: 16px;
-  color: #ffffff;
-  text-align: center;
-  white-space: nowrap;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+.apple-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: rgba(28, 28, 30, 0.62);
 }
 
-/* Search Pill (Figma 78x28) */
-.ios16-search-pill {
-  position: absolute;
-  left: 50%;
-  bottom: 127px;
-  transform: translateX(-50%);
-  z-index: 3;
-  height: 28px;
-  padding: 0 12px;
-  border: none;
-  border-radius: 14px;
-  background: rgba(245, 245, 245, 0.4);
-  backdrop-filter: blur(40px);
-  -webkit-backdrop-filter: blur(40px);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 500;
+.apple-colorwell-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  border: 0.5px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.76);
+  font-size: 12px;
+  font-weight: 600;
+  color: #000000;
   cursor: pointer;
 }
 
-/* Homescreen Dock (Figma 369x93) */
-.ios16-dock {
+.apple-colorwell-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+}
+
+.apple-stat-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.apple-stat-num {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: #000000;
+}
+
+.apple-stat-label {
+  font-size: 12px;
+  color: rgba(28, 28, 30, 0.72);
+  margin-top: 2px;
+}
+
+/* Compact TimePicker Drum */
+.apple-timepicker {
+  position: relative;
+  height: 108px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.apple-tp-selection {
   position: absolute;
-  left: 50%;
-  bottom: 12px;
-  transform: translateX(-50%);
-  z-index: 3;
-  width: 369px;
-  max-width: calc(100% - 24px);
-  height: 93px;
-  border-radius: 35px;
-  background: rgba(245, 245, 245, 0.5);
-  backdrop-filter: blur(40px);
-  -webkit-backdrop-filter: blur(40px);
+  left: 10px;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(116, 116, 128, 0.12);
+  pointer-events: none;
+}
+
+.apple-tp-cols {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.apple-tp-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.apple-tp-item {
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(60, 60, 67, 0.5);
+  cursor: pointer;
+  padding: 1px 6px;
+}
+
+.apple-tp-item.is-active {
+  font-size: 19px;
+  line-height: 26px;
+  font-weight: 600;
+  color: #000000;
+}
+
+/* 4. Apple Squircle App Grid */
+.apple-apps-panel {
+  border-radius: 28px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.apple-app-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px 12px;
+}
+
+.apple-app-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  color: #000000;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  transition: transform 0.16s ease;
+}
+
+.apple-app-item:hover {
+  transform: scale(1.07);
+}
+
+.apple-squircle {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+}
+
+.apple-squircle.is-dark { background: linear-gradient(180deg, #303030 0%, #121212 100%); }
+.apple-squircle.is-amber { background: linear-gradient(180deg, #ffb340 0%, #ff9500 100%); }
+.apple-squircle.is-indigo { background: linear-gradient(180deg, #7d7aff 0%, #5856d6 100%); }
+.apple-squircle.is-red { background: linear-gradient(180deg, #ff5e57 0%, #ff3b30 100%); }
+.apple-squircle.is-blue { background: linear-gradient(180deg, #3897ff 0%, #007aff 100%); }
+.apple-squircle.is-green { background: linear-gradient(180deg, #52db75 0%, #34c759 100%); }
+.apple-squircle.is-yellow { background: linear-gradient(180deg, #ffd426 0%, #f5b400 100%); color: #1c1917; }
+.apple-squircle.is-teal { background: linear-gradient(180deg, #5ac8fa 0%, #32ade6 100%); }
+
+/* 5. SegmentedPicker + DetailedTableView Panel */
+.apple-table-panel {
+  border-radius: 28px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.apple-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 34px;
+  padding: 2px;
+  border-radius: 9px;
+  background: rgba(118, 118, 128, 0.16);
+}
+
+.apple-seg-btn {
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #000000;
+  cursor: pointer;
+}
+
+.apple-seg-btn.is-active {
+  background: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.apple-dt-card {
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.apple-dt-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 14px;
+  text-decoration: none;
+  color: #000000;
+  transition: background-color 0.15s ease;
+}
+
+.apple-dt-cell:hover {
+  background: rgba(118, 118, 128, 0.08);
+}
+
+.apple-dt-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.apple-dt-content {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 18px;
-  box-sizing: border-box;
+  padding: 10px 14px 10px 0;
+  border-bottom: 0.5px solid rgba(60, 60, 67, 0.28);
 }
 
-.ios16-dock-icon {
+.apple-dt-cell.is-last .apple-dt-content {
+  border-bottom: none;
+}
+
+.apple-dt-texts {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.apple-dt-label {
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.apple-dt-desc {
+  font-size: 12px;
+  color: rgba(60, 60, 67, 0.68);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.apple-dt-chevron {
+  color: rgba(60, 60, 67, 0.4);
+  flex-shrink: 0;
+}
+
+.apple-stack-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 2px;
+}
+
+.apple-skill-chip {
+  background: rgba(255, 255, 255, 0.78);
+  color: #000000;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 9999px;
+}
+
+/* 6. Floating Liquid Glass Dock */
+.apple-dock {
+  justify-self: center;
+  border-radius: 34px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.apple-dock-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.72);
+  color: #000000;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.apple-dock-divider {
+  width: 1px;
+  height: 34px;
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.apple-dock-btn {
   display: inline-flex;
   transition: transform 0.16s ease;
 }
 
-/* Spotlight Search Overlay inside Homescreen */
-.ios16-spotlight-overlay {
-  position: absolute;
+.apple-dock-btn:hover {
+  transform: translateY(-4px) scale(1.06);
+}
+
+.apple-dock-btn .apple-squircle {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+}
+
+/* Modals (ColorPicker Sheet & Spotlight Search) */
+.apple-modal-backdrop {
+  position: fixed;
   inset: 0;
-  z-index: 10;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.apple-spotlight-modal {
+  width: min(100%, 480px);
+  border-radius: 20px;
   background: rgba(242, 242, 247, 0.92);
-  backdrop-filter: blur(32px);
-  -webkit-backdrop-filter: blur(32px);
-  padding: 64px 16px 24px;
+  backdrop-filter: blur(36px);
+  -webkit-backdrop-filter: blur(36px);
+  padding: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .ios16-spotlight-bar {
@@ -3717,8 +3883,14 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
 
 .ios-table-group,
 .ios-grouped-card {
-  background: #ffffff;
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
   overflow: hidden;
 }
 
@@ -3847,14 +4019,17 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   transform: translateY(-4px);
 }
 
-/* iOS 16 Subpages (#f2f2f7 Grouped System Views) */
+/* Apple Liquid Glass Subpages (Grouped System Views over Ambient Wallpaper) */
 .ios-sub-wrapper {
   min-height: 100svh;
   width: 100%;
-  background: #f2f2f7;
+  background:
+    linear-gradient(180deg, rgba(242, 242, 247, 0.72) 0%, rgba(242, 242, 247, 0.88) 100%),
+    url("/ios16/wallpaper.webp") center / cover fixed no-repeat;
   color: #000000;
   padding: 84px 18px 96px;
   box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
 }
 
 .ios-sub-container {
@@ -3903,8 +4078,14 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
 }
 
 .ios-contact-card {
-  background: #ffffff;
-  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
   padding: 18px;
   display: flex;
   flex-wrap: wrap;

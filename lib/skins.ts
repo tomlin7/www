@@ -55,15 +55,15 @@ export const SKINS: SkinDefinition[] = [
   {
     id: "ios16",
     number: 4,
-    name: "iOS 16",
-    tagline: "Dynamic Island, widgets, grouped tables & glass dock",
+    name: "Apple",
+    tagline: "Liquid Glass, Dynamic Island, widgets & SF controls",
     coreElements:
-      "Dynamic Island, squircle app icons, frosted widgets, inset grouped lists, segmented pickers.",
-    mood: "Tactile, crisp, familiar. Inspired by Apple iOS 16 UI Kit.",
-    layout: "ios16-springboard",
+      "WebGL Liquid Glass, Dynamic Island, squircle app icons, frosted widgets, inset grouped lists, segmented pickers.",
+    mood: "Optical, fluid, tactile. Inspired by Apple HIG & Liquid Glass.",
+    layout: "apple-liquid-glass",
     isDark: false,
     accent: "#007aff",
-    badge: "04 · iOS 16",
+    badge: "04 · Apple",
   },
 ];
 
