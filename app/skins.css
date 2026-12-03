@@ -2749,226 +2749,920 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
     0 1px 1px rgba(0, 0, 0, 0.04);
 }
 
-/* Home SpringBoard Backdrop (Figma iOS 16 Fluid Wallpaper) */
-.ios-home-backdrop {
+/* ==========================================================================
+   iOS 16 Home Page: Exact Figma UI Kit (Homescreen + ColorPicker + TimePicker + DetailedTableView)
+   ========================================================================== */
+.ios16-canvas {
   min-height: 100svh;
   width: 100%;
-  background-image: url("/ios16/wallpaper.webp");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  padding: 72px 18px 96px;
+  background: #f2f2f7;
+  color: #000000;
+  padding: 78px 20px 96px;
   box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
 }
 
-.ios-springboard {
-  max-width: 820px;
+.ios16-stage {
+  max-width: 920px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  align-items: center;
+  gap: 36px;
 }
 
-/* Status Bar & Dynamic Island */
-.ios-status-bar {
+@media (min-width: 900px) {
+  .ios16-stage {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 44px;
+  }
+}
+
+/* iPhone 14 Pro Bezel + Exact 393x852 Figma Homescreen */
+.ios16-phone-bezel {
+  padding: 10px;
+  border-radius: 56px;
+  background: linear-gradient(145deg, #2b2b30 0%, #141416 100%);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.24),
+    0 4px 16px rgba(0, 0, 0, 0.14),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.ios16-homescreen {
+  position: relative;
+  width: 393px;
+  max-width: calc(100vw - 44px);
+  height: 852px;
+  border-radius: 47px;
+  overflow: hidden;
+  background: #000000;
+}
+
+.ios16-wallpaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* StatusBar (59px) + Dynamic Island */
+.ios16-statusbar {
+  position: relative;
+  z-index: 3;
+  height: 59px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 8px;
+  padding: 0 22px;
 }
 
-.ios-time {
+.ios16-status-left {
+  width: 64px;
+  display: flex;
+  justify-content: center;
+}
+
+.ios16-status-time {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 21px;
+  letter-spacing: -0.32px;
+  color: #000000;
+}
+
+.ios16-island {
+  position: relative;
+  height: 37px;
+  min-width: 125px;
+  border-radius: 100px;
+  background: #000000;
+  border: none;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  color: #ffffff;
+  transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ios16-island.is-expanded {
+  min-width: 248px;
+  height: 50px;
+  border-radius: 26px;
+  padding: 6px 14px;
+}
+
+.ios16-island-truedepth {
+  width: 56px;
+  height: 16px;
+  border-radius: 100px;
+  background: #141418;
+}
+
+.ios16-island-facetime {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #3b82f6, #0f172a 72%);
+}
+
+.ios16-island-live {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+}
+
+.ios16-island-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.ios16-island-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.ios16-island-copy strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ios16-island-copy span {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ios16-status-right {
+  width: 78px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ios16-status-svg {
+  width: 78.4px;
+  height: 13px;
+}
+
+/* Asymmetric Figma Homescreen Grid */
+.ios16-apps-widgets {
+  position: relative;
+  z-index: 2;
+  margin: 12px auto 0;
+  width: 342px;
+  max-width: calc(100% - 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+}
+
+.ios16-row-split {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ios16-widget-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.ios16-widget-small {
+  width: 158px;
+  height: 158px;
+  border-radius: 22px;
+  background: #ffffff;
+  padding: 14px;
+  box-sizing: border-box;
+  text-decoration: none;
+  color: #000000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: transform 0.18s ease;
+}
+
+.ios16-widget-small:hover,
+.ios16-widget-medium:hover {
+  transform: scale(1.02);
+}
+
+.ios16-widget-medium {
+  width: 338px;
+  max-width: 100%;
+  height: 157px;
+  border-radius: 22px;
+  background: #ffffff;
+  padding: 15px 16px;
+  box-sizing: border-box;
+  text-decoration: none;
+  color: #000000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: transform 0.18s ease;
+}
+
+.ios16-w-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ios16-w-pill {
+  font-size: 10px;
+  font-weight: 600;
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 9999px;
+}
+
+.ios16-w-meta {
+  font-size: 10.5px;
+  color: rgba(60, 60, 67, 0.65);
+}
+
+.ios16-w-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #000000;
+}
+
+.ios16-w-sub {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: rgba(60, 60, 67, 0.72);
+}
+
+.ios16-w-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: rgba(60, 60, 67, 0.6);
+}
+
+.ios16-w-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+}
+
+.ios16-w-stat {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.ios16-w-med-title {
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: #000000;
 }
 
-.ios-dynamic-island {
-  border: none;
-  background: #000000;
+.ios16-w-med-desc {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.38;
+  color: rgba(60, 60, 67, 0.72);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ios16-w-med-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ios16-w-tag {
+  font-size: 10.5px;
+  font-weight: 500;
+  background: #f2f2f7;
+  color: #000000;
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+/* 2x2 App Icon Clusters */
+.ios16-apps-2x2 {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ios16-app-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.ios16-app {
+  width: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  transition: transform 0.16s ease;
+}
+
+.ios16-app:hover,
+.ios16-dock-icon:hover {
+  transform: scale(1.06);
+}
+
+.ios16-app-squircle {
+  width: 60px;
+  height: 60px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #303030 0%, #121212 100%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
   color: #ffffff;
-  border-radius: 100px;
-  height: 36px;
-  min-width: 124px;
-  padding: 0 12px;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.ios16-icon-caption {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 16px;
+  color: #ffffff;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+/* Search Pill (Figma 78x28) */
+.ios16-search-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 127px;
+  transform: translateX(-50%);
+  z-index: 3;
+  height: 28px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 14px;
+  background: rgba(245, 245, 245, 0.4);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   cursor: pointer;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
-  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ios-dynamic-island.is-expanded {
-  height: 54px;
-  min-width: 280px;
-  padding: 8px 16px;
-  border-radius: 28px;
+/* Homescreen Dock (Figma 369x93) */
+.ios16-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 369px;
+  max-width: calc(100% - 24px);
+  height: 93px;
+  border-radius: 35px;
+  background: rgba(245, 245, 245, 0.5);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  box-sizing: border-box;
 }
 
-.ios-island-idle {
+.ios16-dock-icon {
+  display: inline-flex;
+  transition: transform 0.16s ease;
+}
+
+/* Spotlight Search Overlay inside Homescreen */
+.ios16-spotlight-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgba(242, 242, 247, 0.92);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  padding: 64px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ios16-spotlight-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(118, 118, 128, 0.14);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.ios16-spotlight-bar input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 15px;
+  color: #000000;
+}
+
+.ios16-spotlight-bar button {
+  border: none;
+  background: transparent;
+  color: var(--ios-accent, #007aff);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ios16-spotlight-list {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ios16-spotlight-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  text-decoration: none;
+  color: #000000;
+  border-bottom: 0.5px solid rgba(60, 60, 67, 0.24);
+}
+
+.ios16-spotlight-row:last-child {
+  border-bottom: none;
+}
+
+.ios16-spotlight-row strong {
+  display: block;
+  font-size: 14.5px;
+}
+
+.ios16-spotlight-row span {
+  font-size: 11.5px;
+  color: rgba(60, 60, 67, 0.65);
+}
+
+/* ==========================================================================
+   RIGHT COLUMN: Exact Figma ColorPicker, TimePicker & DetailedTableView
+   ========================================================================== */
+.ios16-kit-column {
+  width: 393px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+/* Figma ColorPicker Sheet */
+.ios16-colorpicker {
+  position: relative;
+  width: 100%;
+  border-radius: 13px;
+  background: rgba(250, 250, 250, 0.93);
+  backdrop-filter: blur(40.774px);
+  -webkit-backdrop-filter: blur(40.774px);
+  filter: drop-shadow(0px 10px 30px rgba(0, 0, 0, 0.1));
+  padding: 20px 16px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ios16-cp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.ios16-cp-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.408px;
+  color: #000000;
+}
+
+.ios16-cp-close {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.ios16-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 32px;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgba(118, 118, 128, 0.12);
+}
+
+.ios16-seg-btn {
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.08px;
+  color: #000000;
+  cursor: pointer;
+}
+
+.ios16-seg-btn.is-active {
+  background: #ffffff;
+  font-weight: 600;
+  border: 0.5px solid rgba(0, 0, 0, 0.04);
+  box-shadow:
+    0 3px 4px rgba(0, 0, 0, 0.12),
+    0 3px 0.5px rgba(0, 0, 0, 0.04);
+}
+
+.ios16-color-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ios16-color-block {
+  height: 26px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.ios16-color-block.is-selected {
+  z-index: 2;
+  outline: 3px solid #ffffff;
+  border-radius: 2px;
+}
+
+.ios16-spectrum-box,
+.ios16-slider-box {
+  height: 260px;
+  border-radius: 8px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  box-sizing: border-box;
+  font-size: 13px;
+  color: rgba(60, 60, 67, 0.72);
+}
+
+.ios16-native-color {
+  width: 96px;
+  height: 96px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ios16-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.ios16-preset-chip {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Opacity Meter */
+.ios16-opacity-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ios16-opacity-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.078px;
+  color: rgba(60, 60, 67, 0.6);
+}
+
+.ios16-opacity-row {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.ios-truedepth {
-  width: 52px;
-  height: 14px;
-  border-radius: 9999px;
-  background: #141418;
+.ios16-opacity-track {
+  position: relative;
+  flex: 1;
+  height: 36px;
+  border-radius: 18px;
+  overflow: hidden;
 }
 
-.ios-facetime {
-  width: 14px;
-  height: 14px;
-  border-radius: 9999px;
-  background: radial-gradient(circle at 35% 35%, #3b82f6, #0f172a 70%);
+.ios16-opacity-checker,
+.ios16-opacity-grad {
+  position: absolute;
+  inset: 0;
+  background-size: 200px 200px;
 }
 
-.ios-island-live {
+.ios16-opacity-input {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ios16-opacity-thumb {
+  position: absolute;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ios16-opacity-val {
+  width: 75px;
+  height: 36px;
+  border-radius: 8px;
+  background: #ffffff;
   display: flex;
   align-items: center;
-  gap: 10px;
-  text-align: left;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.408px;
+  color: #000000;
 }
 
-.ios-island-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 9999px;
+.ios16-opacity-divider {
+  height: 2px;
+  background: #c6c6c8;
+  border-radius: 1px;
+  margin-top: 8px;
+}
+
+/* Saved Swatches */
+.ios16-saved-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.ios16-swatch-preview {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
   flex-shrink: 0;
 }
 
-.ios-island-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
+.ios16-saved-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px 10px;
+  align-items: center;
+  justify-items: center;
 }
 
-.ios-island-text strong {
+.ios16-saved-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+}
+
+.ios16-saved-dot.is-selected {
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 0 4px #000000;
+}
+
+.ios16-saved-add {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ios16-cp-arrow {
+  position: absolute;
+  left: 50%;
+  bottom: -13px;
+  transform: translateX(-50%);
+}
+
+/* Figma TimePicker Drum */
+.ios16-timepicker {
+  position: relative;
+  width: 358px;
+  max-width: 100%;
+  height: 178px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 68%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 68%, transparent 100%);
+}
+
+.ios16-tp-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(116, 116, 128, 0.08);
+  pointer-events: none;
+}
+
+.ios16-tp-cols {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.ios16-tp-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.ios16-tp-item {
+  border: none;
+  background: transparent;
+  font-size: 19px;
+  line-height: 22px;
+  color: rgba(60, 60, 67, 0.45);
+  cursor: pointer;
+  padding: 1px 6px;
+}
+
+.ios16-tp-item.is-active {
+  font-size: 23px;
+  line-height: 28px;
+  color: #000000;
+  font-weight: 500;
+}
+
+/* Figma DetailedTableView */
+.ios16-detailed-table {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ios16-dt-header {
+  padding: 0 16px 8px;
   font-size: 12px;
-  font-weight: 600;
+  line-height: 16px;
+  color: rgba(60, 60, 67, 0.6);
+  text-transform: uppercase;
 }
 
-.ios-island-text span {
-  font-size: 10.5px;
-  color: rgba(255, 255, 255, 0.72);
+.ios16-dt-card {
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
 }
 
-.ios-status-icons {
-  height: 13px;
-  width: auto;
-}
-
-/* Board Grid */
-.ios-board-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-}
-
-@media (min-width: 720px) {
-  .ios-board-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
-
-  .ios-widget-wide {
-    grid-column: span 2;
-  }
-}
-
-/* Frosted Widgets */
-.ios-widget {
-  background: rgba(255, 255, 255, 0.84);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  border-radius: 24px;
-  padding: 18px 20px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
-  border: 0.5px solid rgba(255, 255, 255, 0.65);
-  color: #000000;
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-}
-
-.ios-widget-bio {
-  justify-content: space-between;
-  gap: 6px;
-  transition: transform 0.2s ease;
-}
-
-.ios-widget-bio:hover {
-  transform: translateY(-2px);
-}
-
-.ios-widget-top {
+.ios16-dt-cell {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
+  padding-left: 16px;
+  text-decoration: none;
+  color: #000000;
+  transition: background-color 0.15s ease;
 }
 
-.ios-badge-pill {
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 9px;
-  border-radius: 9999px;
+.ios16-dt-cell:hover {
+  background: rgba(118, 118, 128, 0.08);
 }
 
-.ios-widget-loc {
-  font-size: 11.5px;
-  color: rgba(60, 60, 67, 0.68);
+.ios16-dt-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-.ios-bio-name {
-  margin: 4px 0 0;
-  font-size: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+.ios16-dt-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px 9px 0;
+  border-bottom: 0.5px solid rgba(60, 60, 67, 0.36);
+}
+
+.ios16-dt-cell.is-last .ios16-dt-content {
+  border-bottom: none;
+}
+
+.ios16-dt-texts {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ios16-dt-label {
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.408px;
   color: #000000;
 }
 
-.ios-bio-role {
+.ios16-dt-desc {
+  font-size: 12px;
+  line-height: 16px;
+  color: rgba(60, 60, 67, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ios16-dt-chevron {
+  color: rgba(60, 60, 67, 0.36);
+  flex-shrink: 0;
+}
+
+.ios16-dt-footer {
   margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: rgba(60, 60, 67, 0.8);
+  padding: 8px 16px 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgba(60, 60, 67, 0.6);
 }
 
-.ios-bio-desc {
-  margin: 4px 0 0;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: rgba(60, 60, 67, 0.72);
-}
-
-/* Squircle App Icon Clusters */
-.ios-app-cluster {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  align-content: center;
-}
-
-.ios-app-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  text-decoration: none;
-  transition: transform 0.18s ease;
-}
-
-.ios-app-tile:hover {
-  transform: scale(1.06);
-}
-
+/* Subpage Shared Helpers (used by /projects, /oss, /resume, /blog, /journal, /misc) */
 .ios-squircle {
   width: 58px;
   height: 58px;
@@ -3019,106 +3713,6 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
 .ios-squircle.is-teal,
 .ios-row-icon.is-teal {
   background: linear-gradient(180deg, #5ac8fa 0%, #32ade6 100%);
-}
-
-.ios-app-label {
-  font-size: 11.5px;
-  font-weight: 500;
-  color: #ffffff;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.48);
-  text-align: center;
-  line-height: 1.2;
-}
-
-/* Swatches & Stats Widget */
-.ios-widget-swatches {
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.ios-swatch-header {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12px;
-  font-weight: 600;
-  color: rgba(60, 60, 67, 0.8);
-}
-
-.ios-time-pill {
-  margin-left: auto;
-  background: rgba(116, 116, 128, 0.12);
-  padding: 3px 9px;
-  border-radius: 8px;
-  font-size: 11.5px;
-  color: #000000;
-}
-
-.ios-swatch-metric strong {
-  display: block;
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-
-.ios-swatch-metric span {
-  font-size: 12px;
-  color: rgba(60, 60, 67, 0.72);
-}
-
-.ios-swatch-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.ios-swatch-dot {
-  width: 24px;
-  height: 24px;
-  border-radius: 9999px;
-  border: 2px solid transparent;
-  cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-.ios-swatch-dot.is-selected {
-  border-color: #ffffff;
-  box-shadow: 0 0 0 2px #000000;
-  transform: scale(1.12);
-}
-
-/* Segmented Picker + DetailedTableView Widget */
-.ios-widget-wide {
-  gap: 14px;
-}
-
-.ios-segmented-bar {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 2px;
-  border-radius: 9px;
-  background: rgba(118, 118, 128, 0.14);
-}
-
-.ios-segment-btn {
-  border: none;
-  background: transparent;
-  height: 30px;
-  border-radius: 7px;
-  font-size: 13px;
-  font-weight: 500;
-  color: #000000;
-  cursor: pointer;
-}
-
-.ios-segment-btn.is-active {
-  background: #ffffff;
-  font-weight: 600;
-  box-shadow:
-    0 3px 6px rgba(0, 0, 0, 0.1),
-    0 1px 1px rgba(0, 0, 0, 0.04);
 }
 
 .ios-table-group,
