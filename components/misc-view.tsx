@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight } from "@mojilibrary/react";
+import { ArrowUpRight, ChevronRight } from "@mojilibrary/react";
 import data from "@/content/portfolio.json";
 import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
@@ -157,6 +157,56 @@ export function MiscView() {
                 </div>
                 <h2 className="sb-clip-title">{track.title}</h2>
                 <p className="sb-clip-meta">{track.artist}</p>
+              </a>
+            ))}
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  if (skin.id === "ios16") {
+    return (
+      <div className="ios-sub-wrapper">
+        <main id="main-content" className="ios-sub-container">
+          <header className="ios-large-header">
+            <span className="ios-section-eyebrow">SETTINGS &amp; MUSIC</span>
+            <h1 className="ios-large-title">Misc</h1>
+          </header>
+
+          {data.skills.map((skill) => (
+            <div key={skill.name}>
+              <div className="ios-section-label">{skill.name.toUpperCase()}</div>
+              <div className="ios-grouped-card ios-grouped-chips">
+                {skill.items.map((item) => (
+                  <span key={item} className="ios-skill-chip">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          <div className="ios-section-label">PLAYLIST</div>
+          <div className="ios-grouped-card">
+            {data.tracks.map((track, index) => (
+              <a
+                key={track.title}
+                href={track.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ios-table-row"
+              >
+                <div className="ios-track-num">
+                  {String(index + 1).padStart(2, "0")}
+                </div>
+                <div className="ios-row-content">
+                  <span className="ios-row-title">{track.title}</span>
+                  <span className="ios-row-desc">
+                    {track.artist} · {track.duration}
+                  </span>
+                </div>
+                <ChevronRight width={16} height={16} className="ios-row-chevron" />
               </a>
             ))}
           </div>

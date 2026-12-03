@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowUpRight } from "@mojilibrary/react";
+import { ArrowUpRight, ChevronRight } from "@mojilibrary/react";
 import { VisualMedia } from "@/components/visual-media";
 import { useSkin } from "@/components/skin-provider";
 import { ScrapbookDecor } from "@/components/scrapbook-decor";
@@ -19,7 +19,7 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
   const reel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (skin.id === "rebus" || skin.id === "scrapbook") return;
+    if (skin.id === "rebus" || skin.id === "scrapbook" || skin.id === "ios16") return;
     const element = viewport.current;
     if (!element) return;
     const wheel = (event: WheelEvent) => {
@@ -144,6 +144,47 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
                   <span>{project.technologies.slice(0, 3).join(" · ")}</span>
                 </div>
                 <p className="sb-polaroid-note">{project.subtitle}</p>
+              </Link>
+            ))}
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  if (skin.id === "ios16") {
+    return (
+      <div className="ios-sub-wrapper">
+        <main id="main-content" className="ios-sub-container">
+          <header className="ios-large-header">
+            <span className="ios-section-eyebrow">LIBRARY · {projects.length} APPS</span>
+            <h1 className="ios-large-title">Projects</h1>
+          </header>
+
+          <div className="ios-section-label">ALL PROJECTS</div>
+          <div className="ios-grouped-card">
+            {projects.map((project) => (
+              <Link
+                key={project.slug}
+                id={project.slug}
+                href={`/projects/${project.slug}`}
+                className="ios-table-row"
+              >
+                <div className="ios-app-thumb">
+                  <VisualMedia
+                    src={project.image.src}
+                    alt={project.image.alt}
+                    label={project.title.slice(0, 2).toUpperCase()}
+                    sizes="56px"
+                  />
+                </div>
+                <div className="ios-row-content">
+                  <span className="ios-row-title">{project.title}</span>
+                  <span className="ios-row-desc">
+                    {project.subtitle} · {project.technologies.slice(0, 3).join(" / ")}
+                  </span>
+                </div>
+                <ChevronRight width={16} height={16} className="ios-row-chevron" />
               </Link>
             ))}
           </div>

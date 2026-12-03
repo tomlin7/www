@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight } from "@mojilibrary/react";
+import { ArrowUpRight, BookOpen2, ChevronRight } from "@mojilibrary/react";
 import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
 import { ScrapbookDecor } from "@/components/scrapbook-decor";
@@ -158,6 +158,49 @@ export function WritingListView({
               <a href={rssHref} className="sb-scrap-btn is-yellow">
                 <span>RSS Feed</span>
                 <ArrowUpRight width={14} height={14} />
+              </a>
+            </div>
+          )}
+        </main>
+      </div>
+    );
+  }
+
+  if (skin.id === "ios16") {
+    return (
+      <div className="ios-sub-wrapper">
+        <main id="main-content" className="ios-sub-container">
+          <header className="ios-large-header">
+            <span className="ios-section-eyebrow">
+              {kind === "blog" ? "NOTES" : "LOGBOOK"} · {items.length} ENTRIES
+            </span>
+            <h1 className="ios-large-title">{title}</h1>
+          </header>
+
+          <div className="ios-section-label">RECENT</div>
+          <div className="ios-grouped-card">
+            {items.map((item) => (
+              <Link key={item.slug} href={item.href} className="ios-table-row">
+                <div className="ios-row-icon is-yellow">
+                  <BookOpen2 width={15} height={15} />
+                </div>
+                <div className="ios-row-content">
+                  <span className="ios-row-title">{item.title}</span>
+                  <span className="ios-row-desc">
+                    {item.formattedDate} · {item.meta}
+                    {item.description ? ` — ${item.description}` : ""}
+                  </span>
+                </div>
+                <ChevronRight width={16} height={16} className="ios-row-chevron" />
+              </Link>
+            ))}
+          </div>
+
+          {rssHref && (
+            <div style={{ marginTop: "14px" }}>
+              <a href={rssHref} className="ios-pill-cta is-blue">
+                <span>Subscribe RSS</span>
+                <ArrowUpRight width={13} height={13} />
               </a>
             </div>
           )}

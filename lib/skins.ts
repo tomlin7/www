@@ -52,6 +52,19 @@ export const SKINS: SkinDefinition[] = [
     accent: "#d97706",
     badge: "03 · SCRAPBOOK",
   },
+  {
+    id: "ios16",
+    number: 4,
+    name: "iOS 16",
+    tagline: "Dynamic Island, widgets, grouped tables & glass dock",
+    coreElements:
+      "Dynamic Island, squircle app icons, frosted widgets, inset grouped lists, segmented pickers.",
+    mood: "Tactile, crisp, familiar. Inspired by Apple iOS 16 UI Kit.",
+    layout: "ios16-springboard",
+    isDark: false,
+    accent: "#007aff",
+    badge: "04 · iOS 16",
+  },
 ];
 
 export const DEFAULT_SKIN = SKINS[0];

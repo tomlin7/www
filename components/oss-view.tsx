@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Code, GitBranch } from "@mojilibrary/react";
+import { ArrowUpRight, ChevronRight, Code, Cpu, GitBranch } from "@mojilibrary/react";
 import { PageHeading } from "@/components/page-heading";
 import { PageFooter } from "@/components/page-footer";
 import { ScrapbookDecor } from "@/components/scrapbook-decor";
@@ -218,6 +218,101 @@ export function OssView() {
                 <GitBranch width={13} height={13} />
                 <span>{item.name}</span>
                 <ArrowUpRight width={13} height={13} />
+              </a>
+            ))}
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  if (skin.id === "ios16") {
+    return (
+      <div className="ios-sub-wrapper">
+        <main id="main-content" className="ios-sub-container">
+          <header className="ios-large-header">
+            <span className="ios-section-eyebrow">@TOMLIN7 · 4,766+ COMMITS</span>
+            <h1 className="ios-large-title">Open Source</h1>
+          </header>
+
+          <div className="ios-section-label">MAINTAINING</div>
+          <div className="ios-grouped-card">
+            <a
+              href="https://github.com/tomlin7/biscuit"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ios-table-row"
+            >
+              <div className="ios-row-icon is-amber">
+                <Code width={15} height={15} />
+              </div>
+              <div className="ios-row-content">
+                <span className="ios-row-title">biscuit</span>
+                <span className="ios-row-desc">
+                  Native code editor with AI agents · pip install biscuit-editor
+                </span>
+              </div>
+              <ChevronRight width={16} height={16} className="ios-row-chevron" />
+            </a>
+            <a
+              href="https://github.com/tomlin7/cupcake"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ios-table-row"
+            >
+              <div className="ios-row-icon is-indigo">
+                <Code width={15} height={15} />
+              </div>
+              <div className="ios-row-content">
+                <span className="ios-row-title">cupcake</span>
+                <span className="ios-row-desc">
+                  Embeddable code editor · pip install cupcake-editor
+                </span>
+              </div>
+              <ChevronRight width={16} height={16} className="ios-row-chevron" />
+            </a>
+          </div>
+
+          <div className="ios-section-label">SYSTEMS &amp; TOOLS</div>
+          <div className="ios-grouped-card">
+            {systemsProjects.map((project) => (
+              <Link
+                key={project.slug}
+                href={`/projects/${project.slug}`}
+                className="ios-table-row"
+              >
+                <div className="ios-row-icon is-blue">
+                  <Cpu width={15} height={15} />
+                </div>
+                <div className="ios-row-content">
+                  <span className="ios-row-title">{project.title}</span>
+                  <span className="ios-row-desc">
+                    {project.technologies.slice(0, 3).join(" · ")}
+                  </span>
+                </div>
+                <ChevronRight width={16} height={16} className="ios-row-chevron" />
+              </Link>
+            ))}
+          </div>
+
+          <div className="ios-section-label">UPSTREAM PULL REQUESTS</div>
+          <div className="ios-grouped-card">
+            {contributions.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ios-table-row"
+              >
+                <div className="ios-row-icon is-green">
+                  <GitBranch width={15} height={15} />
+                </div>
+                <div className="ios-row-content">
+                  <span className="ios-row-title">{item.name}</span>
+                  <span className="ios-row-desc">Upstream pull requests</span>
+                </div>
+                <ChevronRight width={16} height={16} className="ios-row-chevron" />
               </a>
             ))}
           </div>

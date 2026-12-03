@@ -137,6 +137,52 @@ export function ResumeView() {
     );
   }
 
+  if (skin.id === "ios16") {
+    return (
+      <div className="ios-sub-wrapper">
+        <main id="main-content" className="ios-sub-container">
+          <header className="ios-large-header">
+            <span className="ios-section-eyebrow">DHEERAJ C. · BENGALURU</span>
+            <h1 className="ios-large-title">Resume</h1>
+          </header>
+
+          <div className="ios-contact-card">
+            <div className="ios-avatar-circle">DC</div>
+            <div className="ios-contact-meta">
+              <strong>Dheeraj C.</strong>
+              <span>Systems &amp; Software Engineer · BIT Mesra &apos;27</span>
+            </div>
+            <div className="ios-contact-actions">
+              <a href="/Resume.pdf" download className="ios-pill-cta is-blue">
+                <ArrowDown width={13} height={13} />
+                <span>PDF</span>
+              </a>
+              <a href="mailto:hello@tomlin7.com" className="ios-pill-cta">
+                <span>Email</span>
+              </a>
+              <a href="/resume.txt" className="ios-pill-cta">
+                <span>TXT</span>
+              </a>
+            </div>
+          </div>
+
+          {data.resume.map((section) => (
+            <div key={section.heading} id={section.heading.replaceAll(" ", "-")}>
+              <div className="ios-section-label">
+                {section.heading.toUpperCase()}
+              </div>
+              <div className="ios-grouped-card ios-grouped-prose">
+                {section.content.split(/\n\n+/).map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          ))}
+        </main>
+      </div>
+    );
+  }
+
   return (
     <main id="main-content" className="reading-page">
       <PageHeading title="Resume" description="Dheeraj C. · Bengaluru, India">
