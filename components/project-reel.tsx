@@ -19,7 +19,7 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
   const reel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (skin.id === "rebus" || skin.id === "scrapbook" || skin.id === "bohemian") return;
+    if (skin.id === "rebus" || skin.id === "scrapbook") return;
     const element = viewport.current;
     if (!element) return;
     const wheel = (event: WheelEvent) => {
@@ -147,70 +147,6 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
               </Link>
             ))}
           </div>
-        </main>
-      </div>
-    );
-  }
-
-  if (skin.id === "bohemian") {
-    return (
-      <div className="boho-page-wrapper">
-        <main id="main-content" className="boho-editorial-stack">
-          <section className="boho-sub-hero">
-            <div className="boho-sub-hero-inner">
-              <div>
-                <span className="boho-sun-kicker">LA BOTANIQUE · {projects.length} WORKS</span>
-                <h1 className="boho-groovy-title">
-                  Crafted
-                  <span className="boho-groovy-sub">Systems &amp; Tools</span>
-                </h1>
-              </div>
-              <img
-                src="/boho/horizon-sun.webp"
-                alt=""
-                className="boho-sub-hero-art"
-                aria-hidden="true"
-              />
-            </div>
-          </section>
-
-          {projects.map((project, index) => {
-            const bandTone =
-              index % 3 === 0
-                ? "is-forest"
-                : index % 3 === 1
-                  ? "is-sand"
-                  : "is-sage";
-            return (
-              <section key={project.slug} id={project.slug} className={`boho-band ${bandTone}`}>
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className={`boho-band-inner boho-band-link${index % 2 === 1 ? " is-reversed" : ""}`}
-                >
-                  <div className="boho-flow-media-arch">
-                    <VisualMedia
-                      src={project.image.src}
-                      alt={project.image.alt}
-                      label="print in progress"
-                      sizes="(max-width: 767px) 92vw, 40vw"
-                    />
-                  </div>
-                  <div className="boho-band-copy">
-                    <span className="boho-band-kicker">
-                      {String(index + 1).padStart(2, "0")} ·{" "}
-                      {project.technologies.slice(0, 3).join(" · ")}
-                    </span>
-                    <h2 className="boho-band-title">{project.title}</h2>
-                    <p className="boho-band-desc">{project.subtitle}</p>
-                    <span className="boho-btn-gold">
-                      <span>Explore project</span>
-                      <ArrowUpRight width={15} height={15} />
-                    </span>
-                  </div>
-                </Link>
-              </section>
-            );
-          })}
         </main>
       </div>
     );

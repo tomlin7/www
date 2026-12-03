@@ -166,64 +166,6 @@ export function WritingListView({
     );
   }
 
-  if (skin.id === "bohemian") {
-    return (
-      <div className="boho-page-wrapper">
-        <main id="main-content" className="boho-editorial-stack">
-          <section className="boho-sub-hero">
-            <div className="boho-sub-hero-inner">
-              <div>
-                <span className="boho-sun-kicker">
-                  {kind === "blog" ? "FIELD ESSAYS" : "DAILY LOG"} · {items.length} ENTRIES
-                </span>
-                <h1 className="boho-groovy-title">
-                  {title}
-                  <span className="boho-groovy-sub">Archive</span>
-                </h1>
-                {rssHref && (
-                  <div className="boho-hero-actions" style={{ marginTop: "20px" }}>
-                    <a href={rssHref} className="boho-btn-gold">
-                      <span>RSS Feed</span>
-                      <ArrowUpRight width={14} height={14} />
-                    </a>
-                  </div>
-                )}
-              </div>
-              <img
-                src="/boho/arches-botanical.webp"
-                alt=""
-                className="boho-sub-hero-art"
-                aria-hidden="true"
-              />
-            </div>
-          </section>
-
-          {items.map((item, idx) => (
-            <section
-              key={item.slug}
-              className={`boho-band ${idx % 3 === 0 ? "is-forest" : idx % 3 === 1 ? "is-sand" : "is-sage"}`}
-            >
-              <Link href={item.href} className="boho-band-stack boho-band-link">
-                <span className="boho-band-kicker">
-                  {String(idx + 1).padStart(2, "0")} · {item.formattedDate}
-                </span>
-                <h2 className="boho-band-title">{item.title}</h2>
-                <p className="boho-band-desc">
-                  {item.meta}
-                  {item.description ? ` — ${item.description}` : ""}
-                </p>
-                <span className="boho-btn-gold">
-                  <span>Read entry</span>
-                  <ArrowUpRight width={14} height={14} />
-                </span>
-              </Link>
-            </section>
-          ))}
-        </main>
-      </div>
-    );
-  }
-
   return (
     <main id="main-content" className="reading-page">
       <PageHeading title={title} description={description}>

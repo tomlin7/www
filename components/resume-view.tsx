@@ -137,63 +137,6 @@ export function ResumeView() {
     );
   }
 
-  if (skin.id === "bohemian") {
-    return (
-      <div className="boho-page-wrapper">
-        <main id="main-content" className="boho-editorial-stack">
-          <section className="boho-sub-hero">
-            <div className="boho-sub-hero-inner">
-              <div>
-                <span className="boho-sun-kicker">DHEERAJ C. · BENGALURU</span>
-                <h1 className="boho-groovy-title">
-                  Journey
-                  <span className="boho-groovy-sub">&amp; Record</span>
-                </h1>
-                <div className="boho-hero-actions" style={{ marginTop: "20px" }}>
-                  <a href="/Resume.pdf" download className="boho-btn-gold">
-                    <ArrowDown width={14} height={14} />
-                    <span>Download PDF</span>
-                  </a>
-                  <a href="mailto:hello@tomlin7.com" className="boho-btn-outline">
-                    <span>hello@tomlin7.com</span>
-                    <ArrowUpRight width={14} height={14} />
-                  </a>
-                  <a href="/resume.txt" className="boho-btn-outline">
-                    <span>plain text</span>
-                    <ArrowUpRight width={14} height={14} />
-                  </a>
-                </div>
-              </div>
-              <img
-                src="/boho/botanical-vase.webp"
-                alt=""
-                className="boho-sub-hero-art"
-                aria-hidden="true"
-              />
-            </div>
-          </section>
-
-          {data.resume.map((section, idx) => (
-            <section
-              key={section.heading}
-              id={section.heading.replaceAll(" ", "-")}
-              className={`boho-band ${idx % 3 === 0 ? "is-forest" : idx % 3 === 1 ? "is-sand" : "is-sage"}`}
-            >
-              <div className="boho-band-stack">
-                <h2 className="boho-band-title">{section.heading}</h2>
-                <div className="boho-band-prose">
-                  {section.content.split(/\n\n+/).map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
-                  ))}
-                </div>
-              </div>
-            </section>
-          ))}
-        </main>
-      </div>
-    );
-  }
-
   return (
     <main id="main-content" className="reading-page">
       <PageHeading title="Resume" description="Dheeraj C. · Bengaluru, India">

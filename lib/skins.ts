@@ -52,19 +52,6 @@ export const SKINS: SkinDefinition[] = [
     accent: "#d97706",
     badge: "03 · SCRAPBOOK",
   },
-  {
-    id: "bohemian",
-    number: 4,
-    name: "Bohemian",
-    tagline: "Earthy arches, botanical prints & warm linen",
-    coreElements:
-      "Warm linen textures, overlapping arches, botanical silhouettes, linocut suns, groovy serifs.",
-    mood: "Free, soulful, eclectic.",
-    layout: "bohemian-editorial",
-    isDark: false,
-    accent: "#b85d3b",
-    badge: "04 · BOHEMIAN",
-  },
 ];
 
 export const DEFAULT_SKIN = SKINS[0];
