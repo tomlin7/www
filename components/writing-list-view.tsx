@@ -7,6 +7,11 @@ import { PageFooter } from "@/components/page-footer";
 import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import { useSkin } from "@/components/skin-provider";
 import {
+  APPLE_GLASS_CARD_CONFIG,
+  AppleLiquidGlassStage,
+  useAppleWallpaper,
+} from "@/components/apple-liquid-glass";
+import {
   StickerBarcode,
   StickerChili,
   StickerCoffee,
@@ -37,6 +42,7 @@ export function WritingListView({
   rssHref?: string;
 }) {
   const { skin } = useSkin();
+  const { wallpaper, wallpaperSrc } = useAppleWallpaper();
 
   if (skin.id === "rebus") {
     return (
@@ -168,17 +174,29 @@ export function WritingListView({
 
   if (skin.id === "ios16") {
     return (
-      <div className="ios-sub-wrapper">
-        <main id="main-content" className="ios-sub-container">
-          <header className="ios-large-header">
-            <span className="ios-section-eyebrow">
-              {kind === "blog" ? "NOTES" : "LOGBOOK"} · {items.length} ENTRIES
-            </span>
-            <h1 className="ios-large-title">{title}</h1>
-          </header>
+      <AppleLiquidGlassStage
+        as="main"
+        id="main-content"
+        className="apple-sub-stage"
+        refractionTrigger={wallpaper}
+      >
+        <img src={wallpaperSrc} alt="" className="apple-wallpaper-bg" />
+        <div className="apple-ambient-scrim" aria-hidden="true" />
 
+        <header className="ios-large-header apple-sub-header">
+          <span className="ios-section-eyebrow">
+            {kind === "blog" ? "NOTES" : "LOGBOOK"} · {items.length} ENTRIES
+          </span>
+          <h1 className="ios-large-title">{title}</h1>
+        </header>
+
+        <section
+          data-liquid-glass="true"
+          data-config={APPLE_GLASS_CARD_CONFIG}
+          className="apple-glass apple-sub-card"
+        >
           <div className="ios-section-label">RECENT</div>
-          <div className="ios-grouped-card">
+          <div className="apple-dt-list">
             {items.map((item) => (
               <Link key={item.slug} href={item.href} className="ios-table-row">
                 <div className="ios-row-icon is-yellow">
@@ -197,15 +215,15 @@ export function WritingListView({
           </div>
 
           {rssHref && (
-            <div style={{ marginTop: "14px" }}>
+            <div style={{ padding: "14px 16px 4px" }}>
               <a href={rssHref} className="ios-pill-cta is-blue">
                 <span>Subscribe RSS</span>
                 <ArrowUpRight width={13} height={13} />
               </a>
             </div>
           )}
-        </main>
-      </div>
+        </section>
+      </AppleLiquidGlassStage>
     );
   }
 

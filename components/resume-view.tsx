@@ -7,6 +7,11 @@ import { PageFooter } from "@/components/page-footer";
 import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import { useSkin } from "@/components/skin-provider";
 import {
+  APPLE_GLASS_CARD_CONFIG,
+  AppleLiquidGlassStage,
+  useAppleWallpaper,
+} from "@/components/apple-liquid-glass";
+import {
   StickerBarcode,
   StickerCoffee,
   StickerOvalStamp,
@@ -15,6 +20,7 @@ import {
 
 export function ResumeView() {
   const { skin } = useSkin();
+  const { wallpaper, wallpaperSrc } = useAppleWallpaper();
 
   if (skin.id === "rebus") {
     return (
@@ -138,48 +144,97 @@ export function ResumeView() {
   }
 
   if (skin.id === "ios16") {
+    const col1Headings = new Set([
+      "professional experience",
+      "research experience",
+    ]);
+    const col2Headings = new Set(["featured projects"]);
+    const col1Sections = data.resume.filter((s) => col1Headings.has(s.heading));
+    const col2Sections = data.resume.filter((s) => col2Headings.has(s.heading));
+    const col3Sections = data.resume.filter(
+      (s) => !col1Headings.has(s.heading) && !col2Headings.has(s.heading),
+    );
+
+    const renderSectionBlock = (section: (typeof data.resume)[number]) => (
+      <div
+        key={section.heading}
+        id={section.heading.replaceAll(" ", "-")}
+        className="apple-resume-block"
+      >
+        <div className="ios-section-label">
+          {section.heading.toUpperCase()}
+        </div>
+        <div className="ios-grouped-prose apple-resume-list">
+          {section.content.split(/\n\n+/).map((paragraph, index) => {
+            const lines = paragraph.split("\n").filter(Boolean);
+            const [headline, meta, ...rest] = lines;
+            return (
+              <div key={index} className="apple-resume-entry">
+                {headline && <strong>{headline}</strong>}
+                {meta && <span className="apple-resume-meta">{meta}</span>}
+                {rest.length > 0 && (
+                  <p className="apple-resume-desc">{rest.join(" ")}</p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+
     return (
-      <div className="ios-sub-wrapper">
-        <main id="main-content" className="ios-sub-container">
-          <header className="ios-large-header">
+      <AppleLiquidGlassStage
+        as="main"
+        id="main-content"
+        className="apple-sub-stage is-3col-stage is-resume-stage"
+        refractionTrigger={wallpaper}
+      >
+        <img src={wallpaperSrc} alt="" className="apple-wallpaper-bg" />
+        <div className="apple-ambient-scrim" aria-hidden="true" />
+
+        <header className="ios-large-header apple-sub-header apple-resume-header">
+          <div>
             <span className="ios-section-eyebrow">DHEERAJ C. · BENGALURU</span>
             <h1 className="ios-large-title">Resume</h1>
-          </header>
-
-          <div className="ios-contact-card">
-            <div className="ios-avatar-circle">DC</div>
-            <div className="ios-contact-meta">
-              <strong>Dheeraj C.</strong>
-              <span>Systems &amp; Software Engineer · BIT Mesra &apos;27</span>
-            </div>
-            <div className="ios-contact-actions">
-              <a href="/Resume.pdf" download className="ios-pill-cta is-blue">
-                <ArrowDown width={13} height={13} />
-                <span>PDF</span>
-              </a>
-              <a href="mailto:hello@tomlin7.com" className="ios-pill-cta">
-                <span>Email</span>
-              </a>
-              <a href="/resume.txt" className="ios-pill-cta">
-                <span>TXT</span>
-              </a>
-            </div>
           </div>
+          <div className="ios-contact-actions">
+            <a href="/Resume.pdf" download className="ios-pill-cta is-blue">
+              <ArrowDown width={13} height={13} />
+              <span>PDF</span>
+            </a>
+            <a href="mailto:hello@tomlin7.com" className="ios-pill-cta">
+              <span>Email</span>
+            </a>
+            <a href="/resume.txt" className="ios-pill-cta">
+              <span>TXT</span>
+            </a>
+          </div>
+        </header>
 
-          {data.resume.map((section) => (
-            <div key={section.heading} id={section.heading.replaceAll(" ", "-")}>
-              <div className="ios-section-label">
-                {section.heading.toUpperCase()}
-              </div>
-              <div className="ios-grouped-card ios-grouped-prose">
-                {section.content.split(/\n\n+/).map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </div>
-            </div>
-          ))}
-        </main>
-      </div>
+        <section
+          data-liquid-glass="true"
+          data-config={APPLE_GLASS_CARD_CONFIG}
+          className="apple-glass apple-sub-card"
+        >
+          {col1Sections.map(renderSectionBlock)}
+        </section>
+
+        <section
+          data-liquid-glass="true"
+          data-config={APPLE_GLASS_CARD_CONFIG}
+          className="apple-glass apple-sub-card"
+        >
+          {col2Sections.map(renderSectionBlock)}
+        </section>
+
+        <section
+          data-liquid-glass="true"
+          data-config={APPLE_GLASS_CARD_CONFIG}
+          className="apple-glass apple-sub-card"
+        >
+          {col3Sections.map(renderSectionBlock)}
+        </section>
+      </AppleLiquidGlassStage>
     );
   }
 

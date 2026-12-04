@@ -7,6 +7,11 @@ import { PageFooter } from "@/components/page-footer";
 import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import { useSkin } from "@/components/skin-provider";
 import {
+  APPLE_GLASS_CARD_CONFIG,
+  AppleLiquidGlassStage,
+  useAppleWallpaper,
+} from "@/components/apple-liquid-glass";
+import {
   StickerCoffee,
   StickerTerminalChip,
   StickerVinyl,
@@ -14,6 +19,7 @@ import {
 
 export function MiscView() {
   const { skin } = useSkin();
+  const { wallpaper, wallpaperSrc } = useAppleWallpaper();
 
   if (skin.id === "rebus") {
     return (
@@ -167,29 +173,51 @@ export function MiscView() {
 
   if (skin.id === "ios16") {
     return (
-      <div className="ios-sub-wrapper">
-        <main id="main-content" className="ios-sub-container">
-          <header className="ios-large-header">
-            <span className="ios-section-eyebrow">SETTINGS &amp; MUSIC</span>
-            <h1 className="ios-large-title">Misc</h1>
-          </header>
+      <AppleLiquidGlassStage
+        as="main"
+        id="main-content"
+        className="apple-sub-stage is-misc-stage"
+        refractionTrigger={wallpaper}
+      >
+        <img src={wallpaperSrc} alt="" className="apple-wallpaper-bg" />
+        <div className="apple-ambient-scrim" aria-hidden="true" />
 
-          {data.skills.map((skill) => (
-            <div key={skill.name}>
-              <div className="ios-section-label">{skill.name.toUpperCase()}</div>
-              <div className="ios-grouped-card ios-grouped-chips">
-                {skill.items.map((item) => (
-                  <span key={item} className="ios-skill-chip">
-                    {item}
-                  </span>
-                ))}
+        <header className="ios-large-header apple-sub-header">
+          <span className="ios-section-eyebrow">SETTINGS &amp; MUSIC</span>
+          <h1 className="ios-large-title">Misc</h1>
+        </header>
+
+        <section
+          data-liquid-glass="true"
+          data-config={APPLE_GLASS_CARD_CONFIG}
+          className="apple-glass apple-sub-card"
+        >
+          <div className="apple-inner-scroll">
+            {data.skills.map((skill) => (
+              <div key={skill.name}>
+                <div className="ios-section-label">
+                  {skill.name.toUpperCase()}
+                </div>
+                <div className="ios-grouped-chips">
+                  {skill.items.map((item) => (
+                    <span key={item} className="ios-skill-chip">
+                      {item}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+        </section>
 
+        <section
+          data-liquid-glass="true"
+          data-config={APPLE_GLASS_CARD_CONFIG}
+          className="apple-glass apple-sub-card"
+        >
           <div className="ios-section-label">PLAYLIST</div>
-          <div className="ios-grouped-card">
-            {data.tracks.map((track, index) => (
+          <div className="apple-dt-list">
+            {data.tracks.slice(0, 6).map((track, index) => (
               <a
                 key={track.title}
                 href={track.href}
@@ -210,8 +238,8 @@ export function MiscView() {
               </a>
             ))}
           </div>
-        </main>
-      </div>
+        </section>
+      </AppleLiquidGlassStage>
     );
   }
 

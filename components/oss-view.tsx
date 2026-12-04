@@ -7,6 +7,11 @@ import { PageFooter } from "@/components/page-footer";
 import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import { useSkin } from "@/components/skin-provider";
 import {
+  APPLE_GLASS_CARD_CONFIG,
+  AppleLiquidGlassStage,
+  useAppleWallpaper,
+} from "@/components/apple-liquid-glass";
+import {
   StickerOvalStamp,
   StickerPackageBox,
   StickerQuorum,
@@ -41,6 +46,7 @@ const SYSTEMS_SLUGS = [
 
 export function OssView() {
   const { skin } = useSkin();
+  const { wallpaper, wallpaperSrc } = useAppleWallpaper();
   const systemsProjects = projects.filter((project) =>
     SYSTEMS_SLUGS.includes(project.slug),
   );
@@ -228,15 +234,27 @@ export function OssView() {
 
   if (skin.id === "ios16") {
     return (
-      <div className="ios-sub-wrapper">
-        <main id="main-content" className="ios-sub-container">
-          <header className="ios-large-header">
-            <span className="ios-section-eyebrow">@TOMLIN7 · 4,766+ COMMITS</span>
-            <h1 className="ios-large-title">Open Source</h1>
-          </header>
+      <AppleLiquidGlassStage
+        as="main"
+        id="main-content"
+        className="apple-sub-stage is-2col-stage"
+        refractionTrigger={wallpaper}
+      >
+        <img src={wallpaperSrc} alt="" className="apple-wallpaper-bg" />
+        <div className="apple-ambient-scrim" aria-hidden="true" />
 
+        <header className="ios-large-header apple-sub-header">
+          <span className="ios-section-eyebrow">@TOMLIN7 · 4,766+ COMMITS</span>
+          <h1 className="ios-large-title">Open Source</h1>
+        </header>
+
+        <section
+          data-liquid-glass="true"
+          data-config={APPLE_GLASS_CARD_CONFIG}
+          className="apple-glass apple-sub-card"
+        >
           <div className="ios-section-label">MAINTAINING</div>
-          <div className="ios-grouped-card">
+          <div className="apple-dt-list">
             <a
               href="https://github.com/tomlin7/biscuit"
               target="_blank"
@@ -273,30 +291,8 @@ export function OssView() {
             </a>
           </div>
 
-          <div className="ios-section-label">SYSTEMS &amp; TOOLS</div>
-          <div className="ios-grouped-card">
-            {systemsProjects.map((project) => (
-              <Link
-                key={project.slug}
-                href={`/projects/${project.slug}`}
-                className="ios-table-row"
-              >
-                <div className="ios-row-icon is-blue">
-                  <Cpu width={15} height={15} />
-                </div>
-                <div className="ios-row-content">
-                  <span className="ios-row-title">{project.title}</span>
-                  <span className="ios-row-desc">
-                    {project.technologies.slice(0, 3).join(" · ")}
-                  </span>
-                </div>
-                <ChevronRight width={16} height={16} className="ios-row-chevron" />
-              </Link>
-            ))}
-          </div>
-
           <div className="ios-section-label">UPSTREAM PULL REQUESTS</div>
-          <div className="ios-grouped-card">
+          <div className="apple-dt-list">
             {contributions.map((item) => (
               <a
                 key={item.name}
@@ -316,8 +312,36 @@ export function OssView() {
               </a>
             ))}
           </div>
-        </main>
-      </div>
+        </section>
+
+        <section
+          data-liquid-glass="true"
+          data-config={APPLE_GLASS_CARD_CONFIG}
+          className="apple-glass apple-sub-card"
+        >
+          <div className="ios-section-label">SYSTEMS &amp; TOOLS</div>
+          <div className="apple-dt-list">
+            {systemsProjects.map((project) => (
+              <Link
+                key={project.slug}
+                href={`/projects/${project.slug}`}
+                className="ios-table-row"
+              >
+                <div className="ios-row-icon is-blue">
+                  <Cpu width={15} height={15} />
+                </div>
+                <div className="ios-row-content">
+                  <span className="ios-row-title">{project.title}</span>
+                  <span className="ios-row-desc">
+                    {project.technologies.slice(0, 3).join(" · ")}
+                  </span>
+                </div>
+                <ChevronRight width={16} height={16} className="ios-row-chevron" />
+              </Link>
+            ))}
+          </div>
+        </section>
+      </AppleLiquidGlassStage>
     );
   }
 

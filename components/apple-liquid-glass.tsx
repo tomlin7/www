@@ -1,10 +1,76 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+
+export type AppleWallpaperKind = "sunset" | "tahoe";
+
+const WALLPAPER_STORAGE_KEY = "tomlin7-apple-wallpaper";
+
+export function useAppleWallpaper() {
+  const [wallpaper, setWallpaperState] = useState<AppleWallpaperKind>("sunset");
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem(WALLPAPER_STORAGE_KEY);
+    if (saved === "tahoe" || saved === "sunset") {
+      document.documentElement.dataset.appleWallpaper = saved;
+      window.requestAnimationFrame(() => setWallpaperState(saved));
+    } else {
+      document.documentElement.dataset.appleWallpaper = "sunset";
+    }
+  }, []);
+
+  const setWallpaper = (next: AppleWallpaperKind) => {
+    setWallpaperState(next);
+    window.localStorage.setItem(WALLPAPER_STORAGE_KEY, next);
+    document.documentElement.dataset.appleWallpaper = next;
+  };
+
+  const toggleWallpaper = () => {
+    setWallpaper(wallpaper === "sunset" ? "tahoe" : "sunset");
+  };
+
+  const wallpaperSrc =
+    wallpaper === "tahoe"
+      ? "/ios16/wallpaper-tahoe.webp"
+      : "/ios16/wallpaper-sunset.webp";
+
+  return { wallpaper, wallpaperSrc, setWallpaper, toggleWallpaper };
+}
+
+export const APPLE_GLASS_CARD_CONFIG = JSON.stringify({
+  cornerRadius: 28,
+  zRadius: 38,
+  blurAmount: 0.18,
+  refraction: 0.95,
+  chromAberration: 0.12,
+  edgeHighlight: 0.24,
+  specular: 0.22,
+  fresnel: 1.15,
+  saturation: 0.22,
+  brightness: -0.1,
+  shadowOpacity: 0.3,
+  shadowSpread: 16,
+  floating: true,
+});
+
+export const APPLE_GLASS_PILL_CONFIG = JSON.stringify({
+  cornerRadius: 24,
+  zRadius: 28,
+  blurAmount: 0.16,
+  refraction: 0.92,
+  chromAberration: 0.12,
+  edgeHighlight: 0.26,
+  specular: 0.24,
+  fresnel: 1.15,
+  brightness: -0.1,
+  button: true,
+});
 
 interface AppleLiquidGlassStageProps {
   children: ReactNode;
   className?: string;
+  id?: string;
+  as?: "div" | "main";
   style?: React.CSSProperties;
   refractionTrigger?: unknown;
 }
@@ -12,6 +78,8 @@ interface AppleLiquidGlassStageProps {
 export function AppleLiquidGlassStage({
   children,
   className,
+  id,
+  as = "div",
   style,
   refractionTrigger,
 }: AppleLiquidGlassStageProps) {
@@ -26,6 +94,21 @@ export function AppleLiquidGlassStage({
     if (!root) return;
 
     let cancelled = false;
+    const cleanupGuards: Array<() => void> = [];
+
+    // Let interactive links, buttons, tabs, and range sliders inside floating widgets
+    // handle clicks/drags normally without triggering whole-widget dragging.
+    const handleGuardPointerDown = (e: PointerEvent) => {
+      const current = e.currentTarget as HTMLElement | null;
+      const target = e.target;
+      if (!current || !(target instanceof Element)) return;
+      const interactive = target.closest(
+        'a, button, input, textarea, select, [role="tab"]',
+      );
+      if (interactive && interactive !== current) {
+        e.stopPropagation();
+      }
+    };
 
     async function mountGlass() {
       if (!root) return;
@@ -40,22 +123,31 @@ export function AppleLiquidGlassStage({
 
         if (glassElements.length === 0) return;
 
+        for (const el of glassElements) {
+          el.addEventListener("pointerdown", handleGuardPointerDown);
+          cleanupGuards.push(() =>
+            el.removeEventListener("pointerdown", handleGuardPointerDown),
+          );
+        }
+
         const instance = await LiquidGlass.init({
           root,
           glassElements,
           defaults: {
-            blurAmount: 0.09,
-            refraction: 0.78,
-            chromAberration: 0.08,
+            blurAmount: 0.18,
+            refraction: 0.95,
+            chromAberration: 0.12,
             edgeHighlight: 0.24,
-            specular: 0.45,
-            fresnel: 1.0,
-            zRadius: 36,
+            specular: 0.22,
+            fresnel: 1.15,
+            zRadius: 38,
+            cornerRadius: 28,
             opacity: 1.0,
-            saturation: 0.18,
-            tintStrength: 0.06,
-            shadowOpacity: 0.26,
-            shadowSpread: 18,
+            saturation: 0.22,
+            tintStrength: 0.04,
+            brightness: -0.1,
+            shadowOpacity: 0.3,
+            shadowSpread: 16,
             shadowOffsetY: 6,
           },
         });
@@ -71,13 +163,14 @@ export function AppleLiquidGlassStage({
       }
     }
 
-    const timer = window.setTimeout(() => {
+    const id = window.requestAnimationFrame(() => {
       void mountGlass();
-    }, 60);
+    });
 
     return () => {
       cancelled = true;
-      window.clearTimeout(timer);
+      window.cancelAnimationFrame(id);
+      for (const off of cleanupGuards) off();
       if (root) {
         delete root.dataset.glassReady;
       }
@@ -94,8 +187,21 @@ export function AppleLiquidGlassStage({
     return () => window.cancelAnimationFrame(id);
   }, [refractionTrigger]);
 
+  if (as === "main") {
+    return (
+      <main
+        id={id}
+        ref={rootRef as React.RefObject<HTMLElement>}
+        className={className}
+        style={style}
+      >
+        {children}
+      </main>
+    );
+  }
+
   return (
-    <div ref={rootRef} className={className} style={style}>
+    <div id={id} ref={rootRef} className={className} style={style}>
       {children}
     </div>
   );

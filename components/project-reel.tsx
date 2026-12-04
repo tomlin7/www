@@ -1,10 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronRight } from "@mojilibrary/react";
 import { VisualMedia } from "@/components/visual-media";
 import { useSkin } from "@/components/skin-provider";
+import {
+  APPLE_GLASS_CARD_CONFIG,
+  AppleLiquidGlassStage,
+  useAppleWallpaper,
+} from "@/components/apple-liquid-glass";
 import { ScrapbookDecor } from "@/components/scrapbook-decor";
 import {
   StickerCascade,
@@ -15,6 +20,8 @@ import type { Project } from "@/lib/projects";
 
 export function ProjectReel({ projects }: { projects: Project[] }) {
   const { skin } = useSkin();
+  const { wallpaper, wallpaperSrc } = useAppleWallpaper();
+  const [projFilter, setProjFilter] = useState<"featured" | "systems" | "web" | "all">("featured");
   const viewport = useRef<HTMLElement>(null);
   const reel = useRef<HTMLDivElement>(null);
 
@@ -153,22 +160,74 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
   }
 
   if (skin.id === "ios16") {
-    return (
-      <div className="ios-sub-wrapper">
-        <main id="main-content" className="ios-sub-container">
-          <header className="ios-large-header">
-            <span className="ios-section-eyebrow">LIBRARY · {projects.length} APPS</span>
-            <h1 className="ios-large-title">Projects</h1>
-          </header>
+    const filteredProjects =
+      projFilter === "featured"
+        ? projects.slice(0, 8)
+        : projFilter === "systems"
+          ? projects.filter((p) =>
+              p.technologies.some((t) =>
+                /rust|c\+\+|go|c\b|ebpf|linux|os|raft/i.test(t),
+              ),
+            )
+          : projFilter === "web"
+            ? projects.filter((p) =>
+                p.technologies.some((t) =>
+                  /react|next|typescript|python|ai|pytorch/i.test(t),
+                ),
+              )
+            : projects;
 
-          <div className="ios-section-label">ALL PROJECTS</div>
-          <div className="ios-grouped-card">
-            {projects.map((project) => (
+    return (
+      <AppleLiquidGlassStage
+        as="main"
+        id="main-content"
+        className="apple-sub-stage is-projects-stage"
+        refractionTrigger={`${wallpaper}-${projFilter}`}
+      >
+        <img src={wallpaperSrc} alt="" className="apple-wallpaper-bg" />
+        <div className="apple-ambient-scrim" aria-hidden="true" />
+
+        <header className="ios-large-header apple-sub-header">
+          <span className="ios-section-eyebrow">
+            APP STORE · {projects.length} PROJECTS
+          </span>
+          <h1 className="ios-large-title">Projects</h1>
+        </header>
+
+        <section
+          data-liquid-glass="true"
+          data-config={APPLE_GLASS_CARD_CONFIG}
+          className="apple-glass apple-sub-card"
+        >
+          <div className="apple-segmented apple-proj-seg" role="tablist">
+            {(
+              [
+                { id: "featured", label: "Featured (8)" },
+                { id: "systems", label: "Systems & OS" },
+                { id: "web", label: "Web & AI" },
+                { id: "all", label: `All (${projects.length})` },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={projFilter === tab.id}
+                className={`apple-seg-btn${projFilter === tab.id ? " is-active" : ""}`}
+                onClick={() => setProjFilter(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="apple-proj-grid">
+            {filteredProjects.map((project) => (
               <Link
                 key={project.slug}
                 id={project.slug}
                 href={`/projects/${project.slug}`}
-                className="ios-table-row"
+                className="ios-table-row apple-proj-item"
               >
                 <div className="ios-app-thumb">
                   <VisualMedia
@@ -188,8 +247,8 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
               </Link>
             ))}
           </div>
-        </main>
-      </div>
+        </section>
+      </AppleLiquidGlassStage>
     );
   }
 

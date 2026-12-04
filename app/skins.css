@@ -2705,151 +2705,298 @@ html[data-skin="scrapbook"] .reading-page .project-study-body {
    SKIN #04: iOS 16 (Dynamic Island, Widgets, Grouped Tables & Glass Dock)
    ========================================================================== */
 html[data-skin="ios16"],
-html[data-skin="ios16"] body,
-html[data-skin="ios16"] .site-shell:not(.is-terminal) {
-  background-color: #f2f2f7;
-  color: #000000;
-  --background: #f2f2f7;
-  --foreground: #000000;
+html[data-skin="ios16"] body {
+  background: #0d1117;
+  color: #ffffff;
+  --background: #0d1117;
+  --foreground: #ffffff;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Apple Liquid Glass Tab Bar */
+html[data-skin="ios16"] .site-shell:not(.is-terminal) {
+  background:
+    linear-gradient(180deg, rgba(12, 16, 26, 0.44) 0%, rgba(12, 16, 26, 0.62) 100%),
+    url("/ios16/wallpaper-sunset.webp") center / cover fixed no-repeat;
+  color: #ffffff;
+}
+
+html[data-skin="ios16"][data-apple-wallpaper="tahoe"] .site-shell:not(.is-terminal) {
+  background:
+    linear-gradient(180deg, rgba(12, 16, 26, 0.36) 0%, rgba(12, 16, 26, 0.56) 100%),
+    url("/ios16/wallpaper-tahoe.webp") center / cover fixed no-repeat;
+}
+
+html[data-skin="ios16"] .site-shell.is-home {
+  height: auto !important;
+  min-height: 100svh !important;
+  overflow: visible !important;
+  background: transparent;
+}
+
+html[data-skin="ios16"] .is-home .site-body {
+  height: auto !important;
+  min-height: 100svh !important;
+}
+
+@media (min-width: 1024px) {
+  html[data-skin="ios16"] body {
+    overflow-x: hidden;
+  }
+
+  html[data-skin="ios16"] .site-shell.is-home {
+    height: 100svh !important;
+    max-height: 100svh !important;
+    overflow: hidden !important;
+  }
+
+  html[data-skin="ios16"] .is-home .site-body {
+    height: 100svh !important;
+    overflow: hidden !important;
+  }
+}
+
+/* Remove solid top fade bar from globals.css */
+html[data-skin="ios16"] .desktop-nav::before {
+  content: none;
+  display: none;
+}
+
+/* Apple Liquid Glass Floating Navigation Bar */
 html[data-skin="ios16"] .desktop-nav {
-  top: 14px;
+  top: 10px;
   gap: 3px;
-  padding: 4px;
+  padding: 3px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.54);
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(20, 24, 34, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.26);
   box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(32px) saturate(180%);
-  -webkit-backdrop-filter: blur(32px) saturate(180%);
+    0 12px 32px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
 }
 
 html[data-skin="ios16"] .desktop-nav a {
-  padding: 6px 14px;
+  padding: 5px 13px;
   border-radius: 9999px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   letter-spacing: -0.01em;
-  color: rgba(60, 60, 67, 0.85);
+  color: rgba(255, 255, 255, 0.86);
 }
 
 html[data-skin="ios16"] .desktop-nav a:hover {
-  color: #000000;
-  background: rgba(0, 0, 0, 0.04);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
 }
 
 html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
-  background: #ffffff;
-  color: #007aff;
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
   font-weight: 600;
-  box-shadow:
-    0 3px 8px rgba(0, 0, 0, 0.12),
-    0 1px 1px rgba(0, 0, 0, 0.04);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 /* ==========================================================================
-   APPLE LIQUID GLASS PORTFOLIO STAGE (Full-Bleed Optical WebGL Glass)
+   APPLE LIQUID GLASS PORTFOLIO STAGE (Non-Scrollable macOS Desktop on >= 1024px)
    ========================================================================== */
 .apple-stage {
   position: relative;
   min-height: 100svh;
   width: 100%;
-  padding: 78px 20px 104px;
+  padding: 72px 16px 88px;
   box-sizing: border-box;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 22px;
-  max-width: 1040px;
-  margin: 0 auto;
+  gap: 16px;
   align-content: start;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
 }
 
-@media (min-width: 860px) {
+@media (min-width: 1024px) {
   .apple-stage {
-    grid-template-columns: 1.2fr 1fr;
-    gap: 24px;
-    padding: 84px 28px 112px;
+    height: 100svh;
+    min-height: 100svh;
+    max-height: 100svh;
+    overflow: hidden;
+    padding: 46px max(24px, calc((100vw - 1220px) / 2)) 56px;
+    grid-template-columns:
+      minmax(0, 212px)
+      minmax(0, 212px)
+      minmax(0, 396px)
+      minmax(0, 356px);
+    grid-template-rows: auto 144px 96px 106px auto auto;
+    gap: clamp(6px, 0.85vh, 10px) 14px;
+    align-content: start;
   }
 
-  .apple-island-bar,
+  .apple-island-bar {
+    grid-column: 1 / 5;
+    grid-row: 1;
+    justify-self: center;
+  }
+
+  /* Left: Image 1 Constellation (tightly packed under World Clocks!) */
+  .apple-world-clocks {
+    grid-column: 1 / 3;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .apple-cal-widget {
+    grid-column: 1 / 2;
+    grid-row: 3 / 5;
+    align-self: stretch;
+  }
+
+  .apple-reminders-widget {
+    grid-column: 2 / 3;
+    grid-row: 3 / 5;
+    align-self: stretch;
+  }
+
+  .apple-weather-hero {
+    grid-column: 1 / 3;
+    grid-row: 5;
+    align-self: start;
+  }
+
+  /* Center: Apps Launchpad (rows 2..3) + Segmented Detailed Work (rows 4..5) */
+  .apple-apps-panel {
+    grid-column: 3 / 4;
+    grid-row: 2 / 4;
+    align-self: start;
+  }
+
+  .apple-table-panel {
+    grid-column: 3 / 4;
+    grid-row: 4 / 6;
+    align-self: start;
+  }
+
+  /* Right: macOS Tahoe Control Center */
+  .apple-cc-widget {
+    grid-column: 4 / 5;
+    grid-row: 2 / 6;
+    align-self: start;
+    justify-content: flex-start;
+  }
+
+  /* Bottom: Floating Liquid Glass Dock (sits visibly cleanly above Theme Wheel) */
   .apple-dock {
-    grid-column: span 2;
+    grid-column: 1 / 5;
+    grid-row: 6;
+    justify-self: center;
+  }
+
+  /* Compact desktop vertical tuning (higher specificity so base rules below don't override) */
+  .apple-stage .apple-island-bar {
+    padding: 6px 14px;
+  }
+
+  .apple-stage .apple-world-clocks {
+    padding: 10px 14px;
+  }
+
+  .apple-stage .apple-dial-svg {
+    width: 50px;
+    height: 50px;
+  }
+
+  .apple-stage .apple-cal-widget,
+  .apple-stage .apple-reminders-widget {
+    padding: 10px 13px;
+    gap: 4px;
+  }
+
+  .apple-stage .apple-cal-day {
+    height: 19px;
+    font-size: 11px;
+  }
+
+  .apple-stage .apple-weather-hero {
+    padding: 11px 14px;
+    gap: 5px;
+  }
+
+  .apple-stage .apple-wh-big {
+    font-size: clamp(1.8rem, 3vw, 2.2rem);
+  }
+
+  .apple-stage .apple-wh-bio {
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+
+  .apple-stage .apple-wh-hourly {
+    padding-top: 5px;
+  }
+
+  .apple-stage .apple-apps-panel,
+  .apple-stage .apple-table-panel,
+  .apple-stage .apple-cc-widget {
+    padding: 11px 14px;
+    gap: 8px;
+  }
+
+  .apple-stage .apple-dt-content {
+    padding: 7px 6px 7px 0;
+  }
+
+  .apple-stage .apple-squircle {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .apple-stage .apple-dock {
+    padding: 7px 14px;
+    margin-top: 2px;
+  }
+
+  .apple-stage .apple-dock-btn .apple-squircle {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
   }
 }
 
 .apple-wallpaper-bg {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   z-index: 0;
   pointer-events: none;
 }
 
 .apple-ambient-scrim {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(circle at 25% 20%, rgba(15, 23, 42, 0.22), rgba(10, 14, 24, 0.48));
+  background: linear-gradient(180deg, rgba(8, 10, 18, 0.24) 0%, rgba(8, 10, 18, 0.42) 100%);
 }
 
-.apple-ambient-type {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  opacity: 0.42;
-  user-select: none;
-}
-
-.apple-hello-word {
-  font-size: clamp(6rem, 20vw, 15rem);
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: -0.06em;
-  line-height: 0.88;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.apple-ambient-type small {
-  margin-top: 14px;
-  font-size: clamp(0.95rem, 2vw, 1.35rem);
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-/* Base Liquid Glass Surface (Optical CSS Fallback -> Transparent WebGL Target) */
+/* Base Liquid Glass Surface (Smoked Optical Fallback -> Pure WebGL Canvas Target) */
 .apple-glass {
   position: relative;
   z-index: 2;
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(20, 24, 34, 0.34);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    0 20px 50px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
   color: #ffffff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
-.apple-stage[data-glass-ready="true"] .apple-glass {
+.apple-stage[data-glass-ready="true"] .apple-glass,
+.apple-sub-stage[data-glass-ready="true"] .apple-glass {
   background: transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -2857,27 +3004,28 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   box-shadow: none;
 }
 
-/* 1. Dynamic Island / macOS Menu Status Pill */
+/* 1. macOS Menu / Dynamic Island Capsule */
 .apple-island-bar {
   justify-self: center;
-  width: min(100%, 560px);
-  border-radius: 26px;
-  padding: 10px 18px;
+  width: min(100%, 660px);
+  border-radius: 22px;
+  padding: 8px 16px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   cursor: pointer;
 }
 
 .apple-island-bar.is-expanded {
-  width: min(100%, 680px);
+  width: min(100%, 760px);
 }
 
-.apple-island-time {
-  font-size: 14px;
+.apple-island-brand {
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   color: #ffffff;
 }
 
@@ -2885,9 +3033,9 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(0, 0, 0, 0.52);
+  background: rgba(0, 0, 0, 0.56);
   color: #ffffff;
-  padding: 6px 14px;
+  padding: 5px 12px;
   border-radius: 9999px;
   font-size: 12px;
   font-weight: 500;
@@ -2904,74 +3052,245 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 320px;
+  max-width: 340px;
+}
+
+.apple-island-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.apple-island-time {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffffff;
 }
 
 .apple-status-svg {
-  width: 68px;
-  height: 12px;
+  width: 58px;
+  height: 11px;
   filter: brightness(0) invert(1);
 }
 
-/* 2. Hero Identity Glass Widget */
-.apple-hero-widget {
+/* 2. World Clocks Widget (Image 1 Top Wide Card — 4 Analog Clocks, Draggable) */
+.apple-world-clocks {
   border-radius: 28px;
-  padding: 28px;
+  padding: 18px 20px;
+  cursor: grab;
+}
+
+.apple-world-clocks:active {
+  cursor: grabbing;
+}
+
+.apple-clocks-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.apple-clock-dial {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.apple-dial-svg {
+  width: 66px;
+  height: 66px;
+}
+
+.apple-clock-dial strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.apple-clock-dial span {
+  font-size: 10.5px;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: pre-line;
+}
+
+/* 3. Calendar Square Widget (Image 1 Mid-Left) */
+.apple-cal-widget {
+  border-radius: 28px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.apple-cal-month {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.apple-cal-weekdays,
+.apple-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  gap: 3px 2px;
+}
+
+.apple-cal-weekdays span {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.apple-cal-day {
+  font-size: 12px;
+  font-weight: 500;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.apple-cal-day.is-today {
+  background: #ffffff;
+  color: #111827;
+  font-weight: 700;
+  text-shadow: none;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.45);
+}
+
+/* 4. Reminders Square Widget (Image 1 Mid-Right) */
+.apple-reminders-widget {
+  border-radius: 28px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.apple-rem-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.apple-rem-head span {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.apple-rem-head strong {
+  font-size: 24px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.apple-rem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.apple-rem-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 0;
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.22);
+  text-decoration: none;
+  color: #ffffff;
+  transition: opacity 0.15s ease;
+}
+
+.apple-rem-item:last-child {
+  border-bottom: none;
+}
+
+.apple-rem-item:hover {
+  opacity: 0.78;
+}
+
+.apple-rem-circle {
+  width: 17px;
+  height: 17px;
+  border-radius: 9999px;
+  border: 1.6px solid rgba(255, 255, 255, 0.65);
+  flex-shrink: 0;
+}
+
+.apple-rem-title {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 5. Weather-Style Wide Identity & Telemetry Card (Image 1 Bottom Card) */
+.apple-weather-hero {
+  border-radius: 28px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.apple-wh-top {
+  display: flex;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
 }
 
-.apple-widget-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.apple-accent-pill {
-  font-size: 11.5px;
+.apple-wh-loc {
+  font-size: 14px;
   font-weight: 600;
   color: #ffffff;
-  padding: 4px 11px;
-  border-radius: 9999px;
 }
 
-.apple-meta-text {
-  font-size: 12px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.apple-hero-title {
-  margin: 4px 0 0;
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
-  font-weight: 700;
+.apple-wh-big {
+  font-size: clamp(2.4rem, 4.5vw, 3.15rem);
+  font-weight: 400;
   letter-spacing: -0.04em;
   line-height: 1.02;
   color: #ffffff;
+  margin-top: 2px;
 }
 
-.apple-hero-sub {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.apple-hero-desc {
-  margin: 2px 0 8px;
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.84);
-}
-
-.apple-hero-actions {
+.apple-wh-right {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  text-align: right;
+}
+
+.apple-wh-cond {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.apple-wh-hl {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.apple-wh-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 .apple-cta-primary,
@@ -2979,22 +3298,18 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 9px 18px;
+  padding: 6px 14px;
   border-radius: 9999px;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
   text-decoration: none;
-  transition: transform 0.16s ease;
-}
-
-.apple-cta-primary {
   color: #ffffff;
+  transition: transform 0.15s ease;
 }
 
 .apple-cta-secondary {
-  background: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-  border: 0.5px solid rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.18);
+  border: 0.5px solid rgba(255, 255, 255, 0.34);
 }
 
 .apple-cta-primary:hover,
@@ -3002,13 +3317,54 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   transform: translateY(-1px);
 }
 
-/* 3. macOS Control Center Liquid Glass Widget */
+.apple-wh-bio {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.apple-wh-hourly {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 0.5px solid rgba(255, 255, 255, 0.2);
+}
+
+.apple-wh-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+
+.apple-wh-slot span {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.apple-wh-slot small {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.apple-wh-slot strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* 6. macOS Tahoe Control Center Widget (Image 2 Inspired with Authentic White-Fill Pill Sliders) */
 .apple-cc-widget {
   border-radius: 28px;
   padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 14px;
 }
 
 .apple-cc-top-grid {
@@ -3031,6 +3387,17 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.14);
   border: 0.5px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  text-align: left;
+}
+
+.apple-cc-capsule.is-clickable {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.apple-cc-capsule.is-clickable:hover {
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .apple-cc-circle-icon {
@@ -3110,27 +3477,81 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   font-weight: 600;
 }
 
-.apple-cc-slider-card {
-  padding: 10px 14px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 0.5px solid rgba(255, 255, 255, 0.24);
+/* Custom Apple White-Fill Capsule Slider */
+.apple-cc-slider-wrap {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
-.apple-cc-slider-head {
+.apple-cc-slider-label {
   display: flex;
   justify-content: space-between;
   font-size: 11.5px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.9);
+  padding: 0 4px;
 }
 
-.apple-cc-range {
+.apple-pill-slider {
+  position: relative;
+  height: 28px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 0.5px solid rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+}
+
+.apple-pill-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.88);
+  pointer-events: none;
+}
+
+.apple-pill-knob {
+  position: absolute;
+  top: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+.apple-pill-icon-left {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(28, 28, 30, 0.75);
+  pointer-events: none;
+  z-index: 2;
+  display: inline-flex;
+}
+
+.apple-pill-icon-right {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+  z-index: 2;
+  display: inline-flex;
+}
+
+.apple-pill-input {
+  position: relative;
+  z-index: 3;
   width: 100%;
-  accent-color: #ffffff;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
   cursor: pointer;
 }
 
@@ -3142,8 +3563,8 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
 }
 
 .apple-cc-round-btn {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 9999px;
   border: 0.5px solid rgba(255, 255, 255, 0.3);
   background: rgba(255, 255, 255, 0.16);
@@ -3161,80 +3582,49 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   background: rgba(255, 255, 255, 0.28);
 }
 
-/* 4. Draggable World Clocks Glass Widget (Image 1 Inspired) */
-.apple-clocks-widget {
-  border-radius: 28px;
-  padding: 20px 22px;
+.apple-widget-top {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
-  cursor: grab;
-}
-
-.apple-clocks-widget:active {
-  cursor: grabbing;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .apple-kicker {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.75);
 }
 
-.apple-clocks-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+.apple-meta-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
 }
 
-.apple-clock-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 4px;
-}
-
-.apple-clock-svg {
-  width: 66px;
-  height: 66px;
-}
-
-.apple-clock-item strong {
-  font-size: 13px;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.apple-clock-item span {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.74);
-}
-
-/* 5. Apple Squircle App Grid */
+/* 7. Apple Squircle App Grid */
 .apple-apps-panel {
   border-radius: 28px;
-  padding: 22px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .apple-app-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px 12px;
+  gap: 14px 10px;
 }
 
 .apple-app-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   text-decoration: none;
   color: #ffffff;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
   text-align: center;
   transition: transform 0.16s ease;
@@ -3245,8 +3635,8 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
 }
 
 .apple-squircle {
-  width: 58px;
-  height: 58px;
+  width: 54px;
+  height: 54px;
   border-radius: 14px;
   display: flex;
   align-items: center;
@@ -3264,10 +3654,10 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
 .apple-squircle.is-yellow { background: linear-gradient(180deg, #ffd426 0%, #f5b400 100%); color: #1c1917; }
 .apple-squircle.is-teal { background: linear-gradient(180deg, #5ac8fa 0%, #32ade6 100%); }
 
-/* 6. Reminders / DetailedTableView Panel */
+/* 8. Reminders / DetailedTableView Panel */
 .apple-table-panel {
   border-radius: 28px;
-  padding: 22px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -3384,7 +3774,7 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   border-radius: 9999px;
 }
 
-/* 6. Floating Liquid Glass Dock */
+/* 9. Floating Liquid Glass Dock */
 .apple-dock {
   justify-self: center;
   border-radius: 34px;
@@ -3997,40 +4387,41 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
 
 .ios-table-group,
 .ios-grouped-card {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.76);
+  background: rgba(18, 22, 32, 0.44);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  border-radius: 16px;
+    0 20px 50px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  border-radius: 22px;
   overflow: hidden;
+  color: #ffffff;
 }
 
 .ios-table-row {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 11px 14px;
+  padding: 12px 16px;
   text-decoration: none;
-  color: #000000;
+  color: #ffffff;
   position: relative;
   transition: background-color 0.15s ease;
 }
 
 .ios-table-row:hover {
-  background: rgba(118, 118, 128, 0.08);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .ios-table-row + .ios-table-row::before {
   content: "";
   position: absolute;
   top: 0;
-  left: 56px;
+  left: 58px;
   right: 0;
   height: 0.5px;
-  background: rgba(60, 60, 67, 0.24);
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .ios-row-icon {
@@ -4049,26 +4440,26 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
 }
 
 .ios-row-title {
   font-size: 15.5px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.02em;
-  color: #000000;
+  color: #ffffff;
 }
 
 .ios-row-desc {
-  font-size: 12px;
-  color: rgba(60, 60, 67, 0.65);
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.72);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .ios-row-chevron {
-  color: rgba(60, 60, 67, 0.36);
+  color: rgba(255, 255, 255, 0.48);
   flex-shrink: 0;
 }
 
@@ -4077,15 +4468,16 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 14px;
+  padding: 16px;
 }
 
 .ios-skill-chip {
-  background: #f2f2f7;
-  color: #000000;
+  background: rgba(255, 255, 255, 0.16);
+  border: 0.5px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
   font-size: 12.5px;
   font-weight: 500;
-  padding: 5px 11px;
+  padding: 5px 12px;
   border-radius: 9999px;
 }
 
@@ -4138,9 +4530,9 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   min-height: 100svh;
   width: 100%;
   background:
-    linear-gradient(180deg, rgba(242, 242, 247, 0.72) 0%, rgba(242, 242, 247, 0.88) 100%),
-    url("/ios16/wallpaper.webp") center / cover fixed no-repeat;
-  color: #000000;
+    linear-gradient(180deg, rgba(12, 16, 26, 0.42) 0%, rgba(12, 16, 26, 0.62) 100%),
+    url("/ios16/wallpaper-sunset.webp") center / cover fixed no-repeat;
+  color: #ffffff;
   padding: 84px 18px 96px;
   box-sizing: border-box;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
@@ -4151,7 +4543,7 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .ios-large-header {
@@ -4162,45 +4554,309 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   display: block;
   font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  color: rgba(60, 60, 67, 0.6);
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .ios-large-title {
   margin: 2px 0 0;
-  font-size: clamp(2rem, 4.5vw, 2.5rem);
+  font-size: clamp(2.1rem, 4.5vw, 2.75rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: #000000;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
 }
 
 .ios-section-label {
   font-size: 12px;
-  font-weight: 500;
-  color: rgba(60, 60, 67, 0.6);
-  padding: 14px 14px 4px;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  padding: 16px 14px 4px;
+  letter-spacing: 0.05em;
+}
+
+/* Apple Liquid Glass Subpage Stage (WebGL Powered + Non-Scrolling Desktop Fit) */
+.apple-sub-stage {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  padding: 68px 20px 76px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-content: start;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+}
+
+.apple-sub-header {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  width: 100%;
+  justify-self: center;
+  margin-bottom: 2px;
+}
+
+.apple-sub-card {
+  border-radius: 26px;
+  padding: 18px 20px;
+  width: 100%;
+  box-sizing: border-box;
+  justify-self: center;
+}
+
+.apple-dt-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.apple-resume-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.apple-sub-card .ios-section-label {
+  padding: 8px 12px 2px;
+  font-size: 11px;
+}
+
+.apple-sub-card .ios-grouped-chips {
+  padding: 6px 12px 10px;
+  gap: 6px;
+}
+
+.apple-sub-card .ios-skill-chip {
+  padding: 4px 10px;
+  font-size: 11.5px;
+}
+
+.apple-resume-block + .apple-resume-block {
+  margin-top: 4px;
+  border-top: 0.5px solid rgba(255, 255, 255, 0.16);
+}
+
+.apple-resume-list {
+  padding: 4px 12px 8px;
+}
+
+.apple-resume-entry {
+  margin-bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.apple-resume-entry:last-child {
+  margin-bottom: 0;
+}
+
+.apple-resume-entry strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.apple-resume-meta {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.apple-resume-desc {
+  margin: 1px 0 0 !important;
+  font-size: 11.5px;
+  line-height: 1.38;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.apple-proj-seg {
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 12px;
+}
+
+.apple-proj-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+.apple-proj-item {
+  border-radius: 14px;
+}
+
+.apple-proj-grid .ios-table-row + .ios-table-row::before {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  html[data-skin="ios16"] .gallery-page {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .apple-sub-stage {
+    height: 100svh;
+    min-height: 100svh;
+    max-height: 100svh;
+    overflow: hidden;
+    padding: 58px max(24px, calc((100vw - 1220px) / 2)) 64px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px 16px;
+    align-content: start;
+  }
+
+  .apple-sub-stage.is-2col-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .apple-sub-stage.is-misc-stage {
+    grid-template-columns: 1.35fr 0.85fr;
+  }
+
+  .apple-sub-stage.is-misc-stage .apple-sub-header {
+    grid-column: 1 / 3;
+  }
+
+  .apple-sub-stage.is-misc-stage > section:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .apple-sub-stage.is-misc-stage > section:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .apple-inner-scroll {
+    max-height: calc(100svh - 230px);
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .apple-sub-stage.is-3col-stage {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .apple-sub-stage.is-2col-stage .apple-sub-header {
+    grid-column: 1 / 3;
+  }
+
+  .apple-sub-stage.is-3col-stage .apple-sub-header {
+    grid-column: 1 / 4;
+  }
+
+  .apple-sub-stage.is-2col-stage > section:nth-of-type(1),
+  .apple-sub-stage.is-3col-stage > section:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .apple-sub-stage.is-2col-stage > section:nth-of-type(2),
+  .apple-sub-stage.is-3col-stage > section:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .apple-sub-stage.is-3col-stage > section:nth-of-type(3) {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .apple-proj-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 14px;
+    max-height: calc(100svh - 270px);
+    overflow-y: auto;
+  }
+
+  .apple-sub-stage.is-gallery-stage {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    align-content: start;
+  }
+
+  .apple-sub-stage.is-gallery-stage .apple-sub-header {
+    grid-column: 1 / 5;
+  }
+}
+
+html[data-skin="ios16"] .gallery-page > .gallery-heading {
+  display: none;
+}
+
+.apple-gallery-card {
+  margin: 0;
+  border-radius: 22px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.apple-gallery-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10 !important;
+  border-radius: 14px;
+  overflow: hidden;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.apple-gallery-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+.apple-gallery-caption strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.apple-gallery-caption span {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .ios-app-thumb {
+  position: relative;
   width: 48px;
   height: 48px;
-  border-radius: 11px;
+  border-radius: 12px;
   overflow: hidden;
   flex-shrink: 0;
-  background: #e5e5ea;
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .ios-contact-card {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: rgba(18, 22, 32, 0.44);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  border-radius: 18px;
-  padding: 18px;
+    0 20px 50px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  border-radius: 22px;
+  padding: 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -4212,7 +4868,8 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   width: 52px;
   height: 52px;
   border-radius: 9999px;
-  background: linear-gradient(135deg, #8e8e93 0%, #636366 100%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.14));
+  border: 1px solid rgba(255, 255, 255, 0.38);
   color: #ffffff;
   font-weight: 700;
   font-size: 18px;
@@ -4230,12 +4887,12 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
 
 .ios-contact-meta strong {
   font-size: 17px;
-  color: #000000;
+  color: #ffffff;
 }
 
 .ios-contact-meta span {
   font-size: 12.5px;
-  color: rgba(60, 60, 67, 0.65);
+  color: rgba(255, 255, 255, 0.74);
 }
 
 .ios-contact-actions {
@@ -4250,23 +4907,25 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   gap: 5px;
   padding: 6px 14px;
   border-radius: 9999px;
-  background: #e5e5ea;
-  color: #007aff;
+  background: rgba(255, 255, 255, 0.18);
+  border: 0.5px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
 }
 
 .ios-pill-cta.is-blue {
-  background: #007aff;
+  background: #0a84ff;
+  border-color: transparent;
   color: #ffffff;
 }
 
 .ios-grouped-prose {
-  padding: 16px 18px;
+  padding: 18px 20px;
   font-size: 14.5px;
-  line-height: 1.6;
-  color: #000000;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .ios-grouped-prose p {
@@ -4282,24 +4941,28 @@ html[data-skin="ios16"] .desktop-nav a[aria-current="page"] {
   text-align: center;
   font-size: 13px;
   font-weight: 600;
-  color: rgba(60, 60, 67, 0.55);
+  color: rgba(255, 255, 255, 0.65);
 }
 
-/* iOS 16 Overrides for Article / Project-Study / Gallery Routes */
+/* Apple Liquid Glass Overrides for Article / Project-Study / Gallery Routes */
 html[data-skin="ios16"] .reading-page .page-heading,
 html[data-skin="ios16"] .reading-page .article-heading,
 html[data-skin="ios16"] .reading-page .project-study-heading,
 html[data-skin="ios16"] .gallery-page .gallery-heading {
-  background: #ffffff;
-  color: #000000;
-  border: none;
-  border-radius: 14px;
+  background: rgba(18, 22, 32, 0.44);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  border-radius: 22px;
 }
 
 html[data-skin="ios16"] .reading-page .page-heading h1,
 html[data-skin="ios16"] .reading-page .article-heading h1,
-html[data-skin="ios16"] .reading-page .project-study-heading h1 {
-  color: #000000;
+html[data-skin="ios16"] .reading-page .project-study-heading h1,
+html[data-skin="ios16"] .gallery-page .gallery-heading h1 {
+  color: #ffffff;
   letter-spacing: -0.03em;
 }
 
@@ -4308,22 +4971,27 @@ html[data-skin="ios16"] .reading-page .article-heading .eyebrow,
 html[data-skin="ios16"] .reading-page .project-study-heading p,
 html[data-skin="ios16"] .gallery-page .gallery-intro,
 html[data-skin="ios16"] .gallery-page .gallery-description {
-  color: rgba(60, 60, 67, 0.72);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 html[data-skin="ios16"] .reading-page .article-body,
 html[data-skin="ios16"] .reading-page .prose,
 html[data-skin="ios16"] .reading-page .project-study-body {
-  background: #ffffff;
-  color: #000000;
-  border: none;
-  border-radius: 14px;
+  background: rgba(18, 22, 32, 0.52);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.92);
+  border-radius: 22px;
+  --foreground: #ffffff;
 }
 
 html[data-skin="ios16"] .reading-page .project-study-image,
 html[data-skin="ios16"] .gallery-page .gallery-grid figure,
 html[data-skin="ios16"] .gallery-page .gallery-item {
-  border-radius: 14px;
+  border-radius: 22px;
   overflow: hidden;
-  background: #ffffff;
+  background: rgba(18, 22, 32, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(24px);
 }
