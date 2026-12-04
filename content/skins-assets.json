@@ -1,0 +1,502 @@
+{
+  "neoclassical": {
+    "strip": "/skins/neoclassical/strip.webp",
+    "hero": "/skins/neoclassical/poster-1.webp",
+    "posters": [
+      "/skins/neoclassical/poster-1.webp",
+      "/skins/neoclassical/poster-2.webp",
+      "/skins/neoclassical/poster-3.webp",
+      "/skins/neoclassical/poster-4.webp"
+    ]
+  },
+  "baroque": {
+    "strip": "/skins/baroque/strip.webp",
+    "hero": "/skins/baroque/poster-1.webp",
+    "posters": [
+      "/skins/baroque/poster-1.webp",
+      "/skins/baroque/poster-2.webp",
+      "/skins/baroque/poster-3.webp",
+      "/skins/baroque/poster-4.webp"
+    ]
+  },
+  "aurora": {
+    "strip": "/skins/aurora/strip.webp",
+    "hero": "/skins/aurora/poster-1.webp",
+    "posters": [
+      "/skins/aurora/poster-1.webp",
+      "/skins/aurora/poster-2.webp",
+      "/skins/aurora/poster-3.webp",
+      "/skins/aurora/poster-4.webp"
+    ]
+  },
+  "ethereal": {
+    "strip": "/skins/ethereal/strip.webp",
+    "hero": "/skins/ethereal/poster-1.webp",
+    "posters": [
+      "/skins/ethereal/poster-1.webp",
+      "/skins/ethereal/poster-2.webp",
+      "/skins/ethereal/poster-3.webp",
+      "/skins/ethereal/poster-4.webp"
+    ]
+  },
+  "filigree": {
+    "strip": "/skins/filigree/strip.webp",
+    "hero": "/skins/filigree/poster-1.webp",
+    "posters": [
+      "/skins/filigree/poster-1.webp",
+      "/skins/filigree/poster-2.webp",
+      "/skins/filigree/poster-3.webp",
+      "/skins/filigree/poster-4.webp"
+    ]
+  },
+  "acanthus": {
+    "strip": "/skins/acanthus/strip.webp",
+    "hero": "/skins/acanthus/poster-1.webp",
+    "posters": [
+      "/skins/acanthus/poster-1.webp",
+      "/skins/acanthus/poster-2.webp",
+      "/skins/acanthus/poster-3.webp",
+      "/skins/acanthus/poster-4.webp"
+    ]
+  },
+  "anthropomorphic": {
+    "strip": "/skins/anthropomorphic/strip.webp",
+    "hero": "/skins/anthropomorphic/poster-1.webp",
+    "posters": [
+      "/skins/anthropomorphic/poster-1.webp",
+      "/skins/anthropomorphic/poster-2.webp",
+      "/skins/anthropomorphic/poster-3.webp",
+      "/skins/anthropomorphic/poster-4.webp"
+    ]
+  },
+  "pixel-art": {
+    "strip": "/skins/pixel-art/strip.webp",
+    "hero": "/skins/pixel-art/poster-1.webp",
+    "posters": [
+      "/skins/pixel-art/poster-1.webp",
+      "/skins/pixel-art/poster-2.webp",
+      "/skins/pixel-art/poster-3.webp",
+      "/skins/pixel-art/poster-4.webp"
+    ]
+  },
+  "conceptual-sketch": {
+    "strip": "/skins/conceptual-sketch/strip.webp",
+    "hero": "/skins/conceptual-sketch/poster-1.webp",
+    "posters": [
+      "/skins/conceptual-sketch/poster-1.webp",
+      "/skins/conceptual-sketch/poster-2.webp",
+      "/skins/conceptual-sketch/poster-3.webp",
+      "/skins/conceptual-sketch/poster-4.webp"
+    ]
+  },
+  "luxury-typography": {
+    "strip": "/skins/luxury-typography/strip.webp",
+    "hero": "/skins/luxury-typography/poster-1.webp",
+    "posters": [
+      "/skins/luxury-typography/poster-1.webp",
+      "/skins/luxury-typography/poster-2.webp",
+      "/skins/luxury-typography/poster-3.webp",
+      "/skins/luxury-typography/poster-4.webp"
+    ]
+  },
+  "japandi": {
+    "strip": "/skins/japandi/strip.webp",
+    "hero": "/skins/japandi/poster-1.webp",
+    "posters": [
+      "/skins/japandi/poster-1.webp",
+      "/skins/japandi/poster-2.webp",
+      "/skins/japandi/poster-3.webp",
+      "/skins/japandi/poster-4.webp"
+    ]
+  },
+  "memphis": {
+    "strip": "/skins/memphis/strip.webp",
+    "hero": "/skins/memphis/poster-1.webp",
+    "posters": [
+      "/skins/memphis/poster-1.webp",
+      "/skins/memphis/poster-2.webp",
+      "/skins/memphis/poster-3.webp",
+      "/skins/memphis/poster-4.webp"
+    ]
+  },
+  "bohemian": {
+    "strip": "/skins/bohemian/strip.webp",
+    "hero": "/skins/bohemian/poster-1.webp",
+    "posters": [
+      "/skins/bohemian/poster-1.webp",
+      "/skins/bohemian/poster-2.webp",
+      "/skins/bohemian/poster-3.webp",
+      "/skins/bohemian/poster-4.webp"
+    ]
+  },
+  "shabby-chic": {
+    "strip": "/skins/shabby-chic/strip.webp",
+    "hero": "/skins/shabby-chic/poster-1.webp",
+    "posters": [
+      "/skins/shabby-chic/poster-1.webp",
+      "/skins/shabby-chic/poster-2.webp",
+      "/skins/shabby-chic/poster-3.webp",
+      "/skins/shabby-chic/poster-4.webp"
+    ]
+  },
+  "cottagecore": {
+    "strip": "/skins/cottagecore/strip.webp",
+    "hero": "/skins/cottagecore/poster-1.webp",
+    "posters": [
+      "/skins/cottagecore/poster-1.webp",
+      "/skins/cottagecore/poster-2.webp",
+      "/skins/cottagecore/poster-3.webp",
+      "/skins/cottagecore/poster-4.webp"
+    ]
+  },
+  "victorian": {
+    "strip": "/skins/victorian/strip.webp",
+    "hero": "/skins/victorian/poster-1.webp",
+    "posters": [
+      "/skins/victorian/poster-1.webp",
+      "/skins/victorian/poster-2.webp",
+      "/skins/victorian/poster-3.webp",
+      "/skins/victorian/poster-4.webp"
+    ]
+  },
+  "art-deco": {
+    "strip": "/skins/art-deco/strip.webp",
+    "hero": "/skins/art-deco/poster-1.webp",
+    "posters": [
+      "/skins/art-deco/poster-1.webp",
+      "/skins/art-deco/poster-2.webp",
+      "/skins/art-deco/poster-3.webp",
+      "/skins/art-deco/poster-4.webp"
+    ]
+  },
+  "art-nouveau": {
+    "strip": "/skins/art-nouveau/strip.webp",
+    "hero": "/skins/art-nouveau/poster-1.webp",
+    "posters": [
+      "/skins/art-nouveau/poster-1.webp",
+      "/skins/art-nouveau/poster-2.webp",
+      "/skins/art-nouveau/poster-3.webp",
+      "/skins/art-nouveau/poster-4.webp"
+    ]
+  },
+  "mystical-western": {
+    "strip": "/skins/mystical-western/strip.webp",
+    "hero": "/skins/mystical-western/poster-1.webp",
+    "posters": [
+      "/skins/mystical-western/poster-1.webp",
+      "/skins/mystical-western/poster-2.webp",
+      "/skins/mystical-western/poster-3.webp",
+      "/skins/mystical-western/poster-4.webp"
+    ]
+  },
+  "kitsch": {
+    "strip": "/skins/kitsch/strip.webp",
+    "hero": "/skins/kitsch/poster-1.webp",
+    "posters": [
+      "/skins/kitsch/poster-1.webp",
+      "/skins/kitsch/poster-2.webp",
+      "/skins/kitsch/poster-3.webp",
+      "/skins/kitsch/poster-4.webp"
+    ]
+  },
+  "y2k": {
+    "strip": "/skins/y2k/strip.webp",
+    "hero": "/skins/y2k/poster-1.webp",
+    "posters": [
+      "/skins/y2k/poster-1.webp",
+      "/skins/y2k/poster-2.webp",
+      "/skins/y2k/poster-3.webp",
+      "/skins/y2k/poster-4.webp"
+    ]
+  },
+  "bauhaus": {
+    "strip": "/skins/bauhaus/strip.webp",
+    "hero": "/skins/bauhaus/poster-1.webp",
+    "posters": [
+      "/skins/bauhaus/poster-1.webp",
+      "/skins/bauhaus/poster-2.webp",
+      "/skins/bauhaus/poster-3.webp",
+      "/skins/bauhaus/poster-4.webp"
+    ]
+  },
+  "brutalism": {
+    "strip": "/skins/brutalism/strip.webp",
+    "hero": "/skins/brutalism/poster-1.webp",
+    "posters": [
+      "/skins/brutalism/poster-1.webp",
+      "/skins/brutalism/poster-2.webp",
+      "/skins/brutalism/poster-3.webp",
+      "/skins/brutalism/poster-4.webp"
+    ]
+  },
+  "cybercore": {
+    "strip": "/skins/cybercore/strip.webp",
+    "hero": "/skins/cybercore/poster-1.webp",
+    "posters": [
+      "/skins/cybercore/poster-1.webp",
+      "/skins/cybercore/poster-2.webp",
+      "/skins/cybercore/poster-3.webp",
+      "/skins/cybercore/poster-4.webp"
+    ]
+  },
+  "synthwave": {
+    "strip": "/skins/synthwave/strip.webp",
+    "hero": "/skins/synthwave/poster-1.webp",
+    "posters": [
+      "/skins/synthwave/poster-1.webp",
+      "/skins/synthwave/poster-2.webp",
+      "/skins/synthwave/poster-3.webp",
+      "/skins/synthwave/poster-4.webp"
+    ]
+  },
+  "vaporwave": {
+    "strip": "/skins/vaporwave/strip.webp",
+    "hero": "/skins/vaporwave/poster-1.webp",
+    "posters": [
+      "/skins/vaporwave/poster-1.webp",
+      "/skins/vaporwave/poster-2.webp",
+      "/skins/vaporwave/poster-3.webp",
+      "/skins/vaporwave/poster-4.webp"
+    ]
+  },
+  "pop-art": {
+    "strip": "/skins/pop-art/strip.webp",
+    "hero": "/skins/pop-art/poster-1.webp",
+    "posters": [
+      "/skins/pop-art/poster-1.webp",
+      "/skins/pop-art/poster-2.webp",
+      "/skins/pop-art/poster-3.webp",
+      "/skins/pop-art/poster-4.webp"
+    ]
+  },
+  "bento-box": {
+    "strip": "/skins/bento-box/strip.webp",
+    "hero": "/skins/bento-box/poster-1.webp",
+    "posters": [
+      "/skins/bento-box/poster-1.webp",
+      "/skins/bento-box/poster-2.webp",
+      "/skins/bento-box/poster-3.webp",
+      "/skins/bento-box/poster-4.webp"
+    ]
+  },
+  "graffiti": {
+    "strip": "/skins/graffiti/strip.webp",
+    "hero": "/skins/graffiti/poster-1.webp",
+    "posters": [
+      "/skins/graffiti/poster-1.webp",
+      "/skins/graffiti/poster-2.webp",
+      "/skins/graffiti/poster-3.webp",
+      "/skins/graffiti/poster-4.webp"
+    ]
+  },
+  "tenebrism": {
+    "strip": "/skins/tenebrism/strip.webp",
+    "hero": "/skins/tenebrism/poster-1.webp",
+    "posters": [
+      "/skins/tenebrism/poster-1.webp",
+      "/skins/tenebrism/poster-2.webp",
+      "/skins/tenebrism/poster-3.webp",
+      "/skins/tenebrism/poster-4.webp"
+    ]
+  },
+  "gothic": {
+    "strip": "/skins/gothic/strip.webp",
+    "hero": "/skins/gothic/poster-1.webp",
+    "posters": [
+      "/skins/gothic/poster-1.webp",
+      "/skins/gothic/poster-2.webp",
+      "/skins/gothic/poster-3.webp",
+      "/skins/gothic/poster-4.webp"
+    ]
+  },
+  "pointillism": {
+    "strip": "/skins/pointillism/strip.webp",
+    "hero": "/skins/pointillism/poster-1.webp",
+    "posters": [
+      "/skins/pointillism/poster-1.webp",
+      "/skins/pointillism/poster-2.webp",
+      "/skins/pointillism/poster-3.webp",
+      "/skins/pointillism/poster-4.webp"
+    ]
+  },
+  "mixed-media": {
+    "strip": "/skins/mixed-media/strip.webp",
+    "hero": "/skins/mixed-media/poster-1.webp",
+    "posters": [
+      "/skins/mixed-media/poster-1.webp",
+      "/skins/mixed-media/poster-2.webp",
+      "/skins/mixed-media/poster-3.webp",
+      "/skins/mixed-media/poster-4.webp"
+    ]
+  },
+  "steampunk": {
+    "strip": "/skins/steampunk/strip.webp",
+    "hero": "/skins/steampunk/poster-1.webp",
+    "posters": [
+      "/skins/steampunk/poster-1.webp",
+      "/skins/steampunk/poster-2.webp",
+      "/skins/steampunk/poster-3.webp",
+      "/skins/steampunk/poster-4.webp"
+    ]
+  },
+  "kawaii": {
+    "strip": "/skins/kawaii/strip.webp",
+    "hero": "/skins/kawaii/poster-1.webp",
+    "posters": [
+      "/skins/kawaii/poster-1.webp",
+      "/skins/kawaii/poster-2.webp",
+      "/skins/kawaii/poster-3.webp",
+      "/skins/kawaii/poster-4.webp"
+    ]
+  },
+  "coquette": {
+    "strip": "/skins/coquette/strip.webp",
+    "hero": "/skins/coquette/poster-1.webp",
+    "posters": [
+      "/skins/coquette/poster-1.webp",
+      "/skins/coquette/poster-2.webp",
+      "/skins/coquette/poster-3.webp",
+      "/skins/coquette/poster-4.webp"
+    ]
+  },
+  "surrealism": {
+    "strip": "/skins/surrealism/strip.webp",
+    "hero": "/skins/surrealism/poster-1.webp",
+    "posters": [
+      "/skins/surrealism/poster-1.webp",
+      "/skins/surrealism/poster-2.webp",
+      "/skins/surrealism/poster-3.webp",
+      "/skins/surrealism/poster-4.webp"
+    ]
+  },
+  "utilitarian": {
+    "strip": "/skins/utilitarian/strip.webp",
+    "hero": "/skins/utilitarian/poster-1.webp",
+    "posters": [
+      "/skins/utilitarian/poster-1.webp",
+      "/skins/utilitarian/poster-2.webp",
+      "/skins/utilitarian/poster-3.webp",
+      "/skins/utilitarian/poster-4.webp"
+    ]
+  },
+  "mid-century": {
+    "strip": "/skins/mid-century/strip.webp",
+    "hero": "/skins/mid-century/poster-1.webp",
+    "posters": [
+      "/skins/mid-century/poster-1.webp",
+      "/skins/mid-century/poster-2.webp",
+      "/skins/mid-century/poster-3.webp",
+      "/skins/mid-century/poster-4.webp"
+    ]
+  },
+  "scrapbook": {
+    "strip": "/skins/scrapbook/strip.webp",
+    "hero": "/skins/scrapbook/poster-1.webp",
+    "posters": [
+      "/skins/scrapbook/poster-1.webp",
+      "/skins/scrapbook/poster-2.webp",
+      "/skins/scrapbook/poster-3.webp",
+      "/skins/scrapbook/poster-4.webp"
+    ]
+  },
+  "neo-frutiger-aero": {
+    "strip": "/skins/neo-frutiger-aero/strip.webp",
+    "hero": "/skins/neo-frutiger-aero/poster-1.webp",
+    "posters": [
+      "/skins/neo-frutiger-aero/poster-1.webp",
+      "/skins/neo-frutiger-aero/poster-2.webp",
+      "/skins/neo-frutiger-aero/poster-3.webp",
+      "/skins/neo-frutiger-aero/poster-4.webp"
+    ]
+  },
+  "dark-magic-academia": {
+    "strip": "/skins/dark-magic-academia/strip.webp",
+    "hero": "/skins/dark-magic-academia/poster-1.webp",
+    "posters": [
+      "/skins/dark-magic-academia/poster-1.webp",
+      "/skins/dark-magic-academia/poster-2.webp",
+      "/skins/dark-magic-academia/poster-3.webp",
+      "/skins/dark-magic-academia/poster-4.webp"
+    ]
+  },
+  "light-academia": {
+    "strip": "/skins/light-academia/strip.webp",
+    "hero": "/skins/light-academia/poster-1.webp",
+    "posters": [
+      "/skins/light-academia/poster-1.webp",
+      "/skins/light-academia/poster-2.webp",
+      "/skins/light-academia/poster-3.webp",
+      "/skins/light-academia/poster-4.webp"
+    ]
+  },
+  "wabi-sabi": {
+    "strip": "/skins/wabi-sabi/strip.webp",
+    "hero": "/skins/wabi-sabi/poster-1.webp",
+    "posters": [
+      "/skins/wabi-sabi/poster-1.webp",
+      "/skins/wabi-sabi/poster-2.webp",
+      "/skins/wabi-sabi/poster-3.webp",
+      "/skins/wabi-sabi/poster-4.webp"
+    ]
+  },
+  "south-west": {
+    "strip": "/skins/south-west/strip.webp",
+    "hero": "/skins/south-west/poster-1.webp",
+    "posters": [
+      "/skins/south-west/poster-1.webp",
+      "/skins/south-west/poster-2.webp",
+      "/skins/south-west/poster-3.webp",
+      "/skins/south-west/poster-4.webp"
+    ]
+  },
+  "nautical": {
+    "strip": "/skins/nautical/strip.webp",
+    "hero": "/skins/nautical/poster-1.webp",
+    "posters": [
+      "/skins/nautical/poster-1.webp",
+      "/skins/nautical/poster-2.webp",
+      "/skins/nautical/poster-3.webp",
+      "/skins/nautical/poster-4.webp"
+    ]
+  },
+  "rebus": {
+    "strip": "/skins/rebus/strip.webp",
+    "hero": "/skins/rebus/poster-1.webp",
+    "posters": [
+      "/skins/rebus/poster-1.webp",
+      "/skins/rebus/poster-2.webp",
+      "/skins/rebus/poster-3.webp",
+      "/skins/rebus/poster-4.webp"
+    ]
+  },
+  "glassmorphism": {
+    "strip": "/skins/glassmorphism/strip.webp",
+    "hero": "/skins/glassmorphism/poster-1.webp",
+    "posters": [
+      "/skins/glassmorphism/poster-1.webp",
+      "/skins/glassmorphism/poster-2.webp",
+      "/skins/glassmorphism/poster-3.webp",
+      "/skins/glassmorphism/poster-4.webp"
+    ]
+  },
+  "modular-typography": {
+    "strip": "/skins/modular-typography/strip.webp",
+    "hero": "/skins/modular-typography/poster-1.webp",
+    "posters": [
+      "/skins/modular-typography/poster-1.webp",
+      "/skins/modular-typography/poster-2.webp",
+      "/skins/modular-typography/poster-3.webp",
+      "/skins/modular-typography/poster-4.webp"
+    ]
+  },
+  "neo-brutalism": {
+    "strip": "/skins/neo-brutalism/strip.webp",
+    "hero": "/skins/neo-brutalism/poster-1.webp",
+    "posters": [
+      "/skins/neo-brutalism/poster-1.webp",
+      "/skins/neo-brutalism/poster-2.webp",
+      "/skins/neo-brutalism/poster-3.webp",
+      "/skins/neo-brutalism/poster-4.webp"
+    ]
+  }
+}

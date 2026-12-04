@@ -1,18 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
+import "./skins.css";
 import { cn } from "@/lib/utils";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SiteShell } from "@/components/site-shell";
+import { SkinProvider } from "@/components/skin-provider";
+import { fontVariables } from "@/lib/fonts";
 import { pageMetadata, siteDescription, siteUrl } from "@/lib/site";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tomlin7.com";
 
@@ -53,11 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn(
-        "h-full antialiased font-sans dark",
-        inter.variable,
-        geistMono.variable,
-      )}
+      className={cn("h-full antialiased font-sans", fontVariables)}
     >
       <body className="min-h-full w-full antialiased">
         <script
@@ -91,7 +82,9 @@ export default function RootLayout({
             }).replace(/</g, "\\u003c"),
           }}
         />
-        <SiteShell>{children}</SiteShell>
+        <SkinProvider>
+          <SiteShell>{children}</SiteShell>
+        </SkinProvider>
         <Analytics />
         <SpeedInsights />
       </body>

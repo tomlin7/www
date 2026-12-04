@@ -1,7 +1,5 @@
-import Link from "next/link";
 import data from "@/content/portfolio.json";
-import { PageHeading } from "@/components/page-heading";
-import { PageFooter } from "@/components/page-footer";
+import { WritingListView, type WritingItem } from "@/components/writing-list-view";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
@@ -11,37 +9,28 @@ export const metadata = pageMetadata(
 );
 
 export default function BlogPage() {
+  const items: WritingItem[] = data.posts.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    date: post.date,
+    meta: `${post.category.toLowerCase()} / ${post.readTime}`,
+    href: `/blog/${post.slug}`,
+    formattedDate: new Date(`${post.date}T00:00:00Z`).toLocaleDateString(
+      "en-GB",
+      {
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      },
+    ),
+  }));
+
   return (
-    <main id="main-content" className="reading-page">
-      <PageHeading title="Blog">
-        <a href="/rss.xml" className="small-link">
-          rss ↗
-        </a>
-      </PageHeading>
-      <div className="writing-list">
-        {data.posts.map((post) => (
-          <article className="writing-row" key={post.slug} data-koi-avoid>
-            <time dateTime={post.date}>
-              {new Date(`${post.date}T00:00:00Z`).toLocaleDateString("en-GB", {
-                month: "short",
-                year: "numeric",
-                timeZone: "UTC",
-              })}
-            </time>
-            <div>
-              <Link className="writing-title" href={`/blog/${post.slug}`}>
-                <h2>{post.title}</h2>
-                <span aria-hidden="true">↗</span>
-              </Link>
-              <p className="tech-stack">
-                {post.category.toLowerCase()} <span aria-hidden="true">/</span>{" "}
-                {post.readTime}
-              </p>
-            </div>
-          </article>
-        ))}
-      </div>
-      <PageFooter />
-    </main>
+    <WritingListView
+      kind="blog"
+      title="Blog"
+      items={items}
+      rssHref="/rss.xml"
+    />
   );
 }
