@@ -33,10 +33,9 @@ export function AppleLiquidGlassStage({
         const { LiquidGlass } = await import("@ybouane/liquidglass");
         if (cancelled) return;
 
-        const glassElements = Array.from(
-          root.children,
-        ).filter((el): el is HTMLElement =>
-          el instanceof HTMLElement && el.dataset.liquidGlass === "true",
+        const glassElements = Array.from(root.children).filter(
+          (el): el is HTMLElement =>
+            el instanceof HTMLElement && el.dataset.liquidGlass === "true",
         );
 
         if (glassElements.length === 0) return;
@@ -45,16 +44,17 @@ export function AppleLiquidGlassStage({
           root,
           glassElements,
           defaults: {
-            blurAmount: 0.22,
-            refraction: 0.72,
+            blurAmount: 0.09,
+            refraction: 0.78,
             chromAberration: 0.08,
-            edgeHighlight: 0.2,
-            specular: 0.35,
-            fresnel: 0.95,
-            zRadius: 34,
-            opacity: 0.96,
-            saturation: 0.12,
-            shadowOpacity: 0.22,
+            edgeHighlight: 0.24,
+            specular: 0.45,
+            fresnel: 1.0,
+            zRadius: 36,
+            opacity: 1.0,
+            saturation: 0.18,
+            tintStrength: 0.06,
+            shadowOpacity: 0.26,
             shadowSpread: 18,
             shadowOffsetY: 6,
           },
@@ -64,9 +64,10 @@ export function AppleLiquidGlassStage({
           instance.destroy();
           return;
         }
+        root.dataset.glassReady = "true";
         instanceRef.current = instance;
       } catch {
-        // Fallback gracefully to CSS backdrop-filter Liquid Glass
+        delete root.dataset.glassReady;
       }
     }
 
@@ -77,6 +78,9 @@ export function AppleLiquidGlassStage({
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
+      if (root) {
+        delete root.dataset.glassReady;
+      }
       instanceRef.current?.destroy();
       instanceRef.current = null;
     };

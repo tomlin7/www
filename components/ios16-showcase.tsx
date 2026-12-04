@@ -13,7 +13,11 @@ import {
   IconFolder,
   IconGitBranch,
   IconMail,
+  IconPalette,
+  IconPlayerPlay,
+  IconSparkles,
   IconTerminal2,
+  IconWifi,
   IconWorld,
 } from "@tabler/icons-react";
 import { SKELETON_CONTENT } from "@/lib/content-skeleton";
@@ -44,8 +48,11 @@ const INITIAL_SAVED_SWATCHES = [
   "#fe6250",
 ];
 
-const HOURS = [8, 9, 10];
-const MINUTES = [40, 41, 42];
+const WORLD_CLOCKS = [
+  { city: "Bengaluru", code: "BLR", offset: "Today · +0HRS", hourAngle: 290, minAngle: 246 },
+  { city: "Cupertino", code: "SF", offset: "Yesterday · -13.5HRS", hourAngle: 245, minAngle: 66 },
+  { city: "Tokyo", code: "TYO", offset: "Today · +3.5HRS", hourAngle: 35, minAngle: 66 },
+];
 
 type WidgetTab = "featured" | "experience" | "stack";
 type PickerMode = "Grid" | "Spectrum" | "Slider";
@@ -58,13 +65,10 @@ export function Ios16Showcase() {
   const [searchQuery, setSearchQuery] = useState("");
   const [pickerMode, setPickerMode] = useState<PickerMode>("Grid");
   const [selectedColor, setSelectedColor] = useState("#007aff");
+  const [glassBlur, setGlassBlur] = useState(0.09);
+  const [glassRefraction, setGlassRefraction] = useState(0.78);
   const [opacity, setOpacity] = useState(100);
   const [savedSwatches, setSavedSwatches] = useState(INITIAL_SAVED_SWATCHES);
-  const [hour, setHour] = useState(9);
-  const [minute, setMinute] = useState(41);
-  const [period, setPeriod] = useState<"AM" | "PM">("AM");
-
-  const formattedTime = `${hour}:${String(minute).padStart(2, "0")}`;
 
   const searchableItems = [
     ...SKELETON_CONTENT.featuredProjects.map((p) => ({
@@ -94,7 +98,7 @@ export function Ios16Showcase() {
     <AppleLiquidGlassStage
       className="apple-stage"
       style={{ "--ios-accent": selectedColor } as React.CSSProperties}
-      refractionTrigger={`${selectedColor}-${activeTab}-${islandOpen}-${colorSheetOpen}-${searchOpen}`}
+      refractionTrigger={`${selectedColor}-${activeTab}-${islandOpen}-${colorSheetOpen}-${searchOpen}-${glassBlur}-${glassRefraction}`}
     >
       {/* Non-glass full-bleed background scene captured by WebGL Liquid Glass */}
       <img
@@ -102,21 +106,23 @@ export function Ios16Showcase() {
         alt=""
         className="apple-wallpaper-bg"
       />
+      <div className="apple-ambient-scrim" aria-hidden="true" />
       <div className="apple-ambient-type" aria-hidden="true">
-        <span>Dheeraj Jha</span>
-        <small>Systems · Full-Stack · @tomlin7</small>
+        <span className="apple-hello-word">hello</span>
+        <small>Dheeraj Jha · @tomlin7</small>
       </div>
 
-      {/* 1. Dynamic Island Status Pill (Liquid Glass) */}
+      {/* 1. Dynamic Island / macOS Menu Status Pill (Liquid Glass) */}
       <button
         type="button"
         data-liquid-glass="true"
         data-config={JSON.stringify({
           cornerRadius: 26,
-          blurAmount: 0.25,
-          refraction: 0.78,
+          blurAmount: glassBlur,
+          refraction: glassRefraction,
           chromAberration: 0.08,
-          specular: 0.42,
+          specular: 0.48,
+          fresnel: 1.0,
           button: true,
         })}
         className={`apple-glass apple-island-bar${islandOpen ? " is-expanded" : ""}`}
@@ -124,7 +130,7 @@ export function Ios16Showcase() {
         aria-expanded={islandOpen}
         aria-label="Toggle live status"
       >
-        <span className="apple-island-time">{formattedTime}</span>
+        <span className="apple-island-time">9:41 AM</span>
         <span className="apple-island-pill">
           <span
             className="apple-island-dot"
@@ -143,15 +149,16 @@ export function Ios16Showcase() {
         />
       </button>
 
-      {/* 2. Hero Identity Glass Widget (Liquid Glass) */}
+      {/* 2. Hero Identity Liquid Glass Widget */}
       <section
         data-liquid-glass="true"
         data-config={JSON.stringify({
           cornerRadius: 28,
-          blurAmount: 0.24,
-          refraction: 0.72,
-          chromAberration: 0.07,
-          specular: 0.36,
+          blurAmount: glassBlur,
+          refraction: glassRefraction,
+          chromAberration: 0.08,
+          specular: 0.45,
+          fresnel: 1.0,
         })}
         className="apple-glass apple-hero-widget"
         aria-label="Introduction"
@@ -194,102 +201,311 @@ export function Ios16Showcase() {
         </div>
       </section>
 
-      {/* 3. Telemetry, TimePicker & Color Well Widget (Liquid Glass) */}
+      {/* 3. macOS Control Center Liquid Glass Widget (Image 2 Inspired) */}
       <section
         data-liquid-glass="true"
         data-config={JSON.stringify({
           cornerRadius: 28,
-          blurAmount: 0.24,
-          refraction: 0.74,
-          chromAberration: 0.08,
-          specular: 0.38,
+          blurAmount: glassBlur,
+          refraction: glassRefraction,
+          chromAberration: 0.09,
+          specular: 0.48,
+          fresnel: 1.0,
         })}
-        className="apple-glass apple-telemetry-widget"
-        aria-label="Telemetry and controls"
+        className="apple-glass apple-cc-widget"
+        aria-label="Control Center"
       >
-        <div className="apple-widget-top">
-          <span className="apple-kicker">TELEMETRY &amp; CONTROLS</span>
+        <div className="apple-cc-top-grid">
+          <div className="apple-cc-pills-col">
+            <div className="apple-cc-capsule">
+              <span
+                className="apple-cc-circle-icon"
+                style={{ backgroundColor: selectedColor }}
+              >
+                <IconWifi size={15} stroke={2} />
+              </span>
+              <div className="apple-cc-cap-text">
+                <strong>Status</strong>
+                <span>Available · 4,766+ commits</span>
+              </div>
+            </div>
+
+            <div className="apple-cc-capsule">
+              <span className="apple-cc-circle-icon is-subtle">
+                <IconSparkles size={15} stroke={2} />
+              </span>
+              <div className="apple-cc-cap-text">
+                <strong>Focus</strong>
+                <span>Systems &amp; AI · 8.44 CGPA</span>
+              </div>
+            </div>
+          </div>
+
+          <Link href="/projects/hiroshi-os" className="apple-cc-media-card">
+            <div className="apple-cc-album">
+              <IconCpu size={20} stroke={1.8} />
+            </div>
+            <div className="apple-cc-media-meta">
+              <strong>Hiroshi OS</strong>
+              <span>Rust Microkernel</span>
+            </div>
+            <div className="apple-cc-play-row">
+              <IconPlayerPlay size={14} stroke={2} />
+              <span>Open</span>
+            </div>
+          </Link>
+        </div>
+
+        {/* Live Optical Liquid Glass Sliders */}
+        <div className="apple-cc-slider-card">
+          <div className="apple-cc-slider-head">
+            <span>Glass Blur</span>
+            <span>{Math.round(glassBlur * 100)}%</span>
+          </div>
+          <input
+            type="range"
+            min={0}
+            max={0.4}
+            step={0.01}
+            value={glassBlur}
+            onChange={(e) => setGlassBlur(Number(e.target.value))}
+            className="apple-cc-range"
+            aria-label="Glass Blur"
+          />
+        </div>
+
+        <div className="apple-cc-slider-card">
+          <div className="apple-cc-slider-head">
+            <span>Refraction</span>
+            <span>{Math.round(glassRefraction * 100)}%</span>
+          </div>
+          <input
+            type="range"
+            min={0.2}
+            max={1.2}
+            step={0.02}
+            value={glassRefraction}
+            onChange={(e) => setGlassRefraction(Number(e.target.value))}
+            className="apple-cc-range"
+            aria-label="Glass Refraction"
+          />
+        </div>
+
+        <div className="apple-cc-bottom-row">
           <button
             type="button"
-            className="apple-colorwell-btn"
-            onClick={() => setColorSheetOpen((prev) => !prev)}
-            title="Open Apple ColorPicker"
+            className="apple-cc-round-btn"
+            onClick={() => setColorSheetOpen(true)}
+            aria-label="Open Apple ColorPicker"
+            title="Colors"
           >
-            <img src="/ios16/eyedropper.svg" alt="" width={14} height={14} />
-            <span>Colors</span>
-            <span
-              className="apple-colorwell-dot"
-              style={{ backgroundColor: selectedColor }}
-            />
+            <IconPalette size={17} stroke={1.8} />
           </button>
-        </div>
-
-        <div className="apple-stat-row">
-          <div>
-            <div className="apple-stat-num" style={{ color: selectedColor }}>
-              4,766+
-            </div>
-            <div className="apple-stat-label">GitHub Contributions</div>
-          </div>
-          <div>
-            <div className="apple-stat-num">8.44</div>
-            <div className="apple-stat-label">CGPA · CSE &apos;27</div>
-          </div>
-        </div>
-
-        {/* Compact Figma TimePicker Drum */}
-        <div className="apple-timepicker" aria-label="Time Picker">
-          <div className="apple-tp-selection" />
-          <div className="apple-tp-cols">
-            <div className="apple-tp-col">
-              {HOURS.map((h) => (
-                <button
-                  key={h}
-                  type="button"
-                  className={`apple-tp-item${hour === h ? " is-active" : ""}`}
-                  onClick={() => setHour(h)}
-                >
-                  {h}
-                </button>
-              ))}
-            </div>
-            <div className="apple-tp-col">
-              {MINUTES.map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  className={`apple-tp-item${minute === m ? " is-active" : ""}`}
-                  onClick={() => setMinute(m)}
-                >
-                  {m}
-                </button>
-              ))}
-            </div>
-            <div className="apple-tp-col">
-              {(["AM", "PM"] as const).map((p) => (
-                <button
-                  key={p}
-                  type="button"
-                  className={`apple-tp-item${period === p ? " is-active" : ""}`}
-                  onClick={() => setPeriod(p)}
-                >
-                  {p}
-                </button>
-              ))}
-            </div>
-          </div>
+          <Link href="/projects" className="apple-cc-round-btn" aria-label="Projects">
+            <IconFolder size={17} stroke={1.8} />
+          </Link>
+          <Link href="/terminal" className="apple-cc-round-btn" aria-label="Terminal">
+            <IconTerminal2 size={17} stroke={1.8} />
+          </Link>
+          <a href="mailto:hello@tomlin7.com" className="apple-cc-round-btn" aria-label="Mail">
+            <IconMail size={17} stroke={1.8} />
+          </a>
         </div>
       </section>
 
-      {/* 4. Apple Squircle App Grid (Liquid Glass) */}
+      {/* 4. Draggable World Clocks & Telemetry Glass Widget (Image 1 Inspired) */}
       <section
         data-liquid-glass="true"
         data-config={JSON.stringify({
           cornerRadius: 28,
-          blurAmount: 0.22,
-          refraction: 0.7,
-          chromAberration: 0.07,
-          specular: 0.34,
+          blurAmount: glassBlur,
+          refraction: glassRefraction + 0.08,
+          chromAberration: 0.1,
+          specular: 0.5,
+          fresnel: 1.0,
+          floating: true,
+        })}
+        className="apple-glass apple-clocks-widget"
+        aria-label="World Clocks (Drag me)"
+      >
+        <div className="apple-widget-top">
+          <span className="apple-kicker">WORLD CLOCKS</span>
+          <span className="apple-meta-text">Drag glass panel</span>
+        </div>
+
+        <div className="apple-clocks-row">
+          {WORLD_CLOCKS.map((clock) => (
+            <div key={clock.code} className="apple-clock-item">
+              <svg viewBox="0 0 64 64" className="apple-clock-svg" aria-hidden="true">
+                <circle
+                  cx="32"
+                  cy="32"
+                  r="29"
+                  fill="rgba(255,255,255,0.12)"
+                  stroke="rgba(255,255,255,0.45)"
+                  strokeWidth="1.5"
+                />
+                <text
+                  x="32"
+                  y="20"
+                  textAnchor="middle"
+                  fill="rgba(255,255,255,0.75)"
+                  fontSize="7"
+                  fontWeight="700"
+                >
+                  {clock.code}
+                </text>
+                <line
+                  x1="32"
+                  y1="32"
+                  x2="32"
+                  y2="18"
+                  stroke="#ffffff"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  transform={`rotate(${clock.hourAngle} 32 32)`}
+                />
+                <line
+                  x1="32"
+                  y1="32"
+                  x2="32"
+                  y2="12"
+                  stroke="#ffffff"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  transform={`rotate(${clock.minAngle} 32 32)`}
+                />
+                <circle cx="32" cy="32" r="2.5" fill={selectedColor} />
+              </svg>
+              <strong>{clock.city}</strong>
+              <span>{clock.offset}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. Reminders / DetailedTableView Glass Panel */}
+      <section
+        data-liquid-glass="true"
+        data-config={JSON.stringify({
+          cornerRadius: 28,
+          blurAmount: glassBlur,
+          refraction: glassRefraction,
+          chromAberration: 0.08,
+          specular: 0.42,
+          fresnel: 1.0,
+        })}
+        className="apple-glass apple-table-panel"
+        aria-label="Featured Work and Experience"
+      >
+        <div className="apple-segmented" role="tablist">
+          {(
+            [
+              { id: "featured", label: "Featured" },
+              { id: "experience", label: "Experience" },
+              { id: "stack", label: "Stack" },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
+              className={`apple-seg-btn${activeTab === tab.id ? " is-active" : ""}`}
+              onClick={() => setActiveTab(tab.id)}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {activeTab === "featured" && (
+          <div className="apple-dt-card">
+            {SKELETON_CONTENT.featuredProjects.map((project, idx) => (
+              <Link
+                key={project.slug}
+                href={project.href}
+                className={`apple-dt-cell${
+                  idx === SKELETON_CONTENT.featuredProjects.length - 1
+                    ? " is-last"
+                    : ""
+                }`}
+              >
+                <span className="apple-reminder-ring" />
+                <div className="apple-dt-content">
+                  <div className="apple-dt-texts">
+                    <span className="apple-dt-label">{project.title}</span>
+                    <span className="apple-dt-desc">
+                      {project.subtitle} · {project.tech.join(" / ")}
+                    </span>
+                  </div>
+                  <IconChevronRight
+                    size={16}
+                    stroke={2}
+                    className="apple-dt-chevron"
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {activeTab === "experience" && (
+          <div className="apple-dt-card">
+            {[SKELETON_CONTENT.currentRole, ...SKELETON_CONTENT.previousRoles].map(
+              (role, idx, arr) => (
+                <Link
+                  key={`${role.company}-${role.period}`}
+                  href={role.href}
+                  className={`apple-dt-cell${idx === arr.length - 1 ? " is-last" : ""}`}
+                >
+                  <span className="apple-reminder-ring" />
+                  <div className="apple-dt-content">
+                    <div className="apple-dt-texts">
+                      <span className="apple-dt-label">
+                        {role.company} — {role.role}
+                      </span>
+                      <span className="apple-dt-desc">
+                        {role.period} · {role.description}
+                      </span>
+                    </div>
+                    <IconChevronRight
+                      size={16}
+                      stroke={2}
+                      className="apple-dt-chevron"
+                    />
+                  </div>
+                </Link>
+              ),
+            )}
+          </div>
+        )}
+
+        {activeTab === "stack" && (
+          <div className="apple-stack-chips">
+            {[
+              ...SKELETON_CONTENT.skills.languages,
+              ...SKELETON_CONTENT.skills.systems,
+              ...SKELETON_CONTENT.skills.webAndDesktop,
+            ].map((skill) => (
+              <span key={skill} className="apple-skill-chip">
+                {skill}
+              </span>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* 6. Apple Squircle App Grid (Liquid Glass) */}
+      <section
+        data-liquid-glass="true"
+        data-config={JSON.stringify({
+          cornerRadius: 28,
+          blurAmount: glassBlur,
+          refraction: glassRefraction,
+          chromAberration: 0.08,
+          specular: 0.42,
+          fresnel: 1.0,
         })}
         className="apple-glass apple-apps-panel"
         aria-label="Applications"
@@ -351,136 +567,15 @@ export function Ios16Showcase() {
         </div>
       </section>
 
-      {/* 5. SegmentedPicker + DetailedTableView Glass Panel (Liquid Glass) */}
-      <section
-        data-liquid-glass="true"
-        data-config={JSON.stringify({
-          cornerRadius: 28,
-          blurAmount: 0.24,
-          refraction: 0.7,
-          chromAberration: 0.06,
-          specular: 0.32,
-        })}
-        className="apple-glass apple-table-panel"
-        aria-label="Detailed Table View"
-      >
-        <div className="apple-segmented" role="tablist">
-          {(
-            [
-              { id: "featured", label: "Featured" },
-              { id: "experience", label: "Experience" },
-              { id: "stack", label: "Stack" },
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={activeTab === tab.id}
-              className={`apple-seg-btn${activeTab === tab.id ? " is-active" : ""}`}
-              onClick={() => setActiveTab(tab.id)}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        {activeTab === "featured" && (
-          <div className="apple-dt-card">
-            {SKELETON_CONTENT.featuredProjects.map((project, idx) => (
-              <Link
-                key={project.slug}
-                href={project.href}
-                className={`apple-dt-cell${
-                  idx === SKELETON_CONTENT.featuredProjects.length - 1
-                    ? " is-last"
-                    : ""
-                }`}
-              >
-                <div
-                  className="apple-dt-icon"
-                  style={{ backgroundColor: selectedColor }}
-                >
-                  <img src="/ios16/bell.svg" alt="" width={14} height={16} />
-                </div>
-                <div className="apple-dt-content">
-                  <div className="apple-dt-texts">
-                    <span className="apple-dt-label">{project.title}</span>
-                    <span className="apple-dt-desc">
-                      {project.subtitle} · {project.tech.join(" / ")}
-                    </span>
-                  </div>
-                  <IconChevronRight
-                    size={16}
-                    stroke={2}
-                    className="apple-dt-chevron"
-                  />
-                </div>
-              </Link>
-            ))}
-          </div>
-        )}
-
-        {activeTab === "experience" && (
-          <div className="apple-dt-card">
-            {[SKELETON_CONTENT.currentRole, ...SKELETON_CONTENT.previousRoles].map(
-              (role, idx, arr) => (
-                <Link
-                  key={`${role.company}-${role.period}`}
-                  href={role.href}
-                  className={`apple-dt-cell${idx === arr.length - 1 ? " is-last" : ""}`}
-                >
-                  <div
-                    className="apple-dt-icon"
-                    style={{ backgroundColor: selectedColor }}
-                  >
-                    <IconBriefcase size={15} stroke={1.8} />
-                  </div>
-                  <div className="apple-dt-content">
-                    <div className="apple-dt-texts">
-                      <span className="apple-dt-label">
-                        {role.company} — {role.role}
-                      </span>
-                      <span className="apple-dt-desc">
-                        {role.period} · {role.description}
-                      </span>
-                    </div>
-                    <IconChevronRight
-                      size={16}
-                      stroke={2}
-                      className="apple-dt-chevron"
-                    />
-                  </div>
-                </Link>
-              ),
-            )}
-          </div>
-        )}
-
-        {activeTab === "stack" && (
-          <div className="apple-stack-chips">
-            {[
-              ...SKELETON_CONTENT.skills.languages,
-              ...SKELETON_CONTENT.skills.systems,
-              ...SKELETON_CONTENT.skills.webAndDesktop,
-            ].map((skill) => (
-              <span key={skill} className="apple-skill-chip">
-                {skill}
-              </span>
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* 6. Floating Liquid Glass Dock */}
+      {/* 7. Floating Liquid Glass Dock */}
       <nav
         data-liquid-glass="true"
         data-config={JSON.stringify({
           cornerRadius: 34,
-          blurAmount: 0.28,
-          refraction: 0.84,
+          blurAmount: glassBlur,
+          refraction: Math.min(1.2, glassRefraction + 0.08),
           chromAberration: 0.1,
-          specular: 0.48,
+          specular: 0.52,
           fresnel: 1.0,
         })}
         className="apple-glass apple-dock"
@@ -530,7 +625,7 @@ export function Ios16Showcase() {
         </a>
       </nav>
 
-      {/* Optional Figma ColorPicker Sheet Modal */}
+      {/* Figma ColorPicker Sheet Modal */}
       {colorSheetOpen && (
         <div
           className="apple-modal-backdrop"
